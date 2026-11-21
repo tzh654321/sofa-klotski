@@ -94,6 +94,52 @@ for (const l of all.filter(x => x.solution && x.solution.moves && x.solution.mov
 }
 ok(solved === tried, '随机抽的解法都能走到终点（' + solved + '/' + tried + '）', [solved, tried]);
 
+console.log('\n[3.5] 开局局面必须干净：块之间不重叠、不出界');
+// 自绘块的 cells 必须归一化到左上角（K.parse 会 norm 但不动 x/y）——
+// 忘了归一化就会让块凭空平移、和邻居叠在一起，看着「叠放」、其实根本拖不动。
+const dirty = [];
+for (const l of all) {
+  const raw = resolve(JSON.parse(JSON.stringify(l.level)));
+  const L = K.parse(raw), st = K.initialState(raw);
+  const seen = new Map();
+  let dup = 0, out = 0;
+  for (let i = 0; i < L.pieces.length; i++) {
+    for (const [c, r] of K.pieceCells(L, st, i)) {
+      const k = c + ',' + r;
+      if (c < 0 || r < 0 || c >= L.w || r >= L.h) out++;
+      if (seen.has(k)) dup++; else seen.set(k, i);
+    }
+  }
+  if (dup || out) dirty.push({ 关: l.set + '/' + l.name, 重叠: dup, 出界: out });
+}
+ok(dirty.length === 0, '没有关卡在开局就叠块/出界', dirty.slice(0, 5));
+
+console.log('\n[3.6] 存的解法回放时也不许出界 / 叠放');
+// 「文件里的解法」和「这一关」不是同一版时（改过盘面、旧包配新关），播出来就是块满屏飞。
+// 所以解法必须自己走一遍：每一步都在盘内、任何两块不重叠、最后真的达标。
+const badSol = [];
+for (const l of all) {
+  if (!(l.solution && l.solution.moves && l.solution.moves.length)) continue;
+  const raw = resolve(JSON.parse(JSON.stringify(l.level)));
+  const L = K.parse(raw);
+  let st = K.initialState(raw), oob = 0, dup = 0, badIdx = 0;
+  for (const m of l.solution.moves) {
+    if (!(m.i >= 0 && m.i < L.pieces.length)) { badIdx++; continue; }
+    st = K.apply(st, m);
+    const seen = new Set();
+    for (let i = 0; i < L.pieces.length; i++) {
+      for (const [c, r] of K.pieceCells(L, st, i)) {
+        if (c < 0 || r < 0 || c >= L.w || r >= L.h) oob++;
+        const k = c + ',' + r;
+        if (seen.has(k)) dup++; else seen.add(k);
+      }
+    }
+  }
+  const goal = K.isGoal(L, st, raw.goals);
+  if (oob || dup || badIdx || !goal) badSol.push({ 关: l.set + '/' + l.name, 出界: oob, 重叠: dup, 越界下标: badIdx, 达标: goal });
+}
+ok(badSol.length === 0, '每关存的解法都在盘内、不叠放、能达标', badSol.slice(0, 5));
+
 console.log('\n[4] levelpacks.js 与文件夹一致');
 const inPack = new Set();
 PACKS.forEach(p => p.levels.forEach(l => inPack.add(l.file)));

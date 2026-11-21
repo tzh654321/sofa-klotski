@@ -70,7 +70,9 @@ process.on('message', job => {
       }
     }
     rec.meta = meta;
-    rec.solution = sol;
+    // keepSolution：关卡自带的参考解（如刻意绕路的长解）要保留，重算只更新 meta。
+    // 避免通用 BFS 的最短解把它覆盖掉 —— 这类关的"手数"就体现在自带解里。
+    if (!rec.keepSolution) rec.solution = sol;
     fs.writeFileSync(job.file, JSON.stringify(rec, null, 1) + '\n', 'utf8');
     process.send({ ok: true, file: job.file, name: rec.name, meta, sol: !!sol, ms: Date.now() - t0 });
   } catch (e) {

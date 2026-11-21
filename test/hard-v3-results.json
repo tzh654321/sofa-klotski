@@ -33,7 +33,7 @@
       "navigation": false,
       "boxPuzzle": false
     },
-    "ms": 7495
+    "ms": 8006
   },
   {
     "name": "深度求索",
@@ -69,7 +69,7 @@
       "navigation": false,
       "boxPuzzle": false
     },
-    "ms": 15984
+    "ms": 14433
   },
   {
     "name": "万里征途",
@@ -105,6 +105,6 @@
       "navigation": false,
       "boxPuzzle": false
     },
-    "ms": 15700
+    "ms": 16315
   }
 ]

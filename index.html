@@ -1080,7 +1080,21 @@ function patchPiece(live, temp) {
  *  onlyDirty=true 时跳过「位置/朝向没变」的块 —— 拖动时只有 1~3 块会动，
  *  把 36 块全算一遍（labelSpot / components 都是重活）自己就要 ~20ms。 */
 let lastPieceState = [];
+/** 回收「块数变少」后遗留的尾部节点：删块后 pieceNodes 比 L.pieces 长，
+ *  renderPieces 只遍历新长度、不会碰这些节点，它们就永远留在 gPieces 上（画面残留）。 */
+function prunePieceNodes() {
+  const n = L.pieces.length;
+  if (pieceNodes.length <= n) return;
+  for (let i = n; i < pieceNodes.length; i++) {
+    const live = pieceNodes[i];
+    if (live) for (const node of live) if (node.parentNode === gPieces) gPieces.removeChild(node);
+    lastPieceState[i] = null;
+  }
+  pieceNodes.length = n;
+  lastPieceState.length = n;
+}
 function renderPieces(onlyDirty) {
+  prunePieceNodes();
   for (let i = 0; i < L.pieces.length; i++) {
     const s = st[i];
     if (onlyDirty && pieceNodes[i]) {
@@ -3093,7 +3107,7 @@ function showDiffResult(res, d, ms) {
     const optimal = !estimate && res.depth >= 0;
     const sv = { moves, optimal, visited: res.states };
     restoreSolution(sv, optimal ? '分析得出的最短解' : '分析找到的参考解，未证明最短');
-    cacheSet({ solved: { ...sv, steps: moves.length, hands: solution.hands.length } });
+    if (solution) cacheSet({ solved: { ...sv, steps: moves.length, hands: solution.hands.length } });
   }
   document.getElementById('btnDiff').textContent = '重新分析';
 }
@@ -3224,6 +3238,33 @@ function applyCached() {
   }
 }
 
+/** 解法自检：块下标必须落在本关的块表里，且回放出来的每个局面都不出界、不叠放。
+ *  为什么需要：关卡文件里的 solution 可能跟当前 level 不是同一版（换过盘面、旧包配新关），
+ *  那种错配直接播就是「块满屏幕飞、跑到棋盘外面」——宁可拒绝，也别拿错东西演示。
+ *  大解法（>4000 单步，states 为 null）只查下标（块数不对最容易在这里露出来）。 */
+function solutionSane(moves, states) {
+  if (!moves || !moves.length) return false;
+  const okIdx = i => Number.isInteger(i) && i >= 0 && i < L.pieces.length;
+  for (const m of moves) {
+    if (!okIdx(m.i)) return false;
+    if (Array.isArray(m.chain) && m.chain.some(k => !okIdx(k))) return false;
+    if (Array.isArray(m.ids) && m.ids.some(k => !okIdx(k))) return false;
+  }
+  if (!states) return true;
+  for (const st of states) {
+    const seen = new Set();
+    for (let i = 0; i < L.pieces.length; i++) {
+      for (const [c, r] of K.pieceCells(L, st, i)) {
+        if (c < 0 || r < 0 || c >= L.w || r >= L.h) return false;
+        const k = c + ',' + r;
+        if (seen.has(k)) return false;
+        seen.add(k);
+      }
+    }
+  }
+  return true;
+}
+
 function restoreSolution(sv, note) {
   const moves = sv.moves.map(m => ({ ...m }));
   /* 大解法（> 4000 单步）不预存状态序列：171 塞块是 1.2 万步 × 172 块，
@@ -3232,6 +3273,12 @@ function restoreSolution(sv, note) {
   const states = big ? null
     : (sv.states && sv.states.length ? sv.states.map(s => s.map(x => ({ ...x })))
       : replayStates(K.initialState(raw), moves));
+  if (!solutionSane(moves, states)) {
+    solution = null;
+    renderSteps(); updateUI();
+    toast('这份解法和当前关的盘面对不上（会走出棋盘/压在别的块上），已忽略');
+    return;
+  }
   solution = { moves, hands: states ? K.handsOf(L, states, moves) : K.mergeMoves(moves), states };
   document.getElementById('svSteps').textContent = solution.hands.length + ' 手';
   document.getElementById('svStates').textContent = (sv.visited || (states ? states.length - 1 : moves.length)).toLocaleString();
@@ -4234,7 +4281,8 @@ document.getElementById('btnPlay').onclick = () => {
   if (act === 'reset') { stopPlay(); reset(); toast('已复位'); return; }
   if (act === 'ref') {
     restoreSolution({ moves: fileSolution.moves, optimal: fileSolution.optimal, visited: 0, viaQuick: !fileSolution.optimal });
-    if (solution) solution.fromFile = true;         // 标一下：这个解来自关卡文件
+    if (!solution) { updateRunBtn(); return; }      // 自检没过（解法和盘面对不上）就别播
+    solution.fromFile = true;                       // 标一下：这个解来自关卡文件
     document.getElementById('svMsg').textContent = '（关卡文件里的解法）' +
       (fileSolution.optimal ? '最短解 ' : '解 ') + solution.hands.length + ' 手（' + solution.moves.length + ' 单位步）。';
     updateRunBtn();

@@ -37,7 +37,7 @@ function loadSolver(level) {
   if (!fs.existsSync(abs)) throw new Error('求解器 js 不存在：' + abs);
   delete require.cache[require.resolve(abs)];
   const mod = require(abs);
-  const fn = mod.solve || mod.solveHanoi || mod.solveLevel;
+  const fn = mod.solve || mod.solveHanoi || mod.solveFork || mod.solveLevel;
   let solve = fn;
   if (!solve && mod.solveFile) {
     // solveFile 接受文件路径；包成接受 level 对象
