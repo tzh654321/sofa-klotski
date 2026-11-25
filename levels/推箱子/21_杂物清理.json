@@ -1,0 +1,253 @@
+{
+ "set": "推箱子",
+ "id": "待分类-21",
+ "lvKey": "freedom-playable-21",
+ "name": "杂物清理",
+ "origin": "四属性设计",
+ "note": "长木箱可以直接到达自己的终点，但要先给“无法受力”的海绵留出空间。",
+ "source": "designed",
+ "level": {
+  "name": "杂物清理",
+  "note": "长木箱可以直接到达自己的终点，但要先给“无法受力”的海绵留出空间。",
+  "w": 5,
+  "h": 5,
+  "pieces": [
+   {
+    "id": "p0",
+    "x": 4,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "name": "人",
+    "color": "#ffdead",
+    "hero": true
+   },
+   {
+    "id": "p1",
+    "x": 2,
+    "y": 2,
+    "ori": 0,
+    "shape": "custom",
+    "cells": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "name": "木箱",
+    "color": "#d9a441",
+    "onceOnly": true
+   },
+   {
+    "id": "p2",
+    "x": 2,
+    "y": 0,
+    "ori": 0,
+    "shape": "custom",
+    "cells": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "name": "海绵",
+    "color": "#8a7fd0",
+    "chainOnly": true
+   },
+   {
+    "id": "p3",
+    "x": 0,
+    "y": 1,
+    "ori": 0,
+    "shape": "custom",
+    "cells": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "name": "挡座",
+    "color": "#3f4756",
+    "lock": true
+   }
+  ],
+  "goals": [
+   {
+    "piece": "p2",
+    "cells": [
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ]
+    ],
+    "label": "折臂到位"
+   },
+   {
+    "piece": "p1",
+    "cells": [
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    "label": null
+   }
+  ]
+ },
+ "freedom": {
+  "base": 31,
+  "attrs": [
+   3,
+   1,
+   2,
+   0
+  ],
+  "pushes": 6,
+  "chains": 1,
+  "reverseBlocked": true,
+  "table": [
+   {
+    "i": 0,
+    "from": 3,
+    "to": 0,
+    "steps": null,
+    "visited": 1,
+    "meets": true
+   },
+   {
+    "i": 0,
+    "from": 3,
+    "to": 1,
+    "steps": null,
+    "visited": 1,
+    "meets": true
+   },
+   {
+    "i": 0,
+    "from": 3,
+    "to": 2,
+    "steps": null,
+    "visited": 1,
+    "meets": true
+   },
+   {
+    "i": 1,
+    "from": 1,
+    "to": 0,
+    "steps": null,
+    "visited": 15,
+    "meets": true
+   },
+   {
+    "i": 1,
+    "from": 1,
+    "to": 2,
+    "steps": 19,
+    "visited": 286,
+    "meets": true
+   },
+   {
+    "i": 1,
+    "from": 1,
+    "to": 3,
+    "steps": 11,
+    "visited": 340,
+    "meets": true
+   },
+   {
+    "i": 2,
+    "from": 2,
+    "to": 0,
+    "steps": null,
+    "visited": 84,
+    "meets": true
+   },
+   {
+    "i": 2,
+    "from": 2,
+    "to": 1,
+    "steps": null,
+    "visited": 132,
+    "meets": true
+   },
+   {
+    "i": 2,
+    "from": 2,
+    "to": 3,
+    "steps": 8,
+    "visited": 515,
+    "meets": true
+   },
+   {
+    "i": 3,
+    "from": 0,
+    "to": 1,
+    "steps": 25,
+    "visited": 648,
+    "meets": true
+   },
+   {
+    "i": 3,
+    "from": 0,
+    "to": 2,
+    "steps": 23,
+    "visited": 631,
+    "meets": true
+   },
+   {
+    "i": 3,
+    "from": 0,
+    "to": 3,
+    "steps": 10,
+    "visited": 1920,
+    "meets": true
+   }
+  ]
+ },
+ "solution": null,
+ "meta": {
+  "score": 36,
+  "grade": "简单",
+  "scoringVersion": 3,
+  "depth": 49,
+  "hands": 1,
+  "states": 1003,
+  "paths": 72,
+  "estimated": false,
+  "truncated": false,
+  "stopped": false,
+  "estimate": null
+ }
+}

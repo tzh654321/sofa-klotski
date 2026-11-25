@@ -14,6 +14,10 @@ const fs = require('fs');
 const path = require('path');
 
 const ORDER = ['待分类', '华容之书', '合移位', '推箱子', '迷宫', '随机型关卡'];
+/* 实验关：`levels/_lab/` 要能被页面读到（单独一个关卡集），但页面那边不把它算进「全部」。
+ * 其它以 `_` 开头的目录（_trash 等）仍然一律跳过 —— 这里只放行白名单。 */
+const LAB_SET = '_lab';
+const SET_WHITELIST = [LAB_SET];
 /* 「待分类」不是文件夹，而是 levels/ 根目录本身：
  * 没归类的关直接平铺在 levels/NN_名字.json，网页里仍显示成一个关卡集。 */
 const ROOT_SET = '待分类';
@@ -95,7 +99,7 @@ function scanSets(root) {
   const dir = levelsDir(root);
   if (!fs.existsSync(dir)) return ORDER.slice();
   const extra = fs.readdirSync(dir)
-    .filter(d => d[0] !== '_' && fs.statSync(path.join(dir, d)).isDirectory())
+    .filter(d => (d[0] !== '_' || SET_WHITELIST.indexOf(d) >= 0) && fs.statSync(path.join(dir, d)).isDirectory())
     .filter(d => ORDER.indexOf(d) < 0);
   return ORDER.concat(extra);
 }
@@ -130,4 +134,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { ORDER, ROOT_SET, readPack, scanSets, readPacks, writePacks, atomicWrite, setDir, relFile };
+module.exports = { ORDER, ROOT_SET, LAB_SET, readPack, scanSets, readPacks, writePacks, atomicWrite, setDir, relFile };

@@ -1,0 +1,5314 @@
+[
+  {
+    "raw": {
+      "w": 5,
+      "h": 5,
+      "name": "临时泊位",
+      "pieces": [
+        {
+          "id": "hero",
+          "name": "领班",
+          "color": "#ffb03a",
+          "x": 4,
+          "y": 2,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "ori": 0,
+          "hero": true
+        },
+        {
+          "id": "box",
+          "name": "木箱",
+          "color": "#d9a441",
+          "x": 1,
+          "y": 1,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "ori": 0,
+          "onceOnly": true
+        },
+        {
+          "id": "cart",
+          "name": "推车",
+          "color": "#8a7fd0",
+          "x": 2,
+          "y": 2,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "ori": 0,
+          "chainOnly": true
+        },
+        {
+          "id": "post",
+          "name": "石桩",
+          "color": "#3f4756",
+          "x": 2,
+          "y": 0,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "ori": 0,
+          "lock": true
+        }
+      ],
+      "goals": [
+        {
+          "piece": "hero",
+          "cells": [
+            [
+              0,
+              1
+            ]
+          ],
+          "label": "泊位"
+        },
+        {
+          "piece": "cart",
+          "cells": [
+            [
+              0,
+              2
+            ]
+          ],
+          "label": "泊位"
+        }
+      ]
+    },
+    "steps": 29,
+    "tab": [
+      {
+        "i": 0,
+        "from": 3,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 0,
+        "from": 3,
+        "to": 1,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 0,
+        "from": 3,
+        "to": 2,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 20,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 2,
+        "steps": 27,
+        "exhausted": false,
+        "states": 2298,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 3,
+        "steps": 8,
+        "exhausted": false,
+        "states": 2020,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 58,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 1,
+        "steps": null,
+        "exhausted": true,
+        "states": 782,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 3,
+        "steps": 9,
+        "exhausted": false,
+        "states": 1154,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 1,
+        "steps": 17,
+        "exhausted": false,
+        "states": 3141,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 2,
+        "steps": 17,
+        "exhausted": false,
+        "states": 3144,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 3,
+        "steps": 10,
+        "exhausted": false,
+        "states": 7835,
+        "valid": true
+      }
+    ],
+    "path": [
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": -1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": 1,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": -1,
+        "dy": 0,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": -1,
+        "dy": 0,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": -1,
+        "dy": 0,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": -1,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": -1,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": 1,
+        "chain": [
+          0,
+          2
+        ]
+      }
+    ],
+    "trains": [
+      7
+    ],
+    "pushes": [
+      {
+        "at": 7,
+        "chain": [
+          0,
+          1,
+          2
+        ],
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "at": 14,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "at": 15,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "at": 18,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "at": 19,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "at": 20,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "at": 23,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "at": 24,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "at": 25,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "at": 29,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": 0,
+        "dy": 1
+      }
+    ],
+    "reverseWitness": {
+      "stepsBefore": 12,
+      "state": [
+        {
+          "x": 4,
+          "y": 2,
+          "ori": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "ori": 0
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "ori": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "ori": 0
+        }
+      ],
+      "dx": -1,
+      "dy": 0
+    },
+    "exceptions": 0,
+    "phases": 7,
+    "rank": -58
+  },
+  {
+    "raw": {
+      "w": 5,
+      "h": 5,
+      "name": "临时泊位",
+      "pieces": [
+        {
+          "id": "hero",
+          "name": "领班",
+          "color": "#ffb03a",
+          "x": 4,
+          "y": 2,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "ori": 0,
+          "hero": true
+        },
+        {
+          "id": "box",
+          "name": "木箱",
+          "color": "#d9a441",
+          "x": 1,
+          "y": 1,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "ori": 0,
+          "onceOnly": true
+        },
+        {
+          "id": "cart",
+          "name": "推车",
+          "color": "#8a7fd0",
+          "x": 2,
+          "y": 2,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "ori": 0,
+          "chainOnly": true
+        },
+        {
+          "id": "post",
+          "name": "石桩",
+          "color": "#3f4756",
+          "x": 2,
+          "y": 0,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "ori": 0,
+          "lock": true
+        }
+      ],
+      "goals": [
+        {
+          "piece": "hero",
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "label": "泊位"
+        },
+        {
+          "piece": "cart",
+          "cells": [
+            [
+              0,
+              2
+            ]
+          ],
+          "label": "泊位"
+        }
+      ]
+    },
+    "steps": 30,
+    "tab": [
+      {
+        "i": 0,
+        "from": 3,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 0,
+        "from": 3,
+        "to": 1,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 0,
+        "from": 3,
+        "to": 2,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 20,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 2,
+        "steps": 28,
+        "exhausted": false,
+        "states": 2559,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 3,
+        "steps": 9,
+        "exhausted": false,
+        "states": 2950,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 58,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 1,
+        "steps": null,
+        "exhausted": true,
+        "states": 782,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 3,
+        "steps": 10,
+        "exhausted": false,
+        "states": 1465,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 1,
+        "steps": 24,
+        "exhausted": false,
+        "states": 11634,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 2,
+        "steps": 24,
+        "exhausted": false,
+        "states": 11644,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 3,
+        "steps": 11,
+        "exhausted": false,
+        "states": 12998,
+        "valid": true
+      }
+    ],
+    "path": [
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": -1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": 1,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": -1,
+        "dy": 0,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": -1,
+        "dy": 0,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": -1,
+        "dy": 0,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": -1,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": -1,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": 1,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      }
+    ],
+    "trains": [
+      7
+    ],
+    "pushes": [
+      {
+        "at": 7,
+        "chain": [
+          0,
+          1,
+          2
+        ],
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "at": 14,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "at": 15,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "at": 18,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "at": 19,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "at": 20,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "at": 23,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "at": 24,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "at": 25,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "at": 29,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": 0,
+        "dy": 1
+      }
+    ],
+    "reverseWitness": {
+      "stepsBefore": 12,
+      "state": [
+        {
+          "x": 4,
+          "y": 2,
+          "ori": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "ori": 0
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "ori": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "ori": 0
+        }
+      ],
+      "dx": -1,
+      "dy": 0
+    },
+    "exceptions": 0,
+    "phases": 7,
+    "rank": -57
+  },
+  {
+    "raw": {
+      "w": 4,
+      "h": 5,
+      "name": "临时泊位",
+      "pieces": [
+        {
+          "id": "hero",
+          "name": "领班",
+          "color": "#ffb03a",
+          "x": 1,
+          "y": 4,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "ori": 0,
+          "hero": true
+        },
+        {
+          "id": "box",
+          "name": "木箱",
+          "color": "#d9a441",
+          "x": 2,
+          "y": 2,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "ori": 0,
+          "onceOnly": true
+        },
+        {
+          "id": "cart",
+          "name": "推车",
+          "color": "#8a7fd0",
+          "x": 1,
+          "y": 1,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "ori": 0,
+          "chainOnly": true
+        },
+        {
+          "id": "post",
+          "name": "石桩",
+          "color": "#3f4756",
+          "x": 0,
+          "y": 3,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "ori": 0,
+          "lock": true
+        }
+      ],
+      "goals": [
+        {
+          "piece": "hero",
+          "cells": [
+            [
+              2,
+              1
+            ]
+          ],
+          "label": "泊位"
+        },
+        {
+          "piece": "box",
+          "cells": [
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "label": "泊位"
+        }
+      ]
+    },
+    "steps": 16,
+    "tab": [
+      {
+        "i": 0,
+        "from": 3,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 0,
+        "from": 3,
+        "to": 1,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 0,
+        "from": 3,
+        "to": 2,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 23,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 2,
+        "steps": 14,
+        "exhausted": false,
+        "states": 112,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 3,
+        "steps": 5,
+        "exhausted": false,
+        "states": 113,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 12,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 1,
+        "steps": null,
+        "exhausted": true,
+        "states": 90,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 3,
+        "steps": 7,
+        "exhausted": false,
+        "states": 250,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 1,
+        "steps": 8,
+        "exhausted": false,
+        "states": 96,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 2,
+        "steps": 8,
+        "exhausted": false,
+        "states": 96,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 3,
+        "steps": 8,
+        "exhausted": false,
+        "states": 301,
+        "valid": true
+      }
+    ],
+    "path": [
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": -1,
+        "chain": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": -1,
+        "dy": 0,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": 1,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": 1,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      }
+    ],
+    "trains": [
+      2
+    ],
+    "pushes": [
+      {
+        "at": 2,
+        "chain": [
+          0,
+          1,
+          2
+        ],
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "at": 7,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "at": 8,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "at": 11,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "at": 14,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 0,
+        "dy": 1
+      }
+    ],
+    "reverseWitness": {
+      "stepsBefore": 10,
+      "state": [
+        {
+          "x": 0,
+          "y": 1,
+          "ori": 0
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "ori": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "ori": 0
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "ori": 0
+        }
+      ],
+      "dx": 1,
+      "dy": 0,
+      "prefix": [
+        {
+          "i": 0,
+          "t": "m",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "i": 0,
+          "t": "m",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "i": 0,
+          "t": "m",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "i": 0,
+          "t": "m",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "i": 0,
+          "t": "m",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "i": 0,
+          "t": "m",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "i": 0,
+          "t": "m",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "i": 0,
+          "t": "m",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "i": 0,
+          "t": "m",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "i": 0,
+          "t": "m",
+          "dx": 0,
+          "dy": 1
+        }
+      ]
+    },
+    "exceptions": 0,
+    "phases": 5,
+    "rank": -51
+  },
+  {
+    "raw": {
+      "w": 4,
+      "h": 5,
+      "name": "临时泊位",
+      "pieces": [
+        {
+          "id": "hero",
+          "name": "领班",
+          "color": "#ffb03a",
+          "x": 1,
+          "y": 4,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "ori": 0,
+          "hero": true
+        },
+        {
+          "id": "box",
+          "name": "木箱",
+          "color": "#d9a441",
+          "x": 2,
+          "y": 2,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "ori": 0,
+          "onceOnly": true
+        },
+        {
+          "id": "cart",
+          "name": "推车",
+          "color": "#8a7fd0",
+          "x": 1,
+          "y": 1,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "ori": 0,
+          "chainOnly": true
+        },
+        {
+          "id": "post",
+          "name": "石桩",
+          "color": "#3f4756",
+          "x": 0,
+          "y": 3,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "ori": 0,
+          "lock": true
+        }
+      ],
+      "goals": [
+        {
+          "piece": "hero",
+          "cells": [
+            [
+              1,
+              1
+            ]
+          ],
+          "label": "泊位"
+        },
+        {
+          "piece": "box",
+          "cells": [
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "label": "泊位"
+        }
+      ]
+    },
+    "steps": 17,
+    "tab": [
+      {
+        "i": 0,
+        "from": 3,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 0,
+        "from": 3,
+        "to": 1,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 0,
+        "from": 3,
+        "to": 2,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 23,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 2,
+        "steps": 15,
+        "exhausted": false,
+        "states": 128,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 3,
+        "steps": 6,
+        "exhausted": false,
+        "states": 179,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 12,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 1,
+        "steps": null,
+        "exhausted": true,
+        "states": 90,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 3,
+        "steps": 7,
+        "exhausted": false,
+        "states": 247,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 1,
+        "steps": 9,
+        "exhausted": false,
+        "states": 125,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 2,
+        "steps": 9,
+        "exhausted": false,
+        "states": 125,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 3,
+        "steps": 9,
+        "exhausted": false,
+        "states": 437,
+        "valid": true
+      }
+    ],
+    "path": [
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": -1,
+        "chain": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": -1,
+        "dy": 0,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": 1,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": 1,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      }
+    ],
+    "trains": [
+      2
+    ],
+    "pushes": [
+      {
+        "at": 2,
+        "chain": [
+          0,
+          1,
+          2
+        ],
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "at": 7,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "at": 8,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "at": 11,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "at": 14,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 0,
+        "dy": 1
+      }
+    ],
+    "reverseWitness": {
+      "stepsBefore": 10,
+      "state": [
+        {
+          "x": 0,
+          "y": 1,
+          "ori": 0
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "ori": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "ori": 0
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "ori": 0
+        }
+      ],
+      "dx": 1,
+      "dy": 0,
+      "prefix": [
+        {
+          "i": 0,
+          "t": "m",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "i": 0,
+          "t": "m",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "i": 0,
+          "t": "m",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "i": 0,
+          "t": "m",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "i": 0,
+          "t": "m",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "i": 0,
+          "t": "m",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "i": 0,
+          "t": "m",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "i": 0,
+          "t": "m",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "i": 0,
+          "t": "m",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "i": 0,
+          "t": "m",
+          "dx": 0,
+          "dy": 1
+        }
+      ]
+    },
+    "exceptions": 0,
+    "phases": 5,
+    "rank": -50
+  },
+  {
+    "raw": {
+      "w": 5,
+      "h": 4,
+      "name": "临时泊位",
+      "pieces": [
+        {
+          "id": "hero",
+          "name": "领班",
+          "color": "#ffb03a",
+          "x": 4,
+          "y": 1,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "ori": 0,
+          "hero": true
+        },
+        {
+          "id": "box",
+          "name": "木箱",
+          "color": "#d9a441",
+          "x": 1,
+          "y": 1,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "ori": 0,
+          "onceOnly": true
+        },
+        {
+          "id": "cart",
+          "name": "推车",
+          "color": "#8a7fd0",
+          "x": 2,
+          "y": 1,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ori": 0,
+          "chainOnly": true
+        },
+        {
+          "id": "post",
+          "name": "石桩",
+          "color": "#3f4756",
+          "x": 1,
+          "y": 2,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ori": 0,
+          "lock": true
+        }
+      ],
+      "goals": [
+        {
+          "piece": "box",
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "label": "泊位"
+        },
+        {
+          "piece": "cart",
+          "cells": [
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "label": "泊位"
+        }
+      ]
+    },
+    "steps": 28,
+    "tab": [
+      {
+        "i": 0,
+        "from": 3,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 0,
+        "from": 3,
+        "to": 1,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 0,
+        "from": 3,
+        "to": 2,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 75,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 2,
+        "steps": 14,
+        "exhausted": false,
+        "states": 300,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 3,
+        "steps": 7,
+        "exhausted": false,
+        "states": 725,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 15,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 1,
+        "steps": null,
+        "exhausted": true,
+        "states": 928,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 3,
+        "steps": 12,
+        "exhausted": false,
+        "states": 672,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 1,
+        "steps": 18,
+        "exhausted": false,
+        "states": 4060,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 2,
+        "steps": 14,
+        "exhausted": false,
+        "states": 2017,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 3,
+        "steps": 9,
+        "exhausted": false,
+        "states": 2650,
+        "valid": true
+      }
+    ],
+    "path": [
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": 1,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": 1,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": -1,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": -1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": -1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": -1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      }
+    ],
+    "trains": [
+      7
+    ],
+    "pushes": [
+      {
+        "at": 7,
+        "chain": [
+          0,
+          1,
+          2
+        ],
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "at": 11,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "at": 16,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "at": 21,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "at": 23,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "at": 26,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "at": 27,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "at": 28,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": -1,
+        "dy": 0
+      }
+    ],
+    "reverseWitness": {
+      "stepsBefore": 0,
+      "state": [
+        {
+          "x": 4,
+          "y": 1,
+          "ori": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "ori": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "ori": 0
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "ori": 0
+        }
+      ],
+      "dx": -1,
+      "dy": 0
+    },
+    "exceptions": 0,
+    "phases": 6,
+    "rank": -49
+  },
+  {
+    "raw": {
+      "w": 5,
+      "h": 4,
+      "name": "临时泊位",
+      "pieces": [
+        {
+          "id": "hero",
+          "name": "领班",
+          "color": "#ffb03a",
+          "x": 4,
+          "y": 1,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "ori": 0,
+          "hero": true
+        },
+        {
+          "id": "box",
+          "name": "木箱",
+          "color": "#d9a441",
+          "x": 1,
+          "y": 1,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "ori": 0,
+          "onceOnly": true
+        },
+        {
+          "id": "cart",
+          "name": "推车",
+          "color": "#8a7fd0",
+          "x": 2,
+          "y": 1,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ori": 0,
+          "chainOnly": true
+        },
+        {
+          "id": "post",
+          "name": "石桩",
+          "color": "#3f4756",
+          "x": 1,
+          "y": 2,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ori": 0,
+          "lock": true
+        }
+      ],
+      "goals": [
+        {
+          "piece": "hero",
+          "cells": [
+            [
+              1,
+              0
+            ]
+          ],
+          "label": "泊位"
+        },
+        {
+          "piece": "box",
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "label": "泊位"
+        },
+        {
+          "piece": "cart",
+          "cells": [
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "label": "泊位"
+        }
+      ]
+    },
+    "steps": 28,
+    "tab": [
+      {
+        "i": 0,
+        "from": 3,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 0,
+        "from": 3,
+        "to": 1,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 0,
+        "from": 3,
+        "to": 2,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 75,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 2,
+        "steps": 18,
+        "exhausted": false,
+        "states": 619,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 3,
+        "steps": 10,
+        "exhausted": false,
+        "states": 1758,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 15,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 1,
+        "steps": null,
+        "exhausted": true,
+        "states": 928,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 3,
+        "steps": 14,
+        "exhausted": false,
+        "states": 1068,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 1,
+        "steps": 18,
+        "exhausted": false,
+        "states": 4060,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 2,
+        "steps": 16,
+        "exhausted": false,
+        "states": 3749,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 3,
+        "steps": 10,
+        "exhausted": false,
+        "states": 3288,
+        "valid": true
+      }
+    ],
+    "path": [
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": 1,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": 1,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": -1,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": -1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": -1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": -1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      }
+    ],
+    "trains": [
+      7
+    ],
+    "pushes": [
+      {
+        "at": 7,
+        "chain": [
+          0,
+          1,
+          2
+        ],
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "at": 11,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "at": 16,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "at": 21,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "at": 23,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "at": 26,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "at": 27,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "at": 28,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": -1,
+        "dy": 0
+      }
+    ],
+    "reverseWitness": {
+      "stepsBefore": 0,
+      "state": [
+        {
+          "x": 4,
+          "y": 1,
+          "ori": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "ori": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "ori": 0
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "ori": 0
+        }
+      ],
+      "dx": -1,
+      "dy": 0
+    },
+    "exceptions": 0,
+    "phases": 6,
+    "rank": -49
+  },
+  {
+    "raw": {
+      "w": 4,
+      "h": 5,
+      "name": "临时泊位",
+      "pieces": [
+        {
+          "id": "hero",
+          "name": "领班",
+          "color": "#ffb03a",
+          "x": 1,
+          "y": 4,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "ori": 0,
+          "hero": true
+        },
+        {
+          "id": "box",
+          "name": "木箱",
+          "color": "#d9a441",
+          "x": 1,
+          "y": 1,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "ori": 0,
+          "onceOnly": true
+        },
+        {
+          "id": "cart",
+          "name": "推车",
+          "color": "#8a7fd0",
+          "x": 1,
+          "y": 3,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "ori": 0,
+          "chainOnly": true
+        },
+        {
+          "id": "post",
+          "name": "石桩",
+          "color": "#3f4756",
+          "x": 0,
+          "y": 1,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "ori": 0,
+          "lock": true
+        }
+      ],
+      "goals": [
+        {
+          "piece": "box",
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "label": "泊位"
+        },
+        {
+          "piece": "cart",
+          "cells": [
+            [
+              3,
+              2
+            ]
+          ],
+          "label": "泊位"
+        }
+      ]
+    },
+    "steps": 29,
+    "tab": [
+      {
+        "i": 0,
+        "from": 3,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 0,
+        "from": 3,
+        "to": 1,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 0,
+        "from": 3,
+        "to": 2,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 156,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 2,
+        "steps": 27,
+        "exhausted": false,
+        "states": 609,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 3,
+        "steps": 8,
+        "exhausted": false,
+        "states": 697,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 27,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 1,
+        "steps": null,
+        "exhausted": true,
+        "states": 578,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 3,
+        "steps": 13,
+        "exhausted": false,
+        "states": 887,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 1,
+        "steps": 13,
+        "exhausted": false,
+        "states": 816,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 2,
+        "steps": 13,
+        "exhausted": false,
+        "states": 842,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 3,
+        "steps": 7,
+        "exhausted": false,
+        "states": 878,
+        "valid": true
+      }
+    ],
+    "path": [
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": 1,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": -1,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": -1,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": -1,
+        "chain": [
+          0,
+          1
+        ]
+      }
+    ],
+    "trains": [
+      21
+    ],
+    "pushes": [
+      {
+        "at": 3,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "at": 12,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "at": 21,
+        "chain": [
+          0,
+          1,
+          2
+        ],
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "at": 24,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "at": 27,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "at": 29,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 0,
+        "dy": -1
+      }
+    ],
+    "reverseWitness": {
+      "stepsBefore": 0,
+      "state": [
+        {
+          "x": 1,
+          "y": 4,
+          "ori": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "ori": 0
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "ori": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "ori": 0
+        }
+      ],
+      "dx": 0,
+      "dy": -1
+    },
+    "exceptions": 0,
+    "phases": 6,
+    "rank": -48
+  },
+  {
+    "raw": {
+      "w": 4,
+      "h": 5,
+      "name": "临时泊位",
+      "pieces": [
+        {
+          "id": "hero",
+          "name": "领班",
+          "color": "#ffb03a",
+          "x": 1,
+          "y": 4,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "ori": 0,
+          "hero": true
+        },
+        {
+          "id": "box",
+          "name": "木箱",
+          "color": "#d9a441",
+          "x": 1,
+          "y": 1,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "ori": 0,
+          "onceOnly": true
+        },
+        {
+          "id": "cart",
+          "name": "推车",
+          "color": "#8a7fd0",
+          "x": 1,
+          "y": 3,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "ori": 0,
+          "chainOnly": true
+        },
+        {
+          "id": "post",
+          "name": "石桩",
+          "color": "#3f4756",
+          "x": 0,
+          "y": 1,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "ori": 0,
+          "lock": true
+        }
+      ],
+      "goals": [
+        {
+          "piece": "hero",
+          "cells": [
+            [
+              2,
+              2
+            ]
+          ],
+          "label": "泊位"
+        },
+        {
+          "piece": "box",
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "label": "泊位"
+        },
+        {
+          "piece": "cart",
+          "cells": [
+            [
+              3,
+              2
+            ]
+          ],
+          "label": "泊位"
+        }
+      ]
+    },
+    "steps": 29,
+    "tab": [
+      {
+        "i": 0,
+        "from": 3,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 0,
+        "from": 3,
+        "to": 1,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 0,
+        "from": 3,
+        "to": 2,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 156,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 2,
+        "steps": 27,
+        "exhausted": false,
+        "states": 609,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 3,
+        "steps": 8,
+        "exhausted": false,
+        "states": 697,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 27,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 1,
+        "steps": null,
+        "exhausted": true,
+        "states": 578,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 3,
+        "steps": 15,
+        "exhausted": false,
+        "states": 1359,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 1,
+        "steps": 13,
+        "exhausted": false,
+        "states": 816,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 2,
+        "steps": 13,
+        "exhausted": false,
+        "states": 842,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 3,
+        "steps": 8,
+        "exhausted": false,
+        "states": 1555,
+        "valid": true
+      }
+    ],
+    "path": [
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": 1,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": -1,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": -1,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": -1,
+        "chain": [
+          0,
+          1
+        ]
+      }
+    ],
+    "trains": [
+      21
+    ],
+    "pushes": [
+      {
+        "at": 3,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "at": 12,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "at": 21,
+        "chain": [
+          0,
+          1,
+          2
+        ],
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "at": 24,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "at": 27,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "at": 29,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 0,
+        "dy": -1
+      }
+    ],
+    "reverseWitness": {
+      "stepsBefore": 0,
+      "state": [
+        {
+          "x": 1,
+          "y": 4,
+          "ori": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "ori": 0
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "ori": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "ori": 0
+        }
+      ],
+      "dx": 0,
+      "dy": -1
+    },
+    "exceptions": 0,
+    "phases": 6,
+    "rank": -48
+  },
+  {
+    "raw": {
+      "w": 5,
+      "h": 4,
+      "name": "临时泊位",
+      "pieces": [
+        {
+          "id": "hero",
+          "name": "领班",
+          "color": "#ffb03a",
+          "x": 2,
+          "y": 0,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "ori": 0,
+          "hero": true
+        },
+        {
+          "id": "box",
+          "name": "木箱",
+          "color": "#d9a441",
+          "x": 1,
+          "y": 1,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "ori": 0,
+          "onceOnly": true
+        },
+        {
+          "id": "cart",
+          "name": "推车",
+          "color": "#8a7fd0",
+          "x": 1,
+          "y": 2,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ori": 0,
+          "chainOnly": true
+        },
+        {
+          "id": "post",
+          "name": "石桩",
+          "color": "#3f4756",
+          "x": 3,
+          "y": 2,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "ori": 0,
+          "lock": true
+        }
+      ],
+      "goals": [
+        {
+          "piece": "box",
+          "cells": [
+            [
+              4,
+              0
+            ]
+          ],
+          "label": "泊位"
+        },
+        {
+          "piece": "cart",
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "label": "泊位"
+        }
+      ]
+    },
+    "steps": 31,
+    "tab": [
+      {
+        "i": 0,
+        "from": 3,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 0,
+        "from": 3,
+        "to": 1,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 0,
+        "from": 3,
+        "to": 2,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 30,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 2,
+        "steps": 19,
+        "exhausted": false,
+        "states": 703,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 3,
+        "steps": 16,
+        "exhausted": false,
+        "states": 2554,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 123,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 1,
+        "steps": null,
+        "exhausted": true,
+        "states": 812,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 3,
+        "steps": 9,
+        "exhausted": false,
+        "states": 1110,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 1,
+        "steps": 13,
+        "exhausted": false,
+        "states": 810,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 2,
+        "steps": 13,
+        "exhausted": false,
+        "states": 1124,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 3,
+        "steps": 9,
+        "exhausted": false,
+        "states": 2397,
+        "valid": true
+      }
+    ],
+    "path": [
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": -1,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": -1,
+        "dy": 0,
+        "chain": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": 1,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": 1,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": -1,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      }
+    ],
+    "trains": [
+      20
+    ],
+    "pushes": [
+      {
+        "at": 4,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "at": 5,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "at": 11,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "at": 20,
+        "chain": [
+          0,
+          1,
+          2
+        ],
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "at": 24,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "at": 25,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "at": 27,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "at": 30,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "at": 31,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 1,
+        "dy": 0
+      }
+    ],
+    "reverseWitness": {
+      "stepsBefore": 13,
+      "state": [
+        {
+          "x": 0,
+          "y": 1,
+          "ori": 0
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "ori": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "ori": 0
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "ori": 0
+        }
+      ],
+      "dx": 1,
+      "dy": 0
+    },
+    "exceptions": 0,
+    "phases": 6,
+    "rank": -46
+  },
+  {
+    "raw": {
+      "w": 5,
+      "h": 4,
+      "name": "临时泊位",
+      "pieces": [
+        {
+          "id": "hero",
+          "name": "领班",
+          "color": "#ffb03a",
+          "x": 2,
+          "y": 0,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "ori": 0,
+          "hero": true
+        },
+        {
+          "id": "box",
+          "name": "木箱",
+          "color": "#d9a441",
+          "x": 1,
+          "y": 1,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "ori": 0,
+          "onceOnly": true
+        },
+        {
+          "id": "cart",
+          "name": "推车",
+          "color": "#8a7fd0",
+          "x": 1,
+          "y": 2,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ori": 0,
+          "chainOnly": true
+        },
+        {
+          "id": "post",
+          "name": "石桩",
+          "color": "#3f4756",
+          "x": 3,
+          "y": 2,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "ori": 0,
+          "lock": true
+        }
+      ],
+      "goals": [
+        {
+          "piece": "hero",
+          "cells": [
+            [
+              3,
+              0
+            ]
+          ],
+          "label": "泊位"
+        },
+        {
+          "piece": "box",
+          "cells": [
+            [
+              4,
+              0
+            ]
+          ],
+          "label": "泊位"
+        },
+        {
+          "piece": "cart",
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "label": "泊位"
+        }
+      ]
+    },
+    "steps": 31,
+    "tab": [
+      {
+        "i": 0,
+        "from": 3,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 0,
+        "from": 3,
+        "to": 1,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 0,
+        "from": 3,
+        "to": 2,
+        "steps": null,
+        "exhausted": true,
+        "states": 1,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 30,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 2,
+        "steps": 23,
+        "exhausted": false,
+        "states": 981,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 3,
+        "steps": 18,
+        "exhausted": false,
+        "states": 2806,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 0,
+        "steps": null,
+        "exhausted": true,
+        "states": 123,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 1,
+        "steps": null,
+        "exhausted": true,
+        "states": 812,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 3,
+        "steps": 9,
+        "exhausted": false,
+        "states": 1110,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 1,
+        "steps": 13,
+        "exhausted": false,
+        "states": 810,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 2,
+        "steps": 13,
+        "exhausted": false,
+        "states": 1124,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 3,
+        "steps": 9,
+        "exhausted": false,
+        "states": 2397,
+        "valid": true
+      }
+    ],
+    "path": [
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": -1,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": -1,
+        "dy": 0,
+        "chain": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": 1,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": 1,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": -1,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      }
+    ],
+    "trains": [
+      20
+    ],
+    "pushes": [
+      {
+        "at": 4,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "at": 5,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "at": 11,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "at": 20,
+        "chain": [
+          0,
+          1,
+          2
+        ],
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "at": 24,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "at": 25,
+        "chain": [
+          0,
+          2
+        ],
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "at": 27,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "at": 30,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "at": 31,
+        "chain": [
+          0,
+          1
+        ],
+        "dx": 1,
+        "dy": 0
+      }
+    ],
+    "reverseWitness": {
+      "stepsBefore": 13,
+      "state": [
+        {
+          "x": 0,
+          "y": 1,
+          "ori": 0
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "ori": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "ori": 0
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "ori": 0
+        }
+      ],
+      "dx": 1,
+      "dy": 0
+    },
+    "exceptions": 0,
+    "phases": 6,
+    "rank": -46
+  }
+]

@@ -165,6 +165,7 @@
   </div>
   <div class="stat">
     <label class="chk" title="显示/隐藏棋盘上的目标框"><input type="checkbox" id="cbGoalBox" checked>目标框</label>
+    <span>步数 <b id="stSteps">0</b></span>
     <span>手数 <b id="stMoves">0</b></span>
     <span>目标 <b id="stGoals">—</b></span>
     <span id="stVerdict">—</span>
@@ -507,7 +508,7 @@ let lastBoardCell = null;
 /* 框选：selSet 是当前框住的块下标；boxSel 是正在拖的矩形（格子坐标） */
 let selSet = new Set();
 let boxSel = null;
-let hands = 0, history = [];
+let hands = 0, stepNow = 0, history = [];
 let solution = null, playTimer = null, anim = null;
 let fileSolution = null;          // 关卡文件里存的参考解法（= 磁盘上那份 json 的 solution）
 let palShape = null, uid = 1;
@@ -585,7 +586,7 @@ function loadLevel(r) {
   // 随机型关卡：编辑的是基准态，试玩/求解一进来就出题（否则看到的是"已经还原"的盘面）
   if (raw.shuffle && mode !== 'edit') st = newRound();
   stopJob(true);                       // 切换关卡时把还在跑的分析/求解停掉
-  sel = null; hands = 0; history = []; solution = null; anim = null;
+  sel = null; hands = 0; stepNow = 0; history = []; solution = null; anim = null;
   selSet.clear(); boxSel = null; lastBoardCell = null;    // 换关后旧下标全废
   pickCycle = { key: '', k: 0 };
   palShape = null; lastDiff = raw.meta || null; goalSel = -1;
@@ -1508,6 +1509,7 @@ function tryStep(i, dx, dy) {
   if (!mv) return false;
   const mates = twinMates(i);          // 必须在移动前算：动完位置就变了
   st = K.apply(st, mv);
+  stepNow++;
   for (const j of mates) {
     const mj = pick(j);
     if (mj) st = K.apply(st, mj);
@@ -1527,6 +1529,7 @@ function tryTurn(i, d) {
   // 单块旋转也带真实转轴：按圆弧走，不直线滑过邻块
   playMoveAll(before, mv.t === 'cr' ? 320 : 210, mv);
   hands++;
+  stepNow++;
   return true;
 }
 
@@ -2100,7 +2103,7 @@ document.addEventListener('keydown', e => {
 
 /* ══════════ 编辑操作 ══════════ */
 function snapshot() {
-  return { st: st.map(s => ({ ...s })), hands, raw: JSON.parse(JSON.stringify(raw)) };
+  return { st: st.map(s => ({ ...s })), hands, stepNow, raw: JSON.parse(JSON.stringify(raw)) };
 }
 function pushHist() { history.push(snapshot()); if (history.length > 200) history.shift(); solution = null; }
 function undo() {
@@ -2108,7 +2111,7 @@ function undo() {
   if (!s) return;
   const n0 = raw.pieces.length;
   raw = s.raw; L = parseRaw(raw);
-  st = s.st.map(x => ({ ...x })); hands = s.hands; sel = null; anim = null;
+  st = s.st.map(x => ({ ...x })); hands = s.hands; stepNow = s.stepNow == null ? 0 : s.stepNow; sel = null; anim = null;
   // 块数没变（多半是整组挪动/旋转）就保住框选，接着还能继续调；增删过就作废
   selSet = raw.pieces.length === n0 ? new Set([...selSet].filter(i => i < raw.pieces.length)) : new Set();
   boxSel = null;
@@ -2128,7 +2131,7 @@ function reset() {
   playAt = 0;
   st = raw.shuffle ? newRound() : K.initialState(raw);
   if (!raw.shuffle) roundStart = st.map(s => ({ ...s }));
-  hands = 0; sel = null; history = []; solution = null;
+  hands = 0; stepNow = 0; sel = null; history = []; solution = null;
   selSet.clear(); boxSel = null;
   const bar = document.getElementById('seekBar');
   if (bar) bar.value = '0';
@@ -2834,7 +2837,7 @@ function jumpToHand(k) {
   for (let i = 0; i < k; i++) si += solution.hands[i].n || 1;
   anim = null;
   st = stateAt(si);
-  playAt = si; hands = k;
+  playAt = si; hands = k; stepNow = si;
   render(); updateUI(); markStep(k - 1);
   const bar = document.getElementById('seekBar');
   if (bar) bar.value = String(k);
@@ -2862,6 +2865,7 @@ function playStepOnce() {
   const base = rot ? 300 : Math.min(560, 150 + 55 * (k - si - 1));
   playMoveAll(prev, Math.max(16, Math.round(base / playSpeed)), mv0);
   playAt = k;
+  stepNow = playAt;
   hands = handsAtStep(solution, playAt);
   markStep(hands - 1);
   const n = solution.hands.length;
@@ -2882,7 +2886,7 @@ function playSolution(resume) {
   playPaused = false;
   playAt = 0;
   st = stateAt(0);
-  hands = 0; render(); updateUI(); markStep(-1);
+  hands = 0; stepNow = 0; render(); updateUI(); markStep(-1);
   const bar = document.getElementById('seekBar');
   if (bar) bar.value = '0';
   schedulePlay();
@@ -3317,6 +3321,7 @@ function checkWin() {
   return K.isGoal(L, st, raw.goals);
 }
 function updateUI() {
+  document.getElementById('stSteps').textContent = stepNow;
   document.getElementById('stMoves').textContent = hands;
   const p15card = document.getElementById('p15Card');
   const is15 = !!(window.Puzzle15 && raw.pieces.length === 15 && L.w === 4 && L.h === 4);
@@ -3551,6 +3556,10 @@ let diskBusy = 0;          // 在飞的写盘请求数（测试用来等落盘�
 const LIB_STORE = 'sofa-klotski.libs.v2';
 const LIB_STORE_V1 = 'sofa-klotski.libs.v1';
 const SET_ORDER = ['待分类', '华容之书', '合移位', '推箱子', '迷宫', '随机型关卡'];
+/* 实验关卡集 `levels/_lab/`：页面要能读到（单独一个关卡集），但**不算进「全部」和总数**。 */
+const LAB_SET = '_lab';
+const isLabEntry = e => (e.set || '待分类') === LAB_SET;
+const mainLib = () => lib.filter(e => !isLabEntry(e));
 let lib = [];             // [{ key, src:'pack'|'custom', set, name, tip, level, meta, solution }]
 let curLib = null;        // 当前载入的条目 key
 let curSet = '全部';       // 关卡集筛选
@@ -3862,7 +3871,7 @@ function buildSetBar() {
   const host = document.getElementById('setBar');
   if (!host) return;
   host.innerHTML = '';
-  const total = lib.length;
+  const total = mainLib().length;               // 「全部」不含 _lab
   const mk = (label, set, n) => {
     const b = document.createElement('button');
     b.dataset.set = set;
@@ -3915,7 +3924,7 @@ function buildLevelList() {
   buildSetBar();
   const sel = document.getElementById('lvSort');
   if (sel && sel.value !== lvSort) sel.value = lvSort;
-  const all = curSet === '全部' ? lib : lib.filter(e => (e.set || '待分类') === curSet);
+  const all = curSet === '全部' ? mainLib() : lib.filter(e => (e.set || '待分类') === curSet);
   const list = sortEntries(all);
 
   // 默认排序时按目录分组（子文件夹折叠）；其它排序就用平铺列表，一眼看到全局顺序
@@ -3946,7 +3955,7 @@ function buildLevelList() {
   }
 
   const cnt = document.getElementById('libCount');
-  if (cnt) cnt.textContent = all.length + (curSet === '全部' ? '' : ' / ' + lib.length);
+  if (cnt) cnt.textContent = all.length + (curSet === '全部' ? '' : ' / ' + mainLib().length);
 }
 
 function renderLevelRow(host, e, indented) {
@@ -4065,7 +4074,8 @@ async function deleteLibEntry(i, row) {
   persistLib();
   if (gone.key === curLib) {
     curLib = null;
-    const first = lib.filter(e => curSet === '全部' || (e.set || '待分类') === curSet)[0] || lib[0];
+    const pool = curSet === '全部' ? mainLib() : lib.filter(e => (e.set || '待分类') === curSet);
+    const first = pool[0] || lib[0];
     if (first) loadLibEntry(lib.indexOf(first));
   }
   buildLevelList();

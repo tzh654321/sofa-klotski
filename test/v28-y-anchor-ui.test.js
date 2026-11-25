@@ -13,6 +13,14 @@ const { launch, sleep } = require('./cdp.js');
       : (fail++, console.log('  FAIL  ' + m + (x !== undefined ? ' -> ' + JSON.stringify(x) : '')));
   };
 
+  /* 「Y 阵」2026-11-22 被归档到 levels/_trash/，关卡包里已经没有它了 —— 跳过而不是报红 */
+  const hasY = await ev(`lib.some(e=>e.name==='Y 阵')`);
+  if (!hasY) {
+    console.log('SKIP  「Y 阵」已归档（levels/_trash/合移位/14_Y阵.json），页面回归跳过');
+    await b.close();
+    process.exit(0);
+  }
+
   console.log('[1] 从关卡库载入 Y 阵');
   await ev(`loadLibEntry(lib.findIndex(e=>e.name==='Y 阵')); void 0`);
   await sleep(450);

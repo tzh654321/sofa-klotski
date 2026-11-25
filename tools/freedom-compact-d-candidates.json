@@ -1,0 +1,617 @@
+[
+  {
+    "raw": {
+      "w": 5,
+      "h": 4,
+      "name": "错位分拣",
+      "pieces": [
+        {
+          "id": "p0",
+          "x": 0,
+          "y": 1,
+          "ori": 0,
+          "shape": "1x1",
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "name": "分拣员",
+          "color": "#ffb03a",
+          "hero": true
+        },
+        {
+          "id": "p1",
+          "x": 3,
+          "y": 2,
+          "ori": 0,
+          "shape": "1x1",
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "name": "木箱",
+          "color": "#d9a441",
+          "onceOnly": true
+        },
+        {
+          "id": "p2",
+          "x": 1,
+          "y": 2,
+          "ori": 0,
+          "shape": "1x1",
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "name": "托盘",
+          "color": "#8a7fd0",
+          "chainOnly": true
+        },
+        {
+          "id": "p3",
+          "x": 2,
+          "y": 2,
+          "ori": 0,
+          "shape": "1x1",
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "name": "中桩",
+          "color": "#3f4756",
+          "lock": true
+        },
+        {
+          "id": "p4",
+          "x": 2,
+          "y": 0,
+          "ori": 0,
+          "shape": "1x1",
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "name": "北桩",
+          "color": "#3f4756",
+          "lock": true
+        }
+      ],
+      "goals": [
+        {
+          "piece": "p0",
+          "cells": [
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "piece": "p1",
+          "cells": [
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "piece": "p2",
+          "cells": [
+            [
+              3,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    "attrs": [
+      3,
+      1,
+      2,
+      0,
+      0
+    ],
+    "steps": 42,
+    "hands": 1,
+    "pushes": [
+      4,
+      7,
+      8,
+      14,
+      17,
+      18,
+      29,
+      30,
+      33,
+      34
+    ],
+    "trains": [
+      {
+        "step": 14,
+        "move": {
+          "i": 0,
+          "t": "p",
+          "dx": 0,
+          "dy": -1,
+          "chain": [
+            0,
+            1,
+            2
+          ]
+        },
+        "before": [
+          {
+            "x": 3,
+            "y": 3,
+            "ori": 0
+          },
+          {
+            "x": 3,
+            "y": 2,
+            "ori": 0
+          },
+          {
+            "x": 3,
+            "y": 1,
+            "ori": 0
+          },
+          {
+            "x": 2,
+            "y": 2,
+            "ori": 0
+          },
+          {
+            "x": 2,
+            "y": 0,
+            "ori": 0
+          }
+        ]
+      }
+    ],
+    "exceptions": 0,
+    "table": [
+      {
+        "i": 2,
+        "from": 2,
+        "to": 0,
+        "steps": null,
+        "visited": 256,
+        "exhausted": true,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 1,
+        "steps": null,
+        "visited": 3690,
+        "exhausted": true,
+        "valid": true
+      },
+      {
+        "i": 2,
+        "from": 2,
+        "to": 3,
+        "steps": 8,
+        "visited": 683,
+        "exhausted": false,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 0,
+        "steps": null,
+        "visited": 256,
+        "exhausted": true,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 2,
+        "steps": 38,
+        "visited": 4160,
+        "exhausted": false,
+        "valid": true
+      },
+      {
+        "i": 1,
+        "from": 1,
+        "to": 3,
+        "steps": 14,
+        "visited": 3887,
+        "exhausted": false,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 1,
+        "steps": 22,
+        "visited": 35000,
+        "exhausted": false,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 2,
+        "steps": 22,
+        "visited": 39721,
+        "exhausted": false,
+        "valid": true
+      },
+      {
+        "i": 3,
+        "from": 0,
+        "to": 3,
+        "steps": 13,
+        "visited": 45445,
+        "exhausted": false,
+        "valid": true
+      },
+      {
+        "i": 4,
+        "from": 0,
+        "to": 1,
+        "steps": 22,
+        "visited": 8183,
+        "exhausted": false,
+        "valid": true
+      },
+      {
+        "i": 4,
+        "from": 0,
+        "to": 2,
+        "steps": 14,
+        "visited": 1572,
+        "exhausted": false,
+        "valid": true
+      },
+      {
+        "i": 4,
+        "from": 0,
+        "to": 3,
+        "steps": 14,
+        "visited": 14162,
+        "exhausted": false,
+        "valid": true
+      },
+      {
+        "i": 0,
+        "from": 3,
+        "to": 0,
+        "steps": null,
+        "visited": 1,
+        "exhausted": true,
+        "valid": true
+      },
+      {
+        "i": 0,
+        "from": 3,
+        "to": 1,
+        "steps": null,
+        "visited": 1,
+        "exhausted": true,
+        "valid": true
+      },
+      {
+        "i": 0,
+        "from": 3,
+        "to": 2,
+        "steps": null,
+        "visited": 1,
+        "exhausted": true,
+        "valid": true
+      }
+    ],
+    "moves": [
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": -1,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": -1,
+        "chain": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": -1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": -1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": 1,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 0,
+        "dy": 1,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "p",
+        "dx": 1,
+        "dy": 0,
+        "chain": [
+          0,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": -1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      },
+      {
+        "i": 0,
+        "t": "m",
+        "dx": 0,
+        "dy": 1
+      }
+    ]
+  }
+]

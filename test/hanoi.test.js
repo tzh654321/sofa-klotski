@@ -16,8 +16,8 @@ const ok = (c, m, x) => {
 };
 
 console.log('[1] 关卡文件与滑块命名');
-const file = path.join(__dirname, '..', 'levels', '合移位', '05_汉诺塔.json');
-ok(fs.existsSync(file), '合移位/05_汉诺塔.json 存在');
+const file = path.join(__dirname, '..', 'levels', '合移位', '11_汉诺塔.json');
+ok(fs.existsSync(file), '合移位/11_汉诺塔.json 存在（2026-11-22 由 05 改名）');
 const rec = JSON.parse(fs.readFileSync(file, 'utf8'));
 const lv = rec.level;
 ok(rec.name === '汉诺塔' && lv.name === '汉诺塔', '关卡名是汉诺塔');

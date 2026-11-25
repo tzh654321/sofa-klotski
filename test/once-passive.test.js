@@ -1,9 +1,11 @@
 /* 「一次被动」(onceOnly) 引擎回归
  *   node test/once-passive.test.js
  *
- * 语义：块本身不产生任何走法；只有「发起块直接撞上来」时跟着走一格；
- * 它不再把推力传给下一块 —— 所以推箱子里「不能连推两个箱子」自动成立。
- * 与被动(chainOnly)并列：被动块会继续把推力往后传，能连推一串。
+ * 语义（2026-11-23 修正）：块本身不产生任何走法；只有「发起块直接撞上来」时跟着走一格。
+ * 关键的不对称：
+ *   普通 → 一次被动 → 被动   可以推（一次被动被直接撞到时照常把力传下去）
+ *   普通 → 被动 → 一次被动   推不动（一次被动不能间接受力）
+ * 推箱子仍然是「不能连推两个箱子」：第二只箱子正是一次被动间接受力。
  */
 const K = require('../sofa-klotski.js');
 
@@ -43,16 +45,29 @@ console.log('\n[2] 直接推：只走一格、只带一个块');
   ok(K.moves(o.L, after).some(m => m.t === 'p' && m.i === 0 && m.dx === 1), '下一格还空着，能继续推');
 }
 
-console.log('\n[3] 不再传力：这几种情况整推作废');
+console.log('\n[3] 整推作废的几种情况');
 const cases = [
-  ['箱子后面还有箱子', [{}, { onceOnly: true }, { onceOnly: true }, null]],
-  ['箱子后面有被动块', [{}, { onceOnly: true }, { chainOnly: true }, null]],
-  ['箱子后面有普通块', [{}, { onceOnly: true }, {}, null]],
+  ['箱子后面还有箱子（第二只间接受力）', [{}, { onceOnly: true }, { onceOnly: true }, null]],
   ['箱子后面是锁定的墙', [{}, { onceOnly: true }, { lock: true }, null]],
   ['被动块间接撞上箱子', [{}, { chainOnly: true }, { onceOnly: true }, null]],
   ['普通块间接撞上箱子', [{}, {}, { onceOnly: true }, null]]
 ];
 for (const [name, ps] of cases) ok(!pushRight(build(ps)), name + ' → 没有推的走法');
+
+console.log('\n[3b] 箱子被直接撞到时，会把力传给它后面的块（不对称的另一半）');
+{
+  const backPassive = build([{}, { onceOnly: true }, { chainOnly: true }, null]);
+  const p1 = pushRight(backPassive);
+  ok(!!p1 && p1.chain.length === 3, '箱子后面有被动块 → 一起推走（3 块）', p1 && p1.chain);
+
+  const backNormal = build([{}, { onceOnly: true }, {}, null]);
+  const p2 = pushRight(backNormal);
+  ok(!!p2 && p2.chain.length === 3, '箱子后面有普通块 → 一起推走（3 块）', p2 && p2.chain);
+
+  // 再往后还有一个一次被动块 → 那个是间接受力，整推作废
+  const deep = build([{}, { onceOnly: true }, { chainOnly: true }, { onceOnly: true }]);
+  ok(!pushRight(deep), '力传到第二个一次被动块就作废', deep.ms.filter(m => m.i === 0 && m.dx === 1));
+}
 
 console.log('\n[4] 与「被动」并列：被动块仍然能连推一串');
 {

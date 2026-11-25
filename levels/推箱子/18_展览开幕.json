@@ -1,0 +1,299 @@
+{
+ "set": "推箱子",
+ "id": "待分类-18",
+ "lvKey": "freedom-playable-18",
+ "name": "展览开幕",
+ "origin": "四属性设计",
+ "note": "两根石桩夹着中央通道。让展品在底座上到位。",
+ "source": "designed",
+ "level": {
+  "name": "展览开幕",
+  "w": 5,
+  "h": 5,
+  "goals": [
+   {
+    "piece": "p1",
+    "cells": [
+     [
+      1,
+      3
+     ]
+    ],
+    "label": "木箱到位"
+   },
+   {
+    "piece": "p2",
+    "cells": [
+     [
+      1,
+      2
+     ]
+    ],
+    "label": "托盘到位"
+   }
+  ],
+  "pieces": [
+   {
+    "id": "p0",
+    "x": 3,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#ffb03a",
+    "name": "调度员",
+    "hero": true
+   },
+   {
+    "id": "p1",
+    "x": 3,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#2a296a",
+    "name": "底座",
+    "hero": false,
+    "onceOnly": true
+   },
+   {
+    "id": "p2",
+    "x": 2,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#8bc0c1",
+    "name": "展品",
+    "hero": false,
+    "chainOnly": true
+   },
+   {
+    "id": "p3",
+    "x": 2,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#3f4756",
+    "name": "北桩",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "p4",
+    "x": 2,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#3f4756",
+    "name": "南桩",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u1",
+    "x": 0,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#c18bb5",
+    "name": "观众",
+    "hero": false,
+    "chainOnly": true
+   },
+   {
+    "id": "u2",
+    "x": 2,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#8c8bc1",
+    "name": "设备",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u4",
+    "x": 4,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#8c8bc1",
+    "name": "观众",
+    "hero": false,
+    "chainOnly": true
+   },
+   {
+    "id": "u5",
+    "x": 1,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#dbe557",
+    "name": "调皮观众",
+    "hero": false,
+    "chainOnly": true
+   }
+  ],
+  "note": "两根石桩夹着中央通道。让展品在底座上到位。",
+  "meta": {
+   "score": 43,
+   "grade": "中等",
+   "scoringVersion": 3,
+   "estimate": null,
+   "truncated": false,
+   "stopped": false,
+   "depth": 95,
+   "hands": 1,
+   "states": 17103,
+   "paths": 2,
+   "estimated": false
+  }
+ },
+ "freedom": {
+  "base": 45,
+  "attrs": [
+   3,
+   1,
+   2,
+   0,
+   0
+  ],
+  "pushes": 9,
+  "chains": 1,
+  "reverseBlocked": true,
+  "table": [
+   {
+    "i": 0,
+    "from": 3,
+    "to": 0,
+    "steps": null,
+    "visited": 1,
+    "meets": true
+   },
+   {
+    "i": 0,
+    "from": 3,
+    "to": 1,
+    "steps": null,
+    "visited": 1,
+    "meets": true
+   },
+   {
+    "i": 0,
+    "from": 3,
+    "to": 2,
+    "steps": null,
+    "visited": 1,
+    "meets": true
+   },
+   {
+    "i": 1,
+    "from": 1,
+    "to": 0,
+    "steps": null,
+    "visited": 21,
+    "meets": true
+   },
+   {
+    "i": 1,
+    "from": 1,
+    "to": 2,
+    "steps": 25,
+    "visited": 7184,
+    "meets": true
+   },
+   {
+    "i": 1,
+    "from": 1,
+    "to": 3,
+    "steps": 11,
+    "visited": 4129,
+    "meets": true
+   },
+   {
+    "i": 2,
+    "from": 2,
+    "to": 0,
+    "steps": null,
+    "visited": 273,
+    "meets": true
+   },
+   {
+    "i": 2,
+    "from": 2,
+    "to": 1,
+    "steps": null,
+    "visited": 10046,
+    "meets": true
+   },
+   {
+    "i": 2,
+    "from": 2,
+    "to": 3,
+    "steps": 11,
+    "visited": 4886,
+    "meets": true
+   },
+   {
+    "i": 3,
+    "from": 0,
+    "to": 1,
+    "steps": 29,
+    "visited": 196885,
+    "meets": true
+   },
+   {
+    "i": 3,
+    "from": 0,
+    "to": 2,
+    "steps": 25,
+    "visited": 114059,
+    "meets": true
+   },
+   {
+    "i": 3,
+    "from": 0,
+    "to": 3,
+    "steps": 14,
+    "visited": 42457,
+    "meets": true
+   },
+   {
+    "i": 4,
+    "from": 0,
+    "to": 1,
+    "steps": 19,
+    "visited": 35784,
+    "meets": true
+   },
+   {
+    "i": 4,
+    "from": 0,
+    "to": 2,
+    "steps": 13,
+    "visited": 4176,
+    "meets": true
+   },
+   {
+    "i": 4,
+    "from": 0,
+    "to": 3,
+    "steps": 9,
+    "visited": 7394,
+    "meets": true
+   }
+  ]
+ },
+ "solution": null,
+ "meta": {
+  "score": 43,
+  "grade": "中等",
+  "scoringVersion": 3,
+  "estimate": null,
+  "truncated": false,
+  "stopped": false,
+  "depth": 95,
+  "hands": 1,
+  "states": 17103,
+  "paths": 2,
+  "estimated": false
+ }
+}

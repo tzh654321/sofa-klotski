@@ -25,7 +25,11 @@ require('../levelpacks.js');
 const PACKS = global.LEVELPACKS;
 
 console.log('[1] 目录结构：关卡集 = 文件夹（待分类 = 根目录），一关 = 一个文件');
-const dirs = fs.readdirSync(ROOT).filter(d => fs.statSync(path.join(ROOT, d)).isDirectory() && d[0] !== '_');
+/* `_lab`（实验关）要算进来：页面能读到它；其它 `_xxx`（_trash 等）仍然跳过。
+ * 与 tools/build-levelpacks.js 的 SET_WHITELIST 保持一致。 */
+const LAB = '_lab';
+const dirs = fs.readdirSync(ROOT).filter(d =>
+  fs.statSync(path.join(ROOT, d)).isDirectory() && (d[0] !== '_' || d === LAB));
 ok(dirs.length >= 5, 'levels/ 下有关卡集文件夹', dirs);
 SETS.filter(s => s !== ROOT_SET).forEach(s => ok(dirs.indexOf(s) >= 0, '有「' + s + '」文件夹'));
 ok(!fs.existsSync(path.join(ROOT, ROOT_SET)), '「待分类」不再是一个文件夹（关平铺在根目录）');

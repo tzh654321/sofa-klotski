@@ -19,6 +19,12 @@ const ok = (c, m, x) => {
 };
 
 const FILE = path.join(__dirname, '..', 'levels', '合移位', '14_Y阵.json');
+/* 这一关 2026-11-22 被归档到 levels/_trash/合移位/（关卡集重新编号），
+ * 文件不在就跳过 —— 别让归档动作把整条回归打成红的。 */
+if (!fs.existsSync(FILE)) {
+  console.log('SKIP  14_Y阵 已归档（levels/_trash/合移位/14_Y阵.json），本回归跳过');
+  process.exit(0);
+}
 const rec = JSON.parse(fs.readFileSync(FILE, 'utf8'));
 const lv = rec.level;
 const raw = SH.resolve(JSON.parse(JSON.stringify(lv)));
