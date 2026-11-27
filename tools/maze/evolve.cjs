@@ -759,9 +759,12 @@ function main() {
     }
   }
 
+  /* id 里必须带底图：只写「尺寸 + seed」的话，同尺寸同 seed 的五种底图会拿到同一个 id，
+   * 页面按 id 高亮就会一次选中四五行，写盘也会写错文件（2026-11-25 修）。 */
+  const uid = 'maze2-' + best.w + 'x' + best.h + '-' + (BASE === 'ring' ? 'ring' : BASE) + '-s' + SEED;
   const rec = {
-    set: 'lab', id: 'maze2-' + best.w + 'x' + best.h + '-s' + SEED, name: level.name,
-    origin: '回型迷宫 · ' + MD.VERSION + ' 迭代', lvKey: 'maze2-' + best.w + 'x' + best.h + '-s' + SEED,
+    set: '_lab', id: uid, name: level.name,
+    origin: '回型迷宫 · ' + MD.VERSION + ' 迭代', lvKey: uid,
     note: level.note, tip: best.w + '×' + best.h + ' · 难度 ' + ev.score.toFixed(2),
     source: 'generated',
     level,

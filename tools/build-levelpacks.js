@@ -105,7 +105,25 @@ function scanSets(root) {
 }
 
 function readPacks(root) {
-  return scanSets(root).map(set => ({ set, levels: readPack(root, set) }));
+  const packs = scanSets(root).map(set => ({ set, levels: readPack(root, set) }));
+  /* key / id 必须全局唯一：页面「按 key 高亮列表」和写盘服务「按 key 找文件」都靠它。
+   * 关卡文件里的 id 是手写的，难免撞车（迷宫生成器曾经只写「尺寸 + seed」，五种底图同 id），
+   * 这里兜一道：撞了就加 `#2`、`#3`，并打一行警告提醒改文件。 */
+  const seenKey = new Map(), seenId = new Map();
+  const uniq = (map, v) => {
+    const n = map.get(v) || 0;
+    map.set(v, n + 1);
+    return n ? v + '#' + (n + 1) : v;
+  };
+  for (const p of packs) for (const lv of p.levels) {
+    const k0 = lv.key || lv.id, i0 = lv.id || k0;
+    const k1 = uniq(seenKey, k0), i1 = uniq(seenId, i0);
+    if (k1 !== k0 || i1 !== i0) {
+      console.warn(' ！key/id 重复：' + k0 + '（' + lv.file + '）→ key=' + k1 + ' id=' + i1);
+      lv.key = k1; lv.id = i1;
+    }
+  }
+  return packs;
 }
 
 /** 重建 levelpacks.js（原子替换），返回打包结果 */

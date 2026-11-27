@@ -17602,6 +17602,1865 @@ window.LEVELPACKS = [
       }
      ]
     }
+   },
+   {
+    "file": "23_五货换场.json",
+    "id": "待分类-23",
+    "key": "freedom-five-cargo-23",
+    "set": "待分类",
+    "dir": ".",
+    "name": "五货换场",
+    "origin": "四属性进阶设计",
+    "tip": "四属性进阶设计",
+    "note": "五件货物都有指定位置。中央两座挡架隔开左右货区，侧边通道也要留给货物换向。",
+    "source": "designed",
+    "declared": null,
+    "level": {
+     "name": "五货换场",
+     "note": "五件货物都有指定位置。中央两座挡架隔开左右货区，侧边通道也要留给货物换向。",
+     "w": 5,
+     "h": 5,
+     "pieces": [
+      {
+       "id": "p0",
+       "x": 3,
+       "y": 0,
+       "ori": 0,
+       "shape": "1x1",
+       "name": "调度员",
+       "color": "#ffb03a",
+       "hero": true
+      },
+      {
+       "id": "p1",
+       "x": 3,
+       "y": 2,
+       "ori": 0,
+       "shape": "1x1",
+       "name": "接力箱",
+       "color": "#d9a441",
+       "onceOnly": true
+      },
+      {
+       "id": "p2",
+       "x": 2,
+       "y": 2,
+       "ori": 0,
+       "shape": "1x1",
+       "name": "主展品",
+       "color": "#8a7fd0",
+       "chainOnly": true
+      },
+      {
+       "id": "p3",
+       "x": 2,
+       "y": 1,
+       "ori": 0,
+       "shape": "1x1",
+       "name": "北挡架",
+       "color": "#3f4756",
+       "lock": true
+      },
+      {
+       "id": "p4",
+       "x": 2,
+       "y": 3,
+       "ori": 0,
+       "shape": "custom",
+       "cells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ]
+       ],
+       "name": "南挡架",
+       "color": "#3f4756",
+       "lock": true
+      },
+      {
+       "id": "p5",
+       "x": 0,
+       "y": 1,
+       "ori": 0,
+       "shape": "1x1",
+       "name": "西侧货件",
+       "color": "#2e8b83",
+       "onceOnly": true
+      },
+      {
+       "id": "p6",
+       "x": 4,
+       "y": 1,
+       "ori": 0,
+       "shape": "1x1",
+       "name": "东侧货件",
+       "color": "#4079b2",
+       "onceOnly": true
+      },
+      {
+       "id": "p7",
+       "x": 1,
+       "y": 3,
+       "ori": 0,
+       "shape": "1x1",
+       "name": "周转托盘",
+       "color": "#b05888",
+       "chainOnly": true
+      }
+     ],
+     "goals": [
+      {
+       "piece": "p1",
+       "cells": [
+        [
+         2,
+         0
+        ]
+       ],
+       "label": "接力箱到位"
+      },
+      {
+       "piece": "p2",
+       "cells": [
+        [
+         1,
+         4
+        ]
+       ],
+       "label": "主展品到位"
+      },
+      {
+       "piece": "p5",
+       "cells": [
+        [
+         0,
+         4
+        ]
+       ],
+       "label": "西侧货件到位"
+      },
+      {
+       "piece": "p6",
+       "cells": [
+        [
+         4,
+         0
+        ]
+       ],
+       "label": "东侧货件到位"
+      },
+      {
+       "piece": "p7",
+       "cells": [
+        [
+         0,
+         0
+        ]
+       ],
+       "label": "周转托盘到位"
+      }
+     ]
+    },
+    "meta": {
+     "score": 47,
+     "grade": "中等",
+     "version": 3,
+     "estimated": false,
+     "confidence": "结构估计",
+     "unsolved": false,
+     "parts": {
+      "depth": 30.5,
+      "planning": 0.5,
+      "endurance": 0,
+      "choice": 15.9,
+      "trap": 15.9,
+      "unique": 0,
+      "space": 0
+     },
+     "depth": 136,
+     "hands": 1,
+     "scoringVersion": 3
+    },
+    "solution": {
+     "solver": "bfs",
+     "optimal": true,
+     "steps": 136,
+     "hands": 1,
+     "moves": [
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": 0,
+       "dy": 1,
+       "chain": [
+        0,
+        1
+       ]
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": 0,
+       "dy": -1,
+       "chain": [
+        0,
+        6
+       ]
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": -1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": 0,
+       "dy": -1,
+       "chain": [
+        0,
+        7
+       ]
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": -1
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": 1,
+       "dy": 0,
+       "chain": [
+        0,
+        7,
+        2
+       ]
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": -1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": -1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": -1,
+       "dy": 0,
+       "chain": [
+        0,
+        2,
+        7
+       ]
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": -1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": -1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": 0,
+       "dy": 1,
+       "chain": [
+        0,
+        5
+       ]
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": 0,
+       "dy": 1,
+       "chain": [
+        0,
+        5
+       ]
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": 0,
+       "dy": 1,
+       "chain": [
+        0,
+        5
+       ]
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": 0,
+       "dy": -1,
+       "chain": [
+        0,
+        7
+       ]
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": -1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": -1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": -1,
+       "dy": 0,
+       "chain": [
+        0,
+        2
+       ]
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": -1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": -1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": 0,
+       "dy": 1,
+       "chain": [
+        0,
+        7,
+        2
+       ]
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": 1,
+       "dy": 0,
+       "chain": [
+        0,
+        7
+       ]
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": 0,
+       "dy": 1,
+       "chain": [
+        0,
+        2
+       ]
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": -1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": -1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": -1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": -1,
+       "dy": 0,
+       "chain": [
+        0,
+        7
+       ]
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": -1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": -1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": 0,
+       "dy": -1,
+       "chain": [
+        0,
+        7
+       ]
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": 0,
+       "dy": -1,
+       "chain": [
+        0,
+        1
+       ]
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": 0,
+       "dy": -1,
+       "chain": [
+        0,
+        1
+       ]
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": -1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": -1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": 0,
+       "dy": 1,
+       "chain": [
+        0,
+        7
+       ]
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": 1,
+       "dy": 0,
+       "chain": [
+        0,
+        7
+       ]
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": 1,
+       "dy": 0,
+       "chain": [
+        0,
+        7
+       ]
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": -1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": -1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": 0,
+       "dy": 1,
+       "chain": [
+        0,
+        1,
+        7
+       ]
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": -1,
+       "dy": 0,
+       "chain": [
+        0,
+        1
+       ]
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": -1,
+       "dy": 0,
+       "chain": [
+        0,
+        1
+       ]
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": -1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": -1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": 0,
+       "dy": -1,
+       "chain": [
+        0,
+        1
+       ]
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": 0,
+       "dy": -1,
+       "chain": [
+        0,
+        7
+       ]
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": -1
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": -1,
+       "dy": 0,
+       "chain": [
+        0,
+        7
+       ]
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": -1,
+       "dy": 0,
+       "chain": [
+        0,
+        7
+       ]
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": -1,
+       "dy": 0,
+       "chain": [
+        0,
+        7
+       ]
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": 0,
+       "dy": -1,
+       "chain": [
+        0,
+        1
+       ]
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": -1
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": 1,
+       "dy": 0,
+       "chain": [
+        0,
+        1
+       ]
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": 0,
+       "dy": 1
+      },
+      {
+       "i": 0,
+       "t": "m",
+       "dx": -1,
+       "dy": 0
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": 0,
+       "dy": -1,
+       "chain": [
+        0,
+        7
+       ]
+      },
+      {
+       "i": 0,
+       "t": "p",
+       "dx": 0,
+       "dy": -1,
+       "chain": [
+        0,
+        7
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "file": "24_2^4.json",
+    "id": "umwwcv1zzbhg",
+    "key": "umwwcv1zzbhg",
+    "set": "待分类",
+    "dir": ".",
+    "name": "2^4",
+    "origin": "",
+    "tip": "编辑器里新建的关",
+    "note": "编辑器里新建的关",
+    "source": "editor",
+    "declared": null,
+    "level": {
+     "name": "2^4",
+     "w": 20,
+     "h": 11,
+     "goals": [],
+     "pieces": [
+      {
+       "id": "c1",
+       "x": 2,
+       "y": 0,
+       "ori": 0,
+       "shape": "custom",
+       "color": "#00a2e8",
+       "name": "自绘1",
+       "hero": false,
+       "chainOnly": true,
+       "cells": [
+        {
+         "c": 0,
+         "r": 0
+        },
+        {
+         "c": 0,
+         "r": 2
+        },
+        {
+         "c": 0,
+         "r": 4
+        }
+       ],
+       "rot": false
+      },
+      {
+       "id": "u2",
+       "x": 3,
+       "y": 4,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "hero": false,
+       "lock": true
+      },
+      {
+       "id": "u3",
+       "x": 3,
+       "y": 2,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "hero": false,
+       "lock": true
+      },
+      {
+       "id": "u4",
+       "x": 3,
+       "y": 3,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "hero": false,
+       "lock": true
+      },
+      {
+       "id": "u5",
+       "x": 3,
+       "y": 0,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "hero": false,
+       "lock": true
+      },
+      {
+       "id": "u9",
+       "x": 1,
+       "y": 5,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "hero": false,
+       "lock": true
+      },
+      {
+       "id": "u10",
+       "x": 1,
+       "y": 1,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "hero": false,
+       "lock": true
+      },
+      {
+       "id": "u13",
+       "x": 1,
+       "y": 2,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "hero": false,
+       "lock": true
+      },
+      {
+       "id": "u14",
+       "x": 1,
+       "y": 4,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "hero": false,
+       "lock": true
+      },
+      {
+       "id": "u15",
+       "x": 0,
+       "y": 10,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "hero": false,
+       "lock": true
+      },
+      {
+       "id": "c17",
+       "x": 1,
+       "y": 9,
+       "ori": 0,
+       "shape": "custom",
+       "color": "#00a2e8",
+       "name": "自绘3",
+       "hero": false,
+       "chainOnly": true,
+       "cells": [
+        {
+         "c": 0,
+         "r": 0
+        },
+        {
+         "c": 3,
+         "r": 1
+        }
+       ],
+       "rot": false
+      },
+      {
+       "id": "u18",
+       "x": 3,
+       "y": 10,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "hero": false,
+       "lock": true
+      },
+      {
+       "id": "u19",
+       "x": 3,
+       "y": 8,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "hero": false,
+       "lock": true
+      },
+      {
+       "id": "u20",
+       "x": 5,
+       "y": 9,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "hero": false,
+       "lock": true
+      },
+      {
+       "id": "u21",
+       "x": 0,
+       "y": 4,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#ff0000",
+       "name": "1×1",
+       "hero": false
+      },
+      {
+       "id": "u22",
+       "x": 5,
+       "y": 10,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1·副本",
+       "hero": false,
+       "lock": true
+      },
+      {
+       "id": "c37",
+       "x": 6,
+       "y": 0,
+       "ori": 0,
+       "shape": "custom",
+       "color": "#00a2e8",
+       "name": "自绘1",
+       "chainOnly": true,
+       "cells": [
+        {
+         "c": 0,
+         "r": 0
+        },
+        {
+         "c": 0,
+         "r": 2
+        },
+        {
+         "c": 0,
+         "r": 4
+        }
+       ],
+       "rot": false
+      },
+      {
+       "id": "u38",
+       "x": 7,
+       "y": 4,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u39",
+       "x": 7,
+       "y": 2,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u40",
+       "x": 7,
+       "y": 3,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u41",
+       "x": 7,
+       "y": 0,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u43",
+       "x": 6,
+       "y": 7,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u44",
+       "x": 5,
+       "y": 5,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u45",
+       "x": 5,
+       "y": 1,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u46",
+       "x": 5,
+       "y": 6,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u47",
+       "x": 5,
+       "y": 7,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u48",
+       "x": 5,
+       "y": 2,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u49",
+       "x": 5,
+       "y": 4,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u52",
+       "x": 1,
+       "y": 0,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u54",
+       "x": 4,
+       "y": 4,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u55",
+       "x": 5,
+       "y": 0,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "c152",
+       "x": 10,
+       "y": 0,
+       "ori": 0,
+       "shape": "custom",
+       "color": "#00a2e8",
+       "name": "自绘1",
+       "chainOnly": true,
+       "cells": [
+        {
+         "c": 0,
+         "r": 0
+        },
+        {
+         "c": 0,
+         "r": 2
+        },
+        {
+         "c": 0,
+         "r": 4
+        }
+       ],
+       "rot": false
+      },
+      {
+       "id": "u153",
+       "x": 11,
+       "y": 4,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u154",
+       "x": 11,
+       "y": 2,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u155",
+       "x": 11,
+       "y": 3,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u156",
+       "x": 11,
+       "y": 0,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u158",
+       "x": 10,
+       "y": 7,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u159",
+       "x": 9,
+       "y": 5,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u160",
+       "x": 9,
+       "y": 1,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u161",
+       "x": 9,
+       "y": 6,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u162",
+       "x": 9,
+       "y": 7,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u163",
+       "x": 9,
+       "y": 2,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u164",
+       "x": 9,
+       "y": 4,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u166",
+       "x": 9,
+       "y": 0,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "c167",
+       "x": 14,
+       "y": 0,
+       "ori": 0,
+       "shape": "custom",
+       "color": "#00a2e8",
+       "name": "自绘1",
+       "chainOnly": true,
+       "cells": [
+        {
+         "c": 0,
+         "r": 0
+        },
+        {
+         "c": 0,
+         "r": 2
+        },
+        {
+         "c": 0,
+         "r": 4
+        }
+       ],
+       "rot": false
+      },
+      {
+       "id": "u168",
+       "x": 15,
+       "y": 4,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u169",
+       "x": 15,
+       "y": 2,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u170",
+       "x": 15,
+       "y": 3,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u171",
+       "x": 15,
+       "y": 0,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u173",
+       "x": 14,
+       "y": 7,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u174",
+       "x": 13,
+       "y": 5,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u175",
+       "x": 13,
+       "y": 1,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u176",
+       "x": 13,
+       "y": 6,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u177",
+       "x": 13,
+       "y": 7,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u178",
+       "x": 13,
+       "y": 2,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u179",
+       "x": 13,
+       "y": 4,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u181",
+       "x": 13,
+       "y": 0,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u182",
+       "x": 1,
+       "y": 6,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u183",
+       "x": 2,
+       "y": 7,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u184",
+       "x": 12,
+       "y": 4,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      },
+      {
+       "id": "u185",
+       "x": 8,
+       "y": 4,
+       "ori": 0,
+       "shape": "1x1",
+       "color": "#00a2e8",
+       "name": "1×1",
+       "lock": true
+      }
+     ],
+     "note": "编辑器里新建的关"
+    },
+    "meta": null,
+    "solution": null
    }
   ]
  },
@@ -53521,8 +55380,8 @@ window.LEVELPACKS = [
    },
    {
     "file": "合移位/11_汉诺塔.json",
-    "id": "合移位-05",
-    "key": "合移位-05",
+    "id": "合移位-11",
+    "key": "合移位-11",
     "set": "合移位",
     "dir": "合移位",
     "name": "汉诺塔",
@@ -224294,14 +226153,14 @@ window.LEVELPACKS = [
      "score": 43,
      "grade": "中等",
      "scoringVersion": 3,
-     "estimate": null,
-     "truncated": false,
-     "stopped": false,
      "depth": 95,
      "hands": 1,
      "states": 17103,
      "paths": 2,
-     "estimated": false
+     "estimated": false,
+     "truncated": false,
+     "stopped": false,
+     "estimate": null
     },
     "solution": null
    },
@@ -227492,8 +229351,8 @@ window.LEVELPACKS = [
    },
    {
     "file": "迷宫/05_巨石阵.json",
-    "id": "合移位-05",
-    "key": "合移位-05",
+    "id": "迷宫-05",
+    "key": "迷宫-05",
     "set": "迷宫",
     "dir": "迷宫",
     "name": "巨石阵",
@@ -229674,8 +231533,8 @@ window.LEVELPACKS = [
   "levels": [
    {
     "file": "_lab/01_迷宫 21×21 #1.json",
-    "id": "maze2-21x21-s1",
-    "key": "maze2-21x21-s1",
+    "id": "maze2-21x21-ring-s1",
+    "key": "maze2-21x21-ring-s1",
     "set": "_lab",
     "dir": "_lab",
     "name": "迷宫 21×21 #1",
@@ -231680,8 +233539,8 @@ window.LEVELPACKS = [
    },
    {
     "file": "_lab/01_迷宫 21×21 #2.json",
-    "id": "maze2-21x21-s2",
-    "key": "maze2-21x21-s2",
+    "id": "maze2-21x21-ring-s2",
+    "key": "maze2-21x21-ring-s2",
     "set": "_lab",
     "dir": "_lab",
     "name": "迷宫 21×21 #2",
@@ -233083,8 +234942,8 @@ window.LEVELPACKS = [
    },
    {
     "file": "_lab/01_迷宫 21×21 #3.json",
-    "id": "maze2-21x21-s3",
-    "key": "maze2-21x21-s3",
+    "id": "maze2-21x21-ring-s3",
+    "key": "maze2-21x21-ring-s3",
     "set": "_lab",
     "dir": "_lab",
     "name": "迷宫 21×21 #3",
@@ -235086,8 +236945,8 @@ window.LEVELPACKS = [
    },
    {
     "file": "_lab/01_迷宫 31×31 #11.json",
-    "id": "maze2-31x31-s11",
-    "key": "maze2-31x31-s11",
+    "id": "maze2-31x31-ring-s11",
+    "key": "maze2-31x31-ring-s11",
     "set": "_lab",
     "dir": "_lab",
     "name": "迷宫 31×31 #11",
@@ -238803,8 +240662,8 @@ window.LEVELPACKS = [
    },
    {
     "file": "_lab/01_迷宫 31×31 #13.json",
-    "id": "maze2-31x31-s13",
-    "key": "maze2-31x31-s13",
+    "id": "maze2-31x31-ring-s13",
+    "key": "maze2-31x31-ring-s13",
     "set": "_lab",
     "dir": "_lab",
     "name": "迷宫 31×31 #13",
@@ -242487,8 +244346,8 @@ window.LEVELPACKS = [
    },
    {
     "file": "_lab/01_迷宫 31×31 #7.json",
-    "id": "maze2-31x31-s7",
-    "key": "maze2-31x31-s7",
+    "id": "maze2-31x31-ring-s7",
+    "key": "maze2-31x31-ring-s7",
     "set": "_lab",
     "dir": "_lab",
     "name": "迷宫 31×31 #7",
@@ -246207,8 +248066,8 @@ window.LEVELPACKS = [
    },
    {
     "file": "_lab/01_迷宫 51×51 #7.json",
-    "id": "maze2-51x51-s7",
-    "key": "maze2-51x51-s7",
+    "id": "maze2-51x51-ring-s7",
+    "key": "maze2-51x51-ring-s7",
     "set": "_lab",
     "dir": "_lab",
     "name": "迷宫 51×51 #7",
@@ -254928,8 +256787,8 @@ window.LEVELPACKS = [
    },
    {
     "file": "_lab/02_迷宫 21×21 噪声 #21.json",
-    "id": "maze2-21x21-s21",
-    "key": "maze2-21x21-s21",
+    "id": "maze2-21x21-noise-s21",
+    "key": "maze2-21x21-noise-s21",
     "set": "_lab",
     "dir": "_lab",
     "name": "迷宫 21×21 噪声 #21",
@@ -256667,8 +258526,8 @@ window.LEVELPACKS = [
    },
    {
     "file": "_lab/02_迷宫 21×21 噪声 #22.json",
-    "id": "maze2-21x21-s22",
-    "key": "maze2-21x21-s22",
+    "id": "maze2-21x21-noise-s22",
+    "key": "maze2-21x21-noise-s22",
     "set": "_lab",
     "dir": "_lab",
     "name": "迷宫 21×21 噪声 #22",
@@ -258490,8 +260349,8 @@ window.LEVELPACKS = [
    },
    {
     "file": "_lab/02_迷宫 21×21 斜纹 #21.json",
-    "id": "maze2-21x21-s21",
-    "key": "maze2-21x21-s21",
+    "id": "maze2-21x21-dstripe-s21",
+    "key": "maze2-21x21-dstripe-s21",
     "set": "_lab",
     "dir": "_lab",
     "name": "迷宫 21×21 斜纹 #21",
@@ -260896,8 +262755,8 @@ window.LEVELPACKS = [
    },
    {
     "file": "_lab/02_迷宫 21×21 斜纹 #22.json",
-    "id": "maze2-21x21-s22",
-    "key": "maze2-21x21-s22",
+    "id": "maze2-21x21-dstripe-s22",
+    "key": "maze2-21x21-dstripe-s22",
     "set": "_lab",
     "dir": "_lab",
     "name": "迷宫 21×21 斜纹 #22",
@@ -263365,8 +265224,8 @@ window.LEVELPACKS = [
    },
    {
     "file": "_lab/02_迷宫 21×21 棋盘 #21.json",
-    "id": "maze2-21x21-s21",
-    "key": "maze2-21x21-s21",
+    "id": "maze2-21x21-checker-s21",
+    "key": "maze2-21x21-checker-s21",
     "set": "_lab",
     "dir": "_lab",
     "name": "迷宫 21×21 棋盘 #21",
@@ -265211,8 +267070,8 @@ window.LEVELPACKS = [
    },
    {
     "file": "_lab/02_迷宫 21×21 棋盘 #22.json",
-    "id": "maze2-21x21-s22",
-    "key": "maze2-21x21-s22",
+    "id": "maze2-21x21-checker-s22",
+    "key": "maze2-21x21-checker-s22",
     "set": "_lab",
     "dir": "_lab",
     "name": "迷宫 21×21 棋盘 #22",
@@ -267168,8 +269027,8 @@ window.LEVELPACKS = [
    },
    {
     "file": "_lab/02_迷宫 21×21 竖纹 #21.json",
-    "id": "maze2-21x21-s21",
-    "key": "maze2-21x21-s21",
+    "id": "maze2-21x21-vstripe-s21",
+    "key": "maze2-21x21-vstripe-s21",
     "set": "_lab",
     "dir": "_lab",
     "name": "迷宫 21×21 竖纹 #21",
@@ -269142,8 +271001,8 @@ window.LEVELPACKS = [
    },
    {
     "file": "_lab/02_迷宫 21×21 竖纹 #22.json",
-    "id": "maze2-21x21-s22",
-    "key": "maze2-21x21-s22",
+    "id": "maze2-21x21-vstripe-s22",
+    "key": "maze2-21x21-vstripe-s22",
     "set": "_lab",
     "dir": "_lab",
     "name": "迷宫 21×21 竖纹 #22",
@@ -270910,8 +272769,8 @@ window.LEVELPACKS = [
    },
    {
     "file": "_lab/02_迷宫 31×31 斜纹 #21.json",
-    "id": "maze2-31x31-s21",
-    "key": "maze2-31x31-s21",
+    "id": "maze2-31x31-dstripe-s21",
+    "key": "maze2-31x31-dstripe-s21",
     "set": "_lab",
     "dir": "_lab",
     "name": "迷宫 31×31 斜纹 #21",
@@ -276544,8 +278403,8 @@ window.LEVELPACKS = [
    },
    {
     "file": "_lab/02_迷宫 31×31 棋盘 #21.json",
-    "id": "maze2-31x31-s21",
-    "key": "maze2-31x31-s21",
+    "id": "maze2-31x31-checker-s21",
+    "key": "maze2-31x31-checker-s21",
     "set": "_lab",
     "dir": "_lab",
     "name": "迷宫 31×31 棋盘 #21",

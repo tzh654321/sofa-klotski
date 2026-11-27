@@ -84,8 +84,9 @@ const SHUANG_XIE = {
   // 子文件夹默认折叠：展开后再数关卡行（文件夹按钮带 .dir，不计入）
   await ev(`openDirs = Object.fromEntries([...new Set(lib.map(e => e.dir).filter(d => d && d.indexOf('/') >= 0))].map(d => [d, true])); buildLevelList(); void 0`);
   await sleep(150);
-  ok((await ev('document.querySelectorAll("#lvList button:not(.dir)").length')) === n0 + 1,
-    '列表同步重建（展开子文件夹后逐条数）');
+  // 「全部」不含实验集 _lab：行数要跟 mainLib() 比，不是整个关卡包
+  ok((await ev('document.querySelectorAll("#lvList button:not(.dir)").length')) === (await ev('mainLib().length')),
+    '列表同步重建（展开子文件夹后逐条数，不含 _lab）');
   // 纯 html（file://）打开 = 只读关库：不提供改名/删除（改名/删除只在本地服务写盘模式下有）
   ok(await ev('document.querySelectorAll("#lvList .ed").length') === 0, '不显示重命名');
   ok(await ev('document.querySelectorAll("#lvList .del").length') === 0, '不显示删除');

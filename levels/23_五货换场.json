@@ -1,0 +1,1444 @@
+{
+ "set": "待分类",
+ "id": "待分类-23",
+ "lvKey": "freedom-five-cargo-23",
+ "name": "五货换场",
+ "origin": "四属性进阶设计",
+ "note": "五件货物都有指定位置。中央两座挡架隔开左右货区，侧边通道也要留给货物换向。",
+ "source": "designed",
+ "level": {
+  "name": "五货换场",
+  "note": "五件货物都有指定位置。中央两座挡架隔开左右货区，侧边通道也要留给货物换向。",
+  "w": 5,
+  "h": 5,
+  "pieces": [
+   {
+    "id": "p0",
+    "x": 3,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "name": "调度员",
+    "color": "#ffb03a",
+    "hero": true
+   },
+   {
+    "id": "p1",
+    "x": 3,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "name": "接力箱",
+    "color": "#d9a441",
+    "onceOnly": true
+   },
+   {
+    "id": "p2",
+    "x": 2,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "name": "主展品",
+    "color": "#8a7fd0",
+    "chainOnly": true
+   },
+   {
+    "id": "p3",
+    "x": 2,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x1",
+    "name": "北挡架",
+    "color": "#3f4756",
+    "lock": true
+   },
+   {
+    "id": "p4",
+    "x": 2,
+    "y": 3,
+    "ori": 0,
+    "shape": "custom",
+    "cells": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "name": "南挡架",
+    "color": "#3f4756",
+    "lock": true
+   },
+   {
+    "id": "p5",
+    "x": 0,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x1",
+    "name": "西侧货件",
+    "color": "#2e8b83",
+    "onceOnly": true
+   },
+   {
+    "id": "p6",
+    "x": 4,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x1",
+    "name": "东侧货件",
+    "color": "#4079b2",
+    "onceOnly": true
+   },
+   {
+    "id": "p7",
+    "x": 1,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "name": "周转托盘",
+    "color": "#b05888",
+    "chainOnly": true
+   }
+  ],
+  "goals": [
+   {
+    "piece": "p1",
+    "cells": [
+     [
+      2,
+      0
+     ]
+    ],
+    "label": "接力箱到位"
+   },
+   {
+    "piece": "p2",
+    "cells": [
+     [
+      1,
+      4
+     ]
+    ],
+    "label": "主展品到位"
+   },
+   {
+    "piece": "p5",
+    "cells": [
+     [
+      0,
+      4
+     ]
+    ],
+    "label": "西侧货件到位"
+   },
+   {
+    "piece": "p6",
+    "cells": [
+     [
+      4,
+      0
+     ]
+    ],
+    "label": "东侧货件到位"
+   },
+   {
+    "piece": "p7",
+    "cells": [
+     [
+      0,
+      0
+     ]
+    ],
+    "label": "周转托盘到位"
+   }
+  ]
+ },
+ "freedom": {
+  "base": 136,
+  "attrs": [
+   3,
+   1,
+   2,
+   0,
+   0,
+   1,
+   1,
+   2
+  ],
+  "pushes": 32,
+  "chains": 4,
+  "trains": [
+   {
+    "step": 18,
+    "chain": [
+     0,
+     7,
+     2
+    ],
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "step": 26,
+    "chain": [
+     0,
+     2,
+     7
+    ],
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "step": 51,
+    "chain": [
+     0,
+     7,
+     2
+    ],
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "step": 99,
+    "chain": [
+     0,
+     1,
+     7
+    ],
+    "dx": 0,
+    "dy": 1
+   }
+  ],
+  "proofs": {
+   "withoutRelay": {
+    "solvable": false,
+    "visited": 208455
+   },
+   "withoutDoublePassive": {
+    "solvable": false,
+    "visited": 182992
+   }
+  },
+  "table": [
+   {
+    "i": 0,
+    "from": 3,
+    "to": 0,
+    "steps": null,
+    "visited": 1,
+    "optimal": false,
+    "status": "unsolvable",
+    "meets": true
+   },
+   {
+    "i": 0,
+    "from": 3,
+    "to": 1,
+    "steps": null,
+    "visited": 1,
+    "optimal": false,
+    "status": "unsolvable",
+    "meets": true
+   },
+   {
+    "i": 0,
+    "from": 3,
+    "to": 2,
+    "steps": null,
+    "visited": 1,
+    "optimal": false,
+    "status": "unsolvable",
+    "meets": true
+   },
+   {
+    "i": 1,
+    "from": 1,
+    "to": 0,
+    "steps": null,
+    "visited": 720,
+    "optimal": false,
+    "status": "unsolvable",
+    "meets": true
+   },
+   {
+    "i": 1,
+    "from": 1,
+    "to": 2,
+    "steps": 136,
+    "visited": 348715,
+    "optimal": true,
+    "status": "solvable",
+    "meets": false
+   },
+   {
+    "i": 1,
+    "from": 1,
+    "to": 3,
+    "steps": 42,
+    "visited": 17671,
+    "optimal": false,
+    "status": "shorter",
+    "meets": true
+   },
+   {
+    "i": 2,
+    "from": 2,
+    "to": 0,
+    "steps": null,
+    "visited": 4006,
+    "optimal": false,
+    "status": "unsolvable",
+    "meets": true
+   },
+   {
+    "i": 2,
+    "from": 2,
+    "to": 1,
+    "steps": null,
+    "visited": 203652,
+    "optimal": false,
+    "status": "unsolvable",
+    "meets": true
+   },
+   {
+    "i": 2,
+    "from": 2,
+    "to": 3,
+    "steps": 46,
+    "visited": 18996,
+    "optimal": false,
+    "status": "shorter",
+    "meets": true
+   },
+   {
+    "i": 3,
+    "from": 0,
+    "to": 1,
+    "steps": null,
+    "visited": 650001,
+    "optimal": false,
+    "status": "unknown",
+    "meets": false
+   },
+   {
+    "i": 3,
+    "from": 0,
+    "to": 2,
+    "steps": null,
+    "visited": 650001,
+    "optimal": false,
+    "status": "unknown",
+    "meets": false
+   },
+   {
+    "i": 3,
+    "from": 0,
+    "to": 3,
+    "steps": 42,
+    "visited": 39497,
+    "optimal": false,
+    "status": "shorter",
+    "meets": true
+   },
+   {
+    "i": 4,
+    "from": 0,
+    "to": 1,
+    "steps": 70,
+    "visited": 97357,
+    "optimal": false,
+    "status": "shorter",
+    "meets": true
+   },
+   {
+    "i": 4,
+    "from": 0,
+    "to": 2,
+    "steps": 56,
+    "visited": 18067,
+    "optimal": false,
+    "status": "shorter",
+    "meets": true
+   },
+   {
+    "i": 4,
+    "from": 0,
+    "to": 3,
+    "steps": 38,
+    "visited": 88899,
+    "optimal": false,
+    "status": "shorter",
+    "meets": true
+   },
+   {
+    "i": 5,
+    "from": 1,
+    "to": 0,
+    "steps": null,
+    "visited": 26811,
+    "optimal": false,
+    "status": "unsolvable",
+    "meets": true
+   },
+   {
+    "i": 5,
+    "from": 1,
+    "to": 2,
+    "steps": 136,
+    "visited": 267434,
+    "optimal": true,
+    "status": "solvable",
+    "meets": false
+   },
+   {
+    "i": 5,
+    "from": 1,
+    "to": 3,
+    "steps": 45,
+    "visited": 31173,
+    "optimal": false,
+    "status": "shorter",
+    "meets": true
+   },
+   {
+    "i": 6,
+    "from": 1,
+    "to": 0,
+    "steps": null,
+    "visited": 17296,
+    "optimal": false,
+    "status": "unsolvable",
+    "meets": true
+   },
+   {
+    "i": 6,
+    "from": 1,
+    "to": 2,
+    "steps": 136,
+    "visited": 267434,
+    "optimal": true,
+    "status": "solvable",
+    "meets": false
+   },
+   {
+    "i": 6,
+    "from": 1,
+    "to": 3,
+    "steps": 55,
+    "visited": 102669,
+    "optimal": false,
+    "status": "shorter",
+    "meets": true
+   },
+   {
+    "i": 7,
+    "from": 2,
+    "to": 0,
+    "steps": null,
+    "visited": 21565,
+    "optimal": false,
+    "status": "unsolvable",
+    "meets": true
+   },
+   {
+    "i": 7,
+    "from": 2,
+    "to": 1,
+    "steps": null,
+    "visited": 164866,
+    "optimal": false,
+    "status": "unsolvable",
+    "meets": true
+   },
+   {
+    "i": 7,
+    "from": 2,
+    "to": 3,
+    "steps": 42,
+    "visited": 8374,
+    "optimal": false,
+    "status": "shorter",
+    "meets": true
+   }
+  ]
+ },
+ "meta": {
+  "score": 47,
+  "grade": "中等",
+  "version": 3,
+  "estimated": false,
+  "confidence": "结构估计",
+  "unsolved": false,
+  "parts": {
+   "depth": 30.5,
+   "planning": 0.5,
+   "endurance": 0,
+   "choice": 15.9,
+   "trap": 15.9,
+   "unique": 0,
+   "space": 0
+  },
+  "depth": 136,
+  "hands": 1,
+  "scoringVersion": 3
+ },
+ "solution": {
+  "solver": "bfs",
+  "optimal": true,
+  "steps": 136,
+  "hands": 1,
+  "moves": [
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": 0,
+    "dy": 1,
+    "chain": [
+     0,
+     1
+    ]
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": 0,
+    "dy": -1,
+    "chain": [
+     0,
+     6
+    ]
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": 0,
+    "dy": -1,
+    "chain": [
+     0,
+     7
+    ]
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": 1,
+    "dy": 0,
+    "chain": [
+     0,
+     7,
+     2
+    ]
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": -1,
+    "dy": 0,
+    "chain": [
+     0,
+     2,
+     7
+    ]
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": 0,
+    "dy": 1,
+    "chain": [
+     0,
+     5
+    ]
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": 0,
+    "dy": 1,
+    "chain": [
+     0,
+     5
+    ]
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": 0,
+    "dy": 1,
+    "chain": [
+     0,
+     5
+    ]
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": 0,
+    "dy": -1,
+    "chain": [
+     0,
+     7
+    ]
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": -1,
+    "dy": 0,
+    "chain": [
+     0,
+     2
+    ]
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": 0,
+    "dy": 1,
+    "chain": [
+     0,
+     7,
+     2
+    ]
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": 1,
+    "dy": 0,
+    "chain": [
+     0,
+     7
+    ]
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": 0,
+    "dy": 1,
+    "chain": [
+     0,
+     2
+    ]
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": -1,
+    "dy": 0,
+    "chain": [
+     0,
+     7
+    ]
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": 0,
+    "dy": -1,
+    "chain": [
+     0,
+     7
+    ]
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": 0,
+    "dy": -1,
+    "chain": [
+     0,
+     1
+    ]
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": 0,
+    "dy": -1,
+    "chain": [
+     0,
+     1
+    ]
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": 0,
+    "dy": 1,
+    "chain": [
+     0,
+     7
+    ]
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": 1,
+    "dy": 0,
+    "chain": [
+     0,
+     7
+    ]
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": 1,
+    "dy": 0,
+    "chain": [
+     0,
+     7
+    ]
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": 0,
+    "dy": 1,
+    "chain": [
+     0,
+     1,
+     7
+    ]
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": -1,
+    "dy": 0,
+    "chain": [
+     0,
+     1
+    ]
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": -1,
+    "dy": 0,
+    "chain": [
+     0,
+     1
+    ]
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": 0,
+    "dy": -1,
+    "chain": [
+     0,
+     1
+    ]
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": 0,
+    "dy": -1,
+    "chain": [
+     0,
+     7
+    ]
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": -1,
+    "dy": 0,
+    "chain": [
+     0,
+     7
+    ]
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": -1,
+    "dy": 0,
+    "chain": [
+     0,
+     7
+    ]
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": -1,
+    "dy": 0,
+    "chain": [
+     0,
+     7
+    ]
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": 0,
+    "dy": -1,
+    "chain": [
+     0,
+     1
+    ]
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": 1,
+    "dy": 0,
+    "chain": [
+     0,
+     1
+    ]
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": 0,
+    "dy": -1,
+    "chain": [
+     0,
+     7
+    ]
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": 0,
+    "dy": -1,
+    "chain": [
+     0,
+     7
+    ]
+   }
+  ]
+ }
+}

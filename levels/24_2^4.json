@@ -1,0 +1,717 @@
+{
+ "set": "待分类",
+ "id": "umwwcv1zzbhg",
+ "name": "2^4",
+ "origin": "",
+ "lvKey": null,
+ "note": "编辑器里新建的关",
+ "tip": "编辑器里新建的关",
+ "source": "editor",
+ "level": {
+  "name": "2^4",
+  "w": 20,
+  "h": 11,
+  "goals": [],
+  "pieces": [
+   {
+    "id": "c1",
+    "x": 2,
+    "y": 0,
+    "ori": 0,
+    "shape": "custom",
+    "color": "#00a2e8",
+    "name": "自绘1",
+    "hero": false,
+    "chainOnly": true,
+    "cells": [
+     {
+      "c": 0,
+      "r": 0
+     },
+     {
+      "c": 0,
+      "r": 2
+     },
+     {
+      "c": 0,
+      "r": 4
+     }
+    ],
+    "rot": false
+   },
+   {
+    "id": "u2",
+    "x": 3,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u3",
+    "x": 3,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u4",
+    "x": 3,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u5",
+    "x": 3,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u9",
+    "x": 1,
+    "y": 5,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u10",
+    "x": 1,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u13",
+    "x": 1,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u14",
+    "x": 1,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u15",
+    "x": 0,
+    "y": 10,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "c17",
+    "x": 1,
+    "y": 9,
+    "ori": 0,
+    "shape": "custom",
+    "color": "#00a2e8",
+    "name": "自绘3",
+    "hero": false,
+    "chainOnly": true,
+    "cells": [
+     {
+      "c": 0,
+      "r": 0
+     },
+     {
+      "c": 3,
+      "r": 1
+     }
+    ],
+    "rot": false
+   },
+   {
+    "id": "u18",
+    "x": 3,
+    "y": 10,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u19",
+    "x": 3,
+    "y": 8,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u20",
+    "x": 5,
+    "y": 9,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u21",
+    "x": 0,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#ff0000",
+    "name": "1×1",
+    "hero": false
+   },
+   {
+    "id": "u22",
+    "x": 5,
+    "y": 10,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1·副本",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "c37",
+    "x": 6,
+    "y": 0,
+    "ori": 0,
+    "shape": "custom",
+    "color": "#00a2e8",
+    "name": "自绘1",
+    "chainOnly": true,
+    "cells": [
+     {
+      "c": 0,
+      "r": 0
+     },
+     {
+      "c": 0,
+      "r": 2
+     },
+     {
+      "c": 0,
+      "r": 4
+     }
+    ],
+    "rot": false
+   },
+   {
+    "id": "u38",
+    "x": 7,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u39",
+    "x": 7,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u40",
+    "x": 7,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u41",
+    "x": 7,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u43",
+    "x": 6,
+    "y": 7,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u44",
+    "x": 5,
+    "y": 5,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u45",
+    "x": 5,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u46",
+    "x": 5,
+    "y": 6,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u47",
+    "x": 5,
+    "y": 7,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u48",
+    "x": 5,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u49",
+    "x": 5,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u52",
+    "x": 1,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u54",
+    "x": 4,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u55",
+    "x": 5,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "c152",
+    "x": 10,
+    "y": 0,
+    "ori": 0,
+    "shape": "custom",
+    "color": "#00a2e8",
+    "name": "自绘1",
+    "chainOnly": true,
+    "cells": [
+     {
+      "c": 0,
+      "r": 0
+     },
+     {
+      "c": 0,
+      "r": 2
+     },
+     {
+      "c": 0,
+      "r": 4
+     }
+    ],
+    "rot": false
+   },
+   {
+    "id": "u153",
+    "x": 11,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u154",
+    "x": 11,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u155",
+    "x": 11,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u156",
+    "x": 11,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u158",
+    "x": 10,
+    "y": 7,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u159",
+    "x": 9,
+    "y": 5,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u160",
+    "x": 9,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u161",
+    "x": 9,
+    "y": 6,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u162",
+    "x": 9,
+    "y": 7,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u163",
+    "x": 9,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u164",
+    "x": 9,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u166",
+    "x": 9,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "c167",
+    "x": 14,
+    "y": 0,
+    "ori": 0,
+    "shape": "custom",
+    "color": "#00a2e8",
+    "name": "自绘1",
+    "chainOnly": true,
+    "cells": [
+     {
+      "c": 0,
+      "r": 0
+     },
+     {
+      "c": 0,
+      "r": 2
+     },
+     {
+      "c": 0,
+      "r": 4
+     }
+    ],
+    "rot": false
+   },
+   {
+    "id": "u168",
+    "x": 15,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u169",
+    "x": 15,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u170",
+    "x": 15,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u171",
+    "x": 15,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u173",
+    "x": 14,
+    "y": 7,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u174",
+    "x": 13,
+    "y": 5,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u175",
+    "x": 13,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u176",
+    "x": 13,
+    "y": 6,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u177",
+    "x": 13,
+    "y": 7,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u178",
+    "x": 13,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u179",
+    "x": 13,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u181",
+    "x": 13,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u182",
+    "x": 1,
+    "y": 6,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u183",
+    "x": 2,
+    "y": 7,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u184",
+    "x": 12,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   },
+   {
+    "id": "u185",
+    "x": 8,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#00a2e8",
+    "name": "1×1",
+    "lock": true
+   }
+  ],
+  "note": "编辑器里新建的关"
+ },
+ "meta": null,
+ "solution": null
+}

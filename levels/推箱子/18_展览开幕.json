@@ -287,13 +287,13 @@
   "score": 43,
   "grade": "中等",
   "scoringVersion": 3,
-  "estimate": null,
-  "truncated": false,
-  "stopped": false,
   "depth": 95,
   "hands": 1,
   "states": 17103,
   "paths": 2,
-  "estimated": false
+  "estimated": false,
+  "truncated": false,
+  "stopped": false,
+  "estimate": null
  }
 }
