@@ -357,7 +357,7 @@
         <div class="row" style="margin-top:7px">
           <button class="b acc" id="btnNewCustom">创建滑块</button>
           <button class="b" id="btnClearPaint">清空画布</button>
-          <button class="b" id="btnPaintBig" title="展开成和棋盘一样大的画布，一格对一格（滚轮缩放 / 中键拖动平移）">⤢ 展开</button>
+          <button class="b" id="btnPaintBig" title="展开成和棋盘一样大的画布，一格对一格（滚轮 / 双指缩放，中键 · 右键 · 双指拖动平移）">⤢ 展开</button>
         </div>
         <div class="hint" id="paintInfo" style="margin-top:6px">画布为空</div>
       </div>
@@ -1411,6 +1411,9 @@ function applyView() {
   const s = stageEl();
   s.scrollLeft = view.x * k;
   s.scrollTop = view.y * k;
+  /* 画布浮层是 fixed 的，棋盘一变（缩放/平移）就得重新贴一次，否则会和格子错位、
+   * 或者裁切范围还是旧的。 */
+  if (paintBig) placePaintFloat();
 }
 function resetView() { view = { z: 1, x: 0, y: 0 }; applyView(); }
 function cellAt(clientX, clientY) {
@@ -4637,11 +4640,26 @@ function placePaintFloat() {
   // 棋盘格 (0,0) 在屏幕上的位置（元素宽高比就是棋盘宽高比，origin 就是元素左上角）
   const x0 = r.left;
   const y0 = r.top;
+  const left = x0 + s * Math.floor((L.w - paintW) / 2);
+  const top = y0 + s * Math.floor((L.h - paintH) / 2);
+  const w = s * paintW, h = s * paintH;
   host.style.position = 'fixed';
-  host.style.left = (x0 + s * Math.floor((L.w - paintW) / 2)) + 'px';
-  host.style.top = (y0 + s * Math.floor((L.h - paintH) / 2)) + 'px';
-  host.style.width = (s * paintW) + 'px';
-  host.style.height = (s * paintH) + 'px';
+  host.style.left = left + 'px';
+  host.style.top = top + 'px';
+  host.style.width = w + 'px';
+  host.style.height = h + 'px';
+  /* 浮层是 position:fixed，不受 .stage 的 overflow:auto 裁剪：放大以后棋盘比舞台宽，
+   * 它会整块盖到右侧工具栏和标题栏上（实测 3 倍缩放时右侧多出 572px）。
+   * 这里按舞台可见区做 clip —— 只裁"看得见/点得到"的范围，
+   * 不去挪 left/top（一挪格子就和棋盘错位了）。 */
+  const st = stageEl().getBoundingClientRect();
+  const ct = Math.max(0, st.top - top);
+  const cl = Math.max(0, st.left - left);
+  const cr = Math.max(0, (left + w) - st.right);
+  const cb = Math.max(0, (top + h) - st.bottom);
+  host.style.clipPath = (ct || cl || cr || cb)
+    ? 'inset(' + ct.toFixed(1) + 'px ' + cr.toFixed(1) + 'px ' + cb.toFixed(1) + 'px ' + cl.toFixed(1) + 'px)'
+    : 'none';
 }
 let paintHome = null;         // 收起时放回侧栏的位置
 /* 命中的块是不是"自绘"：决定「展开」按钮要不要变成「编辑」 */
@@ -4710,6 +4728,7 @@ function togglePaintBig() {
   } else {
     host.classList.remove('float');
     host.style.position = host.style.left = host.style.top = host.style.width = host.style.height = '';
+    host.style.clipPath = '';              // 收起后要清掉裁剪，否则回到侧栏还是被切着
     paintBig = false;
     paintEdit = null;
     if (paintHome) paintHome.insertBefore(host, paintHome.querySelector('.row'));
@@ -4722,6 +4741,8 @@ window.addEventListener('resize', () => {
   if (paintBig) placePaintFloat();
   if (L) applyView();          // 窗口变了，整块棋盘按新舞台重新铺一次
 });
+/* 舞台自己滚动（触控板横滚、拖滚动条）时浮层也要跟着，不然它停在旧位置 */
+stageEl().addEventListener('scroll', () => { if (paintBig) placePaintFloat(); }, { passive: true });
 /** 格内容的"种类"：同一类才能接着转（原来只有值完全相等才转，4→3 之后就不再等于笔刷，
  *  于是下一击又画笔刷值 → 看起来只有两个方向在来回跳） */
 const paintKind = v => (v >= 1 && v <= 4) ? 'arc' : (v >= 5 && v <= 8) ? 'seg'
@@ -4799,7 +4820,48 @@ function paintAt(i) {
     }
     lastPaintCell = i;
   }
+  /* 展开后浮层盖在棋盘上，棋盘 svg 上的双指手势收不到事件 —— 这里自己实现一份：
+   * 两指距离 = 缩放，两指中点 = 平移（和棋盘上的逻辑一致）。
+   * 落第二根手指时把这一笔整笔撤销：玩家其实是想缩放，不该在画布上留一个点。 */
+  const paintTouch = new Map();
+  let paintPinch = null, strokeBackup = null;
+  const pMid = ps => ({ x: (ps[0].x + ps[1].x) / 2, y: (ps[0].y + ps[1].y) / 2 });
+  const pDist = ps => Math.max(1, Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y));
   paintHost.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'touch') return;
+    paintTouch.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (paintTouch.size !== 2) return;
+    const ps = [...paintTouch.values()];
+    const m = pMid(ps);
+    paintPinch = { d0: pDist(ps), z0: view.z, anchor: cellAt(m.x, m.y) };
+    if (strokeBackup) { paintCells = strokeBackup; strokeBackup = null; renderPaint(); }
+    painting = false; lastPaintCell = null;
+    try { paintHost.setPointerCapture(e.pointerId); } catch (err) { }
+    e.preventDefault(); e.stopPropagation();
+  }, true);
+  paintHost.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'touch' || !paintTouch.has(e.pointerId)) return;
+    paintTouch.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (!paintPinch || paintTouch.size < 2) return;
+    e.preventDefault(); e.stopPropagation();
+    const ps = [...paintTouch.values()];
+    view.z = Math.max(1, Math.min(VIEW_Z_MAX, paintPinch.z0 * pDist(ps) / paintPinch.d0));
+    const m = pMid(ps);
+    // 让按下时两指中点下的那一格，始终跟着中点走（缩放 + 平移一次到位）
+    const now = cellAt(m.x, m.y);
+    view.x += paintPinch.anchor.x - now.x;
+    view.y += paintPinch.anchor.y - now.y;
+    applyView();                       // 里面会顺手 placePaintFloat()
+  }, true);
+  ['pointerup', 'pointercancel'].forEach(t => paintHost.addEventListener(t, e => {
+    if (e.pointerType !== 'touch') return;
+    paintTouch.delete(e.pointerId);
+    if (paintTouch.size < 2) paintPinch = null;
+    if (!paintTouch.size) strokeBackup = null;
+  }, true));
+
+  paintHost.addEventListener('pointerdown', e => {
+    if (paintPinch) return;            // 双指已经开始了，这一下是缩放不是画
     const b = e.target.closest('button');
     if (!b) return;
     const i = +b.dataset.i;
@@ -4810,10 +4872,12 @@ function paintAt(i) {
     } else if (paintCells[i] === brush) {
       return;                          // 实心方 / 内切圆：重复点没变化
     }
+    /* 留一份起笔前的画布：如果第二根手指紧跟着落下来（想缩放），整笔撤销 */
+    strokeBackup = paintCells.slice();
     painting = true;
     lastPaintCell = null;
     paintLine(i);
-    paintHost.setPointerCapture(e.pointerId);
+    try { paintHost.setPointerCapture(e.pointerId); } catch (err) { }
   });
 
   /* 画布展开盖在棋盘上时，缩放/平移交给棋盘视口：滚轮缩放、中键(或右键)拖动平移 */
@@ -4845,8 +4909,8 @@ function paintAt(i) {
     const t = document.elementFromPoint(e.clientX, e.clientY);
     if (t && t.dataset && t.dataset.i != null) paintLine(+t.dataset.i);
   });
-  paintHost.addEventListener('pointerup', () => { painting = false; lastPaintCell = null; });
-  paintHost.addEventListener('pointercancel', () => { painting = false; lastPaintCell = null; });
+  paintHost.addEventListener('pointerup', () => { painting = false; lastPaintCell = null; strokeBackup = null; });
+  paintHost.addEventListener('pointercancel', () => { painting = false; lastPaintCell = null; strokeBackup = null; });
 })();
 renderPaint();
 
