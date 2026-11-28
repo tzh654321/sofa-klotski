@@ -1,0 +1,818 @@
+{
+ "set": "随机型关卡",
+ "id": "随机型关卡-05",
+ "lvKey": "随机型关卡-05",
+ "name": "二连环·各归各位",
+ "origin": "7×7 两环错位穿插，5 块黑墙",
+ "note": "7×7 两环 · 29 块可滑 + 5 块黑墙（锁定不动）。颜色按环渐变：一环红、一环青。每块回到自己开局时的格子即过关。",
+ "tip": "7×7 两环 · 29 块 · 每块回原位",
+ "source": null,
+ "level": {
+  "name": "二连环·各归各位",
+  "w": 7,
+  "h": 7,
+  "goals": [
+   {
+    "piece": "u23",
+    "cells": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "piece": "u35",
+    "cells": [
+     [
+      4,
+      0
+     ]
+    ]
+   },
+   {
+    "piece": "u36",
+    "cells": [
+     [
+      3,
+      0
+     ]
+    ]
+   },
+   {
+    "piece": "u37",
+    "cells": [
+     [
+      2,
+      0
+     ]
+    ]
+   },
+   {
+    "piece": "u38",
+    "cells": [
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   {
+    "piece": "u39",
+    "cells": [
+     [
+      2,
+      2
+     ]
+    ]
+   },
+   {
+    "piece": "u43",
+    "cells": [
+     [
+      0,
+      2
+     ]
+    ]
+   },
+   {
+    "piece": "u46",
+    "cells": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "piece": "u48",
+    "cells": [
+     [
+      0,
+      3
+     ]
+    ]
+   },
+   {
+    "piece": "u49",
+    "cells": [
+     [
+      0,
+      4
+     ]
+    ]
+   },
+   {
+    "piece": "u50",
+    "cells": [
+     [
+      1,
+      4
+     ]
+    ]
+   },
+   {
+    "piece": "u51",
+    "cells": [
+     [
+      4,
+      4
+     ]
+    ]
+   },
+   {
+    "piece": "u52",
+    "cells": [
+     [
+      3,
+      4
+     ]
+    ]
+   },
+   {
+    "piece": "u53",
+    "cells": [
+     [
+      6,
+      4
+     ]
+    ]
+   },
+   {
+    "piece": "u54",
+    "cells": [
+     [
+      4,
+      3
+     ]
+    ]
+   },
+   {
+    "piece": "u55",
+    "cells": [
+     [
+      4,
+      2
+     ]
+    ]
+   },
+   {
+    "piece": "u56",
+    "cells": [
+     [
+      4,
+      1
+     ]
+    ]
+   },
+   {
+    "piece": "u57",
+    "cells": [
+     [
+      3,
+      2
+     ]
+    ]
+   },
+   {
+    "piece": "u59",
+    "cells": [
+     [
+      5,
+      2
+     ]
+    ]
+   },
+   {
+    "piece": "u60",
+    "cells": [
+     [
+      2,
+      3
+     ]
+    ]
+   },
+   {
+    "piece": "u62",
+    "cells": [
+     [
+      2,
+      4
+     ]
+    ]
+   },
+   {
+    "piece": "u63",
+    "cells": [
+     [
+      2,
+      5
+     ]
+    ]
+   },
+   {
+    "piece": "u109",
+    "cells": [
+     [
+      6,
+      3
+     ]
+    ]
+   },
+   {
+    "piece": "u111",
+    "cells": [
+     [
+      6,
+      5
+     ]
+    ]
+   },
+   {
+    "piece": "u112",
+    "cells": [
+     [
+      4,
+      6
+     ]
+    ]
+   },
+   {
+    "piece": "u113",
+    "cells": [
+     [
+      5,
+      6
+     ]
+    ]
+   },
+   {
+    "piece": "u114",
+    "cells": [
+     [
+      2,
+      6
+     ]
+    ]
+   },
+   {
+    "piece": "u115",
+    "cells": [
+     [
+      3,
+      6
+     ]
+    ]
+   },
+   {
+    "piece": "u116",
+    "cells": [
+     [
+      6,
+      2
+     ]
+    ]
+   }
+  ],
+  "pieces": [
+   {
+    "id": "u23",
+    "x": 0,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#b01127",
+    "name": "1",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u35",
+    "x": 4,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#d8151d",
+    "name": "5",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u36",
+    "x": 3,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#ce1420",
+    "name": "4",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u37",
+    "x": 2,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#c41323",
+    "name": "3",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u38",
+    "x": 1,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#ba1225",
+    "name": "2",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u39",
+    "x": 2,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#13ae9a",
+    "name": "1",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u43",
+    "x": 0,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f08369",
+    "name": "15",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u46",
+    "x": 0,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f18e73",
+    "name": "16",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u48",
+    "x": 0,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#ef775f",
+    "name": "14",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u49",
+    "x": 0,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#ee6b56",
+    "name": "13",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u50",
+    "x": 1,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#ed5f4c",
+    "name": "12",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u51",
+    "x": 4,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#ea382e",
+    "name": "9",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u52",
+    "x": 3,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#eb4538",
+    "name": "10",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u53",
+    "x": 6,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1de5e6",
+    "name": "7",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u54",
+    "x": 4,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#e92a24",
+    "name": "8",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u55",
+    "x": 4,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#e81b1a",
+    "name": "7",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u56",
+    "x": 4,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#e2161a",
+    "name": "6",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u57",
+    "x": 3,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#14b8a6",
+    "name": "2",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u59",
+    "x": 5,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#17ccc0",
+    "name": "4",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u60",
+    "x": 2,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#75d6f0",
+    "name": "16",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u62",
+    "x": 2,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#6bd6ef",
+    "name": "15",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u63",
+    "x": 2,
+    "y": 5,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#61d6ed",
+    "name": "14",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u107",
+    "x": 3,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#000000",
+    "name": "",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u109",
+    "x": 6,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#19dfdb",
+    "name": "6",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u111",
+    "x": 6,
+    "y": 5,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#27e2e7",
+    "name": "8",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u112",
+    "x": 4,
+    "y": 6,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#44daea",
+    "name": "11",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u113",
+    "x": 5,
+    "y": 6,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#3adce9",
+    "name": "10",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u114",
+    "x": 2,
+    "y": 6,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#57d7ec",
+    "name": "13",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u115",
+    "x": 3,
+    "y": 6,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#4ed9eb",
+    "name": "12",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u116",
+    "x": 6,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#18d5ce",
+    "name": "5",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "c117",
+    "x": 5,
+    "y": 0,
+    "ori": 0,
+    "shape": "custom",
+    "color": "#000000",
+    "name": "",
+    "hero": false,
+    "lock": true,
+    "cells": [
+     {
+      "c": 0,
+      "r": 0
+     },
+     {
+      "c": 0,
+      "r": 1
+     },
+     {
+      "c": 1,
+      "r": 1
+     }
+    ],
+    "rot": false
+   },
+   {
+    "id": "c118",
+    "x": 1,
+    "y": 1,
+    "ori": 0,
+    "shape": "custom",
+    "color": "#000000",
+    "name": "",
+    "hero": false,
+    "lock": true,
+    "cells": [
+     {
+      "c": 0,
+      "r": 0
+     },
+     {
+      "c": 1,
+      "r": 0
+     },
+     {
+      "c": 2,
+      "r": 0
+     },
+     {
+      "c": 0,
+      "r": 1
+     },
+     {
+      "c": 0,
+      "r": 2
+     }
+    ],
+    "rot": false
+   },
+   {
+    "id": "c119",
+    "x": 3,
+    "y": 3,
+    "ori": 0,
+    "shape": "custom",
+    "color": "#000000",
+    "name": "",
+    "hero": false,
+    "lock": true,
+    "cells": [
+     {
+      "c": 2,
+      "r": 0
+     },
+     {
+      "c": 2,
+      "r": 1
+     },
+     {
+      "c": 0,
+      "r": 2
+     },
+     {
+      "c": 1,
+      "r": 2
+     },
+     {
+      "c": 2,
+      "r": 2
+     }
+    ],
+    "rot": false
+   },
+   {
+    "id": "c120",
+    "x": 0,
+    "y": 5,
+    "ori": 0,
+    "shape": "custom",
+    "color": "#000000",
+    "name": "",
+    "hero": false,
+    "lock": true,
+    "cells": [
+     {
+      "c": 0,
+      "r": 0
+     },
+     {
+      "c": 1,
+      "r": 0
+     },
+     {
+      "c": 1,
+      "r": 1
+     }
+    ],
+    "rot": false
+   }
+  ],
+  "note": "7×7 两环 · 29 块可滑 + 5 块黑墙（锁定不动）。颜色按环渐变：一环红、一环青。每块回到自己开局时的格子即过关。",
+  "shuffle": true,
+  "shuffleSteps": 4000
+ },
+ "solution": null,
+ "meta": {
+  "score": 74,
+  "grade": "极难",
+  "scoringVersion": 3,
+  "version": 3,
+  "depth": null,
+  "hands": 1420,
+  "states": null,
+  "paths": 0,
+  "waste": 0,
+  "same": 0,
+  "estimated": true,
+  "unsolved": false,
+  "confidence": "随机型关卡：4000 步打乱 × 6 轮抽样，去头尾平均（参考解=连环求解器给的真解，未证明最短）",
+  "shuffle": {
+   "steps": 4000,
+   "rounds": 6,
+   "seed": 7,
+   "trimmed": true
+  },
+  "sample": {
+   "rounds": 6,
+   "steps": 4000,
+   "scores": [
+    75,
+    73,
+    74,
+    75,
+    74,
+    74
+   ],
+   "avg": 74.3,
+   "min": 73,
+   "max": 75,
+   "trimmed": true,
+   "exact": 0,
+   "perRound": [
+    {
+     "score": 75,
+     "depth": 1314,
+     "exact": false
+    },
+    {
+     "score": 73,
+     "depth": 1383,
+     "exact": false
+    },
+    {
+     "score": 74,
+     "depth": 1493,
+     "exact": false
+    },
+    {
+     "score": 75,
+     "depth": 1572,
+     "exact": false
+    },
+    {
+     "score": 74,
+     "depth": 1264,
+     "exact": false
+    },
+    {
+     "score": 74,
+     "depth": 1491,
+     "exact": false
+    }
+   ]
+  },
+  "cognition": {
+   "retreats": 483.8,
+   "revisits": 1390.5,
+   "temptation": 0
+  },
+  "parts": {
+   "depth": 32,
+   "planning": 27.9,
+   "endurance": 14.2,
+   "choice": 0,
+   "trap": 0,
+   "unique": 0,
+   "space": 0
+  }
+ }
+}

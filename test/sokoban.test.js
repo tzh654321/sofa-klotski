@@ -22,12 +22,20 @@ const pack = LEVELPACKS.find(p => p.set === '推箱子');
 console.log('[1] 关卡集');
 ok(!!pack, '有「推箱子」关卡集');
 const all = pack ? pack.levels : [];
-ok(all.length === 9, '恰好 9 关（STAGE 1 ROOM 1~7 + STAGE 25 ROOM 241 + 社区文本「狼烟四起 2-1」）', all.length);
+// 9 关社区/移植关（墙=锁定、箱=一次被动、玩家=普通）+ 2 关「四属性」手工关（展览开幕/杂物清理）：
+// 后者用的是 普通→一次被动→被动 可推、普通→被动→一次被动 不可推 的推链规则，不是推箱子移植关，
+// 所以只在前者上套「砖墙/木箱/推箱人 + 一条 goal」那套约定，后者单独一节体检。
+const PORTS = all.filter(l => /^仓库番 (\d+|241)$/.test(l.name) || l.name === '狼烟四起2-1');
+const HAND = all.filter(l => PORTS.indexOf(l) < 0);
+ok(PORTS.length === 9, '9 关移植/社区关（STAGE 1 ROOM 1~7 + STAGE 25 ROOM 241 + 社区文本「狼烟四起 2-1」）', PORTS.length);
+ok(HAND.length === 2 && HAND.map(l => l.name).sort().join(',') === '展览开幕,杂物清理',
+  '另有 2 关四属性手工关（展览开幕 / 杂物清理）', HAND.map(l => l.name));
 // 1~8 关是老游戏「仓库番」移植（第 8 关按原游戏 ROOM 号叫 241），第 9 关是社区文本关
-ok(all.slice(0, 8).every(l => /^仓库番 (\d+|241)$/.test(l.name)) && all[7].name === '仓库番 241' &&
-  all[8].name === '狼烟四起2-1', '名字区分移植关（仓库番 N）与社区关', all.map(l => l.name));
-ok(all.every(l => /^推箱子\/[0-9]{2}_(仓库番(\d+|241)|狼烟四起2-1)\.json$/.test(l.file)),
-  '一关一文件、文件名与关卡名一致', all.map(l => l.file));
+ok(PORTS.slice(0, 8).every(l => /^仓库番 (\d+|241)$/.test(l.name)) && PORTS[7].name === '仓库番 241' &&
+  PORTS[8].name === '狼烟四起2-1', '名字区分移植关（仓库番 N）与社区关', PORTS.map(l => l.name));
+ok(PORTS.every(l => /^推箱子\/[0-9]{2}_(仓库番(\d+|241)|狼烟四起2-1)\.json$/.test(l.file)),
+  '移植/社区关一关一文件、文件名与关卡名一致', PORTS.map(l => l.file));
+ok(HAND.every(l => /^推箱子\/[0-9]{2}_[^\/]+\.json$/.test(l.file)), '手工关也是一关一文件', HAND.map(l => l.file));
 const lvDir = path.join(__dirname, '..', 'levels');
 const lists = [];
 for (const d of fs.readdirSync(lvDir)) {
@@ -35,11 +43,11 @@ for (const d of fs.readdirSync(lvDir)) {
   if (fs.existsSync(p)) lists.push(d + '/_list.json');
 }
 ok(lists.length === 0, '全库都不再有 _list.json（目录即清单）', lists);
-ok(fs.readdirSync(path.join(lvDir, '推箱子')).filter(f => f.endsWith('.json')).length === 9,
-  '推箱子目录里只有 9 个关卡文件');
+ok(fs.readdirSync(path.join(lvDir, '推箱子')).filter(f => f.endsWith('.json')).length === 11,
+  '推箱子目录里 11 个关卡文件（9 移植 + 2 手工）');
 
 console.log('\n[2] 每关的块语义');
-for (const lv of all) {
+for (const lv of PORTS) {
   const raw = resolve(JSON.parse(JSON.stringify(lv.level)));
   const L = K.parse(raw), st = K.initialState(raw);
   const walls = L.pieces.filter(p => p.lock);
@@ -86,7 +94,7 @@ for (const lv of all) {
 }
 
 console.log('\n[3] 目标：一条 goal、任意箱子占任意亮点');
-for (const lv of all) {
+for (const lv of PORTS) {
   const raw = resolve(JSON.parse(JSON.stringify(lv.level)));
   const L = K.parse(raw), st = K.initialState(raw);
   const boxIds = L.pieces.filter(p => p.onceOnly).map(p => p.id);
@@ -116,7 +124,7 @@ for (const lv of all) {
 }
 
 console.log('\n[4] 布局与最小棋盘');
-for (const lv of all) {
+for (const lv of PORTS) {
   const raw = resolve(JSON.parse(JSON.stringify(lv.level)));
   const L = K.parse(raw), st = K.initialState(raw);
   const used = new Set(); let bad = 0;
@@ -145,7 +153,7 @@ for (const lv of all) {
 }
 
 console.log('\n[5] 解法回放：直接推真的把箱子推到亮点');
-for (const lv of all) {
+for (const lv of PORTS) {
   const raw = resolve(JSON.parse(JSON.stringify(lv.level)));
   const L = K.parse(raw);
   let st = K.initialState(raw);
@@ -164,6 +172,26 @@ for (const lv of all) {
   ok(K.isGoal(L, st, raw.goals), lv.name + ' 回放结束所有箱子都归位');
   ok(lv.solution.steps === lv.solution.moves.length, lv.name + ' 记录的步数与解法一致',
     [lv.solution.steps, lv.solution.moves.length]);
+}
+
+console.log('\n[5.5] 四属性手工关：推链档位齐全、解法可回放');
+for (const lv of HAND) {
+  const raw = resolve(JSON.parse(JSON.stringify(lv.level)));
+  const L = K.parse(raw), st = K.initialState(raw);
+  const P = L.pieces;
+  ok(P.some(p => p.lock), lv.name + ' 有锁定墙');
+  ok(P.some(p => p.onceOnly), lv.name + ' 有一次被动块（箱子）');
+  ok(P.some(p => p.chainOnly), lv.name + ' 有被动块');
+  ok(P.some(p => !p.lock && !p.onceOnly && !p.chainOnly), lv.name + ' 有普通块（发起块）');
+  // 设计点就是这条档位链：普通 → 一次被动 → 被动 可以推；普通 → 被动 → 一次被动 推不动。
+  // 引擎侧由 chainShift 保证（见 test/once-passive.test.js），这里只体检「四个档位都在」。
+  ok((raw.goals || []).length > 0, lv.name + ' 有目标');
+  ok(!K.isGoal(L, st, raw.goals), lv.name + ' 开局未达成');
+  ok(!!(lv.solution && lv.solution.moves && lv.solution.moves.length),
+    lv.name + ' 存了解法（' + (lv.solution ? lv.solution.steps + ' 步' : '无') + '）');
+  let cur = K.initialState(raw);
+  for (const m of (lv.solution && lv.solution.moves) || []) cur = K.apply(cur, m);
+  ok(K.isGoal(L, cur, raw.goals), lv.name + ' 解法回放后达成目标');
 }
 
 console.log('\n[6] 生成器 MAPS 与八关截图文件逐格一致（重新导入不会再退回旧版面）');

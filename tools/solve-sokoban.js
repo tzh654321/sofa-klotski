@@ -23,6 +23,42 @@ function solveFile(file, opts) {
   const lv = rec.level || rec;
   const raw = SH.resolve(JSON.parse(JSON.stringify(lv)));
   const L = K.parse(raw), st = K.initialState(raw);
+
+  /* ── 主路径：直接用引擎走法做 BFS ──
+   * 下面的「箱位集合 + 玩家可达区」抽象把 onceOnly / chainOnly 都当成单格箱子，
+   * 无法表达引擎早已实现的传力方向规则：
+   *   普通 → 一次被动 → 被动   可推（一次被动把力传下去）
+   *   普通 → 被动 → 一次被动   推不动（一次被动属间接受力）
+   * 对这类混合链关卡，抽象 A* 会误判 unsolvable（展览开幕 / 杂物清理就是这么被误判的）。
+   * 引擎的 K.moves() 自带正确语义，小盘直接 BFS 即可；失败再退回下面的推箱 A*。 */
+  if (!opts.forceAstar) {
+    const key = s => s.map(p => [p.x, p.y, p.ori].join(',')).join(';');
+    const startKey = key(st), q = [st], dist = new Map([[startKey, 0]]), par = new Map([[startKey, null]]);
+    let head = 0, found = null;
+    while (head < q.length) {
+      const s = q[head++], d = dist.get(key(s));
+      if (K.isGoal(L, s, raw.goals)) { found = key(s); break; }
+      if (dist.size >= MAX) break;
+      for (const mv of K.moves(L, s)) {
+        const ns = K.apply(s, mv), nk = key(ns);
+        if (dist.has(nk)) continue;
+        dist.set(nk, d + 1); par.set(nk, { k: key(s), mv }); q.push(ns);
+      }
+    }
+    if (found) {
+      const moves = [];
+      for (let k = found; par.get(k);) { const e = par.get(k); moves.push(e.mv); k = e.k; }
+      moves.reverse();
+      rec.solution = {
+        solver: 'engine-bfs', optimal: true,
+        steps: moves.length, hands: K.mergeMoves(moves).length, moves
+      };
+      fs.writeFileSync(file, JSON.stringify(rec, null, 1) + '\n', 'utf8');
+      return { ok: true, steps: moves.length, pushes: moves.filter(m => m.t === 'p').length,
+        visited: dist.size, states: dist.size, solver: 'engine-bfs' };
+    }
+  }
+
   const W = raw.w, H = raw.h;
   const cell = (c, r) => r * W + c, xy = i => [i % W, Math.floor(i / W)];
   const inside = (x, y) => x >= 0 && y >= 0 && x < W && y < H;

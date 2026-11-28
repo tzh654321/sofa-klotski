@@ -148,38 +148,33 @@
   ]
  },
  "meta": {
-  "score": 78,
+  "score": 94,
   "grade": "极难",
+  "scoringVersion": 3,
   "depth": 1348,
   "hands": 1144,
-  "states": 1200002,
+  "states": 1338449,
   "paths": 4.5138687416092e+59,
-  "waste": 0,
-  "same": 0,
-  "estimated": true,
-  "scoringVersion": 3,
+  "waste": 4.42,
+  "same": 1.15,
+  "estimated": false,
+  "truncated": false,
+  "stopped": false,
   "estimate": null,
   "parts": {
    "depth": 32,
    "planning": 31.7,
    "endurance": 14.4,
-   "choice": 0,
-   "trap": 0,
+   "choice": 15.9,
+   "trap": 15.9,
    "unique": 0,
    "space": 0
   },
   "version": 3,
   "unsolved": false,
-  "confidence": "参考解结构估算，未证明最短，分数不是上下界",
-  "cognition": {
-   "active": 12,
-   "switches": 1104,
-   "revisits": 1093,
-   "retreats": 44,
-   "maxSetup": 87,
-   "temptation": 0
-  },
-  "ms": 35411
+  "confidence": "结构估计",
+  "cognition": null,
+  "ms": 0
  },
  "solution": {
   "solver": "bfs-optimal",

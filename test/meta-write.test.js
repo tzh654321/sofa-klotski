@@ -38,6 +38,12 @@ const ok = (c, m, x) => { c ? (pass++, console.log('  ok  ' + m)) : (fail++, con
   ok(!!e1.level.meta, '自定义关的 meta 写进了 level 数据', e1.level.meta);
   ok(e1.level.meta && e1.level.meta.score >= 25, 'score 是算出来的分数', e1.level.meta && e1.level.meta.score);
   ok(e1.level.meta && e1.level.meta.depth > 0 && e1.level.meta.hands > 0, 'depth / hands 也一起存了', e1.level.meta);
+  // 写盘必须带完整字段：缺 cognition/parts 时 tools/audit-meta.js 无法复现分数
+  const full = ['cognition', 'parts', 'confidence', 'version', 'unsolved', 'states', 'paths', 'scoringVersion'];
+  const lack = full.filter(k => e1.level.meta[k] === undefined);
+  ok(lack.length === 0, '写盘 meta 含完整字段（cognition/parts/confidence 等）', lack);
+  ok(e1.level.meta.cognition && typeof e1.level.meta.cognition.temptation === 'number',
+    'cognition.temptation 已保存', e1.level.meta.cognition);
 
   const rowAfter = await ev('[...document.querySelectorAll("#lvList .lvbtn")].map(b=>b.textContent).find(t=>t.indexOf("写回测试关")===0)');
   console.log('     列表行：' + rowAfter);

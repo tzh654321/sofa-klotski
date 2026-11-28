@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>关卡步数 / 手数 与难度分散点图</title>
+<style>
+:root{--bg:#16151c;--surface:#1e1d26;--line:#35333f;--fg:#eae8f2;--mut:#a7a3b6;--dim:#77738a;--acc:#8f8bf0}
+@media (prefers-color-scheme:light){:root{--bg:#faf9fc;--surface:#fff;--line:#e4e1ec;--fg:#26232f;--mut:#5f5b6e;--dim:#8c889a;--acc:#534ab7}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 24px 64px}
+h1{font-size:22px;font-weight:500;margin:0 0 6px}
+h2{font-size:16px;font-weight:500;margin:34px 0 12px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0 8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card .l{color:var(--mut);font-size:12px}.card .v{font-size:25px;font-weight:500;margin-top:4px}
+.card .n{color:var(--dim);font-size:12px;margin-top:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:18px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.bar .ttl{font-size:14px;font-weight:500;margin-right:auto}
+button{background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:4px 11px;font-size:12px;cursor:pointer}
+button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:13px;font-size:12px;color:var(--mut);margin:8px 0 2px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;z-index:9;background:var(--surface);border:1px solid var(--line);
+  border-radius:8px;padding:8px 11px;font-size:12px;line-height:1.55;color:var(--fg);opacity:0;transition:opacity .08s;max-width:240px}
+.tip b{font-weight:500}.tip .m{color:var(--mut)}
+.note{color:var(--mut);font-size:13px}.note b{color:var(--fg);font-weight:500}
+ul{color:var(--mut);font-size:13px;padding-left:20px}ul li{margin:7px 0}ul b{color:var(--fg);font-weight:500}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;padding:5px 9px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:500;position:sticky;top:0;background:var(--surface)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+details{margin-top:10px}summary{cursor:pointer;color:var(--mut);font-size:13px}
+code{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>关卡「最短步数 / 手数」与难度分</h1>
+<p class="sub">数据取自 <code>levelpacks.js</code> 已有的 <code>meta.score</code> 与 <code>solution.steps / hands</code>，未重跑求解。排除 <code>_lab</code> 关卡集。</p>
+
+<div class="cards">
+  <div class="card"><div class="l">进入图表的关卡</div><div class="v" id="cN"></div><div class="n" id="cN2"></div></div>
+  <div class="card"><div class="l">手数 ↔ 难度分 Spearman ρ</div><div class="v" id="cH"></div><div class="n">全样本 / 精确最短解</div></div>
+  <div class="card"><div class="l">步数 ↔ 难度分 Spearman ρ</div><div class="v" id="cS"></div><div class="n">全样本 / 精确最短解</div></div>
+  <div class="card"><div class="l">手数 = 1 的关卡</div><div class="v" id="c1"></div><div class="n" id="c1n"></div></div>
+</div>
+
+<h2>图 1 · 最短步数 × 难度分</h2>
+<div class="panel" style="position:relative">
+  <div class="bar"><span class="ttl">横轴：最短步数（对数刻度）</span>
+    <button data-ch="0" data-mode="log" class="on">对数</button><button data-ch="0" data-mode="lin">线性</button></div>
+  <div class="legend" id="lg0"></div>
+  <svg id="ch0" role="img" aria-label="最短步数与难度分的散点图"></svg>
+  <div class="tip" id="tip0"></div>
+</div>
+
+<h2>图 2 · 手数 × 难度分</h2>
+<div class="panel" style="position:relative">
+  <div class="bar"><span class="ttl">横轴：手数（对数刻度）</span>
+    <button data-ch="1" data-mode="log" class="on">对数</button><button data-ch="1" data-mode="lin">线性</button></div>
+  <div class="legend" id="lg1"></div>
+  <svg id="ch1" role="img" aria-label="手数与难度分的散点图"></svg>
+  <div class="tip" id="tip1"></div>
+</div>
+
+<h2>简要分析</h2>
+<div class="panel">
+<ul>
+<li><b>难度分主要由「手数」决定，而不是步数。</b> 手数与分数 Spearman ρ = <span id="a1"></span>（仅精确最短解 <span id="a2"></span>），
+步数只有 <span id="a3"></span>（精确解 <span id="a4"></span>）。这不是偶然：v3 难度模型里
+<code>length / planning / endurance</code> 全部以 hands 为自变量，所以这里更接近「验证模型按设计工作」，
+而不是独立证明「手数多的关更难」。</li>
+<li><b>关系是对数式的，不是线性的。</b> 线性 Pearson 只有 <span id="a5"></span>（步）/ <span id="a6"></span>（手），
+取 log 后升到 <span id="a7"></span> / <span id="a8"></span>。原因是 20,268 步的「汉诺塔之mc肝帝」、
+1,348 步的「万里征途」把线性轴拉长了 3~4 个数量级；对数轴下大多数关才铺得开。</li>
+<li><b>x = 1 手那一竖条是评分口径的已知盲点。</b> <span id="a9"></span> 关（推箱子 9、迷宫 3、待分类 2）
+玩家全程一次连续拖动就算 1 手，分数被 <code>gate = min(1, hands/10)</code> 压到 <span id="a10"></span>，
+哪怕「狼烟四起2-1」要 203 步。它们的真实工作量被低估，图上表现为左下角一簇垂直堆叠的点。</li>
+<li><b>宏动作类关是最大离群点。</b> 「汉诺塔」906 步仅 31 手 / 26 分，「汉诺塔之mc肝帝」20,268 步 5,515 手 / 87 分
+—— 步手比从 0.03 到 3.7 相差百倍，说明「步数」在这类关里几乎不携带难度信息。</li>
+<li><b>估算点确实在制造噪声。</b> 去掉 9 关非最优/估算解后，两个 ρ 都明显上升
+（步 <span id="a3"></span>→<span id="a4"></span>，手 <span id="a1"></span>→<span id="a2"></span>），
+所以这些点在图上用空心圈标出，看趋势时建议优先看实心点。</li>
+</ul>
+<p class="note">图例：<b>实心圆</b> = BFS 精确最短解；<b>空心圆</b> = 较短解 / 难度分估算；<b>菱形</b> = 随机型关卡多轮抽样的平均较短解（无手数，不进图 2）。
+颜色只表示关卡集，不承担数据区分。虚线为 log 线性拟合，仅示意趋势。</p>
+</div>
+
+<h2>数据明细</h2>
+<div class="panel">
+<details open><summary>展开 / 收起全部关卡数据</summary>
+<div class="scroll" style="margin-top:10px"><table id="tbl">
+<thead><tr><th>关卡集</th><th>关卡</th><th class="n">最短步数</th><th class="n">手数</th><th class="n">难度分</th><th>数据口径</th></tr></thead>
+<tbody></tbody></table></div></details>
+<p class="note" style="margin-top:10px">未进入图表：<span id="skip"></span></p>
+</div>
+</div>
+
+<script>
+const DATA=[{"n":"阴晴圆缺","s":"待分类","x":40,"h":35,"y":52,"k":0,"note":"BFS 精确最短解"},{"n":"锁门","s":"待分类","x":39,"h":34,"y":54,"k":0,"note":"BFS 精确最短解"},{"n":"家具城","s":"待分类","x":109,"h":96,"y":75,"k":0,"note":"BFS 精确最短解"},{"n":"沙发入座","s":"待分类","x":21,"h":17,"y":35,"k":0,"note":"BFS 精确最短解"},{"n":"横刀弯马","s":"待分类","x":66,"h":58,"y":67,"k":0,"note":"BFS 精确最短解"},{"n":"上下交汇","s":"待分类","x":61,"h":58,"y":65,"k":0,"note":"BFS 精确最短解"},{"n":"万里征途","s":"待分类","x":1348,"h":1144,"y":94,"k":0,"note":"BFS 精确最短解"},{"n":"层层设卡","s":"待分类","x":118,"h":101,"y":77,"k":0,"note":"BFS 精确最短解"},{"n":"深夜食堂","s":"待分类","x":65,"h":54,"y":64,"k":0,"note":"BFS 精确最短解"},{"n":"来拍照吧","s":"待分类","x":66,"h":52,"y":65,"k":0,"note":"BFS 精确最短解"},{"n":"双工位交接","s":"待分类","x":64,"h":1,"y":40,"k":1,"note":"bfs · 非最优"},{"n":"五货换场","s":"待分类","x":136,"h":1,"y":47,"k":1,"note":"bfs · 非最优"},{"n":"横刀立马","s":"华容之书","x":76,"h":63,"y":70,"k":0,"note":"BFS 精确最短解"},{"n":"重门叠锁","s":"华容之书","x":114,"h":100,"y":75,"k":0,"note":"BFS 精确最短解"},{"n":"铁壁铜墙","s":"华容之书","x":185,"h":169,"y":84,"k":0,"note":"BFS 精确最短解"},{"n":"无卒吃饭之局","s":"华容之书","x":181,"h":166,"y":81,"k":0,"note":"BFS 精确最短解"},{"n":"工具箱","s":"华容之书","x":262,"h":233,"y":86,"k":0,"note":"BFS 精确最短解"},{"n":"半人马座α","s":"华容之书","x":35,"h":32,"y":50,"k":0,"note":"BFS 精确最短解"},{"n":"长夜未央","s":"华容之书","x":319,"h":297,"y":85,"k":0,"note":"BFS 精确最短解"},{"n":"万象森罗","s":"华容之书","x":15,"h":13,"y":18,"k":0,"note":"BFS 精确最短解"},{"n":"深度求索","s":"华容之书","x":30,"h":24,"y":31,"k":1,"note":"budget-estimate · 非最优 · 难度分为估算"},{"n":"花瓣","s":"华容之书","x":103,"h":96,"y":73,"k":0,"note":"BFS 精确最短解"},{"n":"双翼","s":"华容之书","x":176,"h":153,"y":82,"k":0,"note":"BFS 精确最短解"},{"n":"江河湖海","s":"华容之书","x":27,"h":26,"y":43,"k":0,"note":"BFS 精确最短解"},{"n":"一叶帆","s":"华容之书","x":128,"h":105,"y":76,"k":0,"note":"BFS 精确最短解"},{"n":"双拱桥","s":"华容之书","x":86,"h":73,"y":69,"k":0,"note":"BFS 精确最短解"},{"n":"祭","s":"华容之书","x":51,"h":46,"y":47,"k":1,"note":"budget-estimate · 非最优 · 难度分为估算"},{"n":"七彩阳光","s":"华容之书","x":33,"h":28,"y":47,"k":0,"note":"BFS 精确最短解"},{"n":"观星台","s":"华容之书","x":137,"h":117,"y":79,"k":0,"note":"BFS 精确最短解"},{"n":"街机厅","s":"华容之书","x":163,"h":151,"y":82,"k":0,"note":"BFS 精确最短解"},{"n":"提瓦特","s":"华容之书","x":46,"h":40,"y":57,"k":0,"note":"BFS 精确最短解"},{"n":"月相","s":"华容之书","x":18,"h":16,"y":33,"k":0,"note":"BFS 精确最短解"},{"n":"曲径通幽","s":"华容之书","x":239,"h":212,"y":87,"k":0,"note":"BFS 精确最短解"},{"n":"双榻横陈","s":"华容之书","x":152,"h":129,"y":77,"k":0,"note":"BFS 精确最短解"},{"n":"三榻为阵","s":"华容之书","x":113,"h":101,"y":74,"k":0,"note":"BFS 精确最短解"},{"n":"四榻满堂","s":"华容之书","x":23,"h":23,"y":41,"k":0,"note":"BFS 精确最短解"},{"n":"积木盒","s":"华容之书","x":111,"h":98,"y":76,"k":0,"note":"BFS 精确最短解"},{"n":"书山","s":"华容之书","x":88,"h":73,"y":69,"k":0,"note":"BFS 精确最短解"},{"n":"五线谱","s":"华容之书","x":45,"h":33,"y":52,"k":0,"note":"BFS 精确最短解"},{"n":"六弦","s":"华容之书","x":45,"h":31,"y":50,"k":0,"note":"BFS 精确最短解"},{"n":"四竖撑天","s":"华容之书","x":83,"h":71,"y":70,"k":0,"note":"BFS 精确最短解"},{"n":"五柱擎天","s":"华容之书","x":36,"h":33,"y":53,"k":0,"note":"BFS 精确最短解"},{"n":"六柱连城","s":"华容之书","x":5,"h":4,"y":3,"k":0,"note":"BFS 精确最短解"},{"n":"抓娃娃机","s":"合移位","x":25,"h":19,"y":39,"k":0,"note":"BFS 精确最短解"},{"n":"冷藏室","s":"合移位","x":25,"h":16,"y":38,"k":0,"note":"BFS 精确最短解"},{"n":"冷冻室","s":"合移位","x":81,"h":69,"y":70,"k":0,"note":"BFS 精确最短解"},{"n":"电路板","s":"合移位","x":50,"h":37,"y":57,"k":0,"note":"BFS 精确最短解"},{"n":"集装箱","s":"合移位","x":38,"h":30,"y":50,"k":0,"note":"BFS 精确最短解"},{"n":"气球摊","s":"合移位","x":261,"h":241,"y":86,"k":0,"note":"BFS 精确最短解"},{"n":"镜在眼前","s":"合移位","x":3,"h":2,"y":0,"k":0,"note":"BFS 精确最短解"},{"n":"汉诺塔","s":"合移位","x":906,"h":31,"y":26,"k":1,"note":"hanoi · 非最优 · 难度分为估算"},{"n":"汉诺塔之mc肝帝","s":"合移位","x":20268,"h":5515,"y":87,"k":1,"note":"hanoi-171-checkpoint-push · 非最优 · 难度分为估算"},{"n":"格之调","s":"合移位","x":91,"h":55,"y":66,"k":0,"note":"BFS 精确最短解"},{"n":"仓库番 1","s":"推箱子","x":10,"h":1,"y":17,"k":0,"note":"BFS 精确最短解"},{"n":"仓库番 2","s":"推箱子","x":89,"h":1,"y":44,"k":0,"note":"BFS 精确最短解"},{"n":"仓库番 3","s":"推箱子","x":33,"h":1,"y":32,"k":0,"note":"BFS 精确最短解"},{"n":"仓库番 4","s":"推箱子","x":114,"h":1,"y":45,"k":0,"note":"BFS 精确最短解"},{"n":"仓库番 5","s":"推箱子","x":50,"h":1,"y":30,"k":0,"note":"BFS 精确最短解"},{"n":"仓库番 6","s":"推箱子","x":123,"h":1,"y":41,"k":1,"note":"budget-estimate · 非最优 · 难度分为估算"},{"n":"仓库番 7","s":"推箱子","x":79,"h":1,"y":45,"k":0,"note":"BFS 精确最短解"},{"n":"仓库番 241","s":"推箱子","x":94,"h":1,"y":45,"k":1,"note":"budget-estimate · 非最优 · 难度分为估算"},{"n":"狼烟四起2-1","s":"推箱子","x":203,"h":1,"y":48,"k":1,"note":"budget-estimate · 非最优 · 难度分为估算"},{"n":"密林穿行","s":"迷宫","x":78,"h":1,"y":18,"k":0,"note":"BFS 精确最短解"},{"n":"一心二用","s":"迷宫","x":44,"h":1,"y":1,"k":0,"note":"BFS 精确最短解"},{"n":"巨石阵","s":"迷宫","x":65,"h":1,"y":20,"k":0,"note":"BFS 精确最短解"},{"n":"织布机","s":"随机型关卡","x":226.3,"h":null,"y":64,"k":2,"note":"6 轮抽样平均较短解（非最短解），无手数","set":"随机型关卡"},{"n":"4阶数字华容道","s":"随机型关卡","x":34.1,"h":null,"y":54,"k":2,"note":"8 轮抽样平均较短解（非最短解），无手数","set":"随机型关卡"}], STAT={"n":67,"nCore":65,"nExact":56,"skipped":["待分类/2^4（无分数或无解数据）","推箱子/展览开幕（无分数或无解数据）","推箱子/杂物清理（无分数或无解数据）"],"stepPearson":0.1992974505268369,"stepLogPearson":0.6561016523709604,"stepSpearman":0.7325791306299949,"handPearson":0.2858179245941623,"handLogPearson":0.8232683204478192,"handSpearman":0.9297260450763788,"exStepSpearman":0.8780558874550387,"exHandSpearman":0.9716504545480641,"exStepLog":0.8354799795712945,"exHandLog":0.8944924709131852,"h1":[{"n":"双工位交接","s":"待分类","x":64,"h":1,"y":40,"k":1,"note":"bfs · 非最优"},{"n":"五货换场","s":"待分类","x":136,"h":1,"y":47,"k":1,"note":"bfs · 非最优"},{"n":"仓库番 1","s":"推箱子","x":10,"h":1,"y":17,"k":0,"note":"BFS 精确最短解"},{"n":"仓库番 2","s":"推箱子","x":89,"h":1,"y":44,"k":0,"note":"BFS 精确最短解"},{"n":"仓库番 3","s":"推箱子","x":33,"h":1,"y":32,"k":0,"note":"BFS 精确最短解"},{"n":"仓库番 4","s":"推箱子","x":114,"h":1,"y":45,"k":0,"note":"BFS 精确最短解"},{"n":"仓库番 5","s":"推箱子","x":50,"h":1,"y":30,"k":0,"note":"BFS 精确最短解"},{"n":"仓库番 6","s":"推箱子","x":123,"h":1,"y":41,"k":1,"note":"budget-estimate · 非最优 · 难度分为估算"},{"n":"仓库番 7","s":"推箱子","x":79,"h":1,"y":45,"k":0,"note":"BFS 精确最短解"},{"n":"仓库番 241","s":"推箱子","x":94,"h":1,"y":45,"k":1,"note":"budget-estimate · 非最优 · 难度分为估算"},{"n":"狼烟四起2-1","s":"推箱子","x":203,"h":1,"y":48,"k":1,"note":"budget-estimate · 非最优 · 难度分为估算"},{"n":"密林穿行","s":"迷宫","x":78,"h":1,"y":18,"k":0,"note":"BFS 精确最短解"},{"n":"一心二用","s":"迷宫","x":44,"h":1,"y":1,"k":0,"note":"BFS 精确最短解"},{"n":"巨石阵","s":"迷宫","x":65,"h":1,"y":20,"k":0,"note":"BFS 精确最短解"}],"bySet":[{"s":"待分类","n":12,"step":177.75,"hand":137.58333333333334,"score":61.25},{"s":"华容之书","n":31,"step":100.80645161290323,"hand":88.90322580645162,"score":61.935483870967744},{"s":"合移位","n":10,"step":2174.8,"hand":601.5,"score":51.9},{"s":"推箱子","n":9,"step":88.33333333333333,"hand":1,"score":38.55555555555556},{"s":"迷宫","n":3,"step":62.333333333333336,"hand":1,"score":13}]}, COL={"待分类":"#8f8bf0","华容之书":"#4fc9a0","合移位":"#6cb4f0","推箱子":"#f0b449","迷宫":"#ef9275","随机型关卡":"#e88bb0"};
+const DARK=matchMedia('(prefers-color-scheme: dark)').matches;
+const C=DARK?{line:'#35333f',mut:'#a7a3b6',dim:'#77738a',fg:'#eae8f2',surface:'#1e1d26'}
+            :{line:'#e4e1ec',mut:'#5f5b6e',dim:'#8c889a',fg:'#26232f',surface:'#ffffff'};
+const SETS=Object.keys(COL), NS='http://www.w3.org/2000/svg';
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const f=n=>n==null?'—':(typeof n==='number'?(Number.isInteger(n)?n.toLocaleString():n.toFixed(1)):n);
+const $$=id=>document.getElementById(id);
+
+$$('cN').textContent=STAT.n; $$('cN2').textContent='图 1 全部 / 图 2 有手数的 '+STAT.nCore+' 关';
+$$('cH').textContent=STAT.handSpearman.toFixed(2); $$('cS').textContent=STAT.stepSpearman.toFixed(2);
+$$('c1').textContent=STAT.h1.length; $$('c1n').textContent='分数 '+Math.min(...STAT.h1.map(d=>d.y))+'~'+Math.max(...STAT.h1.map(d=>d.y));
+const put=(id,v)=>{const e=$$(id);if(e)e.textContent=v;};
+['a1:handSpearman','a2:exHandSpearman','a3:stepSpearman','a4:exStepSpearman','a5:stepPearson','a6:handPearson','a7:stepLogPearson','a8:handLogPearson']
+  .forEach(p=>{const [id,k]=p.split(':');put(id,STAT[k].toFixed(2));});
+put('a9',STAT.h1.length); put('a10',Math.min(...STAT.h1.map(d=>d.y))+'~'+Math.max(...STAT.h1.map(d=>d.y))+' 分');
+$$('skip').textContent=STAT.skipped.join('、')||'无';
+
+for(const ci of [0,1]){
+  const lg=$$('lg'+ci);
+  SETS.forEach(s=>{const sp=document.createElement('span');sp.innerHTML='<i style="background:'+COL[s]+'"></i>'+s;lg.appendChild(sp);});
+  ['实心圆 · 精确最短','空心圆 · 较短/估算','菱形 · 抽样平均'].forEach(t=>{
+    const sp=document.createElement('span');sp.textContent=(t[0]==='实'?'● ':t[0]==='空'?'○ ':'◆ ')+t.slice(t.indexOf('·')+2);lg.appendChild(sp);
+  });
+}
+
+const W=1000,H=430,L=62,R=20,T=18,B=52;
+const pw=W-L-R, ph=H-T-B;
+function fit(pts){const n=pts.length,mx=pts.reduce((a,b)=>a+b[0],0)/n,my=pts.reduce((a,b)=>a+b[1],0)/n;
+ let sxy=0,sxx=0;for(const [x,y] of pts){sxy+=(x-mx)*(y-my);sxx+=(x-mx)**2;}
+ const a=sxy/sxx;return [a,my-a*mx];}
+function draw(ci,mode){
+  const svg=$$('ch'+ci); svg.innerHTML=''; svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  const key=ci===0?'x':'h';
+  const pts=DATA.filter(d=>d[key]!=null);
+  const xs=pts.map(d=>d[key]);
+  const xmax=Math.max(...xs);
+  const tx=v=>mode==='log'?Math.log10(v+1):v;
+  const tmax=mode==='log'?Math.log10(xmax+1):xmax;
+  const X=v=>L+(tx(v)/tmax)*pw, Y=v=>T+ph-(v/100)*ph;
+  const ticks=mode==='log'?[0,1,3,10,30,100,300,1000,3000,10000,30000].filter(v=>v<=xmax):
+    [0,.25,.5,.75,1].map(q=>Math.round(xmax*q));
+  ticks.forEach(v=>{
+    const x=X(v); if(x>L+pw+1)return;
+    svg.appendChild(el('line',{x1:x,y1:T,x2:x,y2:T+ph,stroke:C.line,'stroke-width':.6}));
+    const t=el('text',{x,y:T+ph+20,'text-anchor':'middle',fill:C.dim,'font-size':11});t.textContent=f(v);svg.appendChild(t);
+  });
+  for(let v=0;v<=100;v+=20){
+    const y=Y(v);
+    svg.appendChild(el('line',{x1:L,y1:y,x2:L+pw,y2:y,stroke:C.line,'stroke-width':.6}));
+    const t=el('text',{x:L-10,y:y+4,'text-anchor':'end',fill:C.dim,'font-size':11});t.textContent=v;svg.appendChild(t);
+  }
+  svg.appendChild(el('line',{x1:L,y1:T+ph,x2:L+pw,y2:T+ph,stroke:C.mut,'stroke-width':1}));
+  svg.appendChild(el('line',{x1:L,y1:T,x2:L,y2:T+ph,stroke:C.mut,'stroke-width':1}));
+  const xl=el('text',{x:L+pw/2,y:H-10,'text-anchor':'middle',fill:C.mut,'font-size':12});
+  xl.textContent=ci===0?'最短步数（步）'+(mode==='log'?' · 对数':''):'手数（手）'+(mode==='log'?' · 对数':'');svg.appendChild(xl);
+  const yl=el('text',{x:14,y:T+ph/2,'text-anchor':'middle',fill:C.mut,'font-size':12,transform:'rotate(-90 14 '+(T+ph/2)+')'});
+  yl.textContent='难度分';svg.appendChild(yl);
+  if(mode==='log'){
+    const [a,b]=fit(pts.map(d=>[tx(d[key]),d.y]));
+    const x1=0,x2=tmax,y1=Math.max(0,Math.min(100,b)),y2=Math.max(0,Math.min(100,a*tmax+b));
+    svg.appendChild(el('line',{x1:L+(x1/tmax)*pw,y1:Y(y1),x2:L+(x2/tmax)*pw,y2:Y(y2),
+      stroke:C.mut,'stroke-width':1.4,'stroke-dasharray':'6 5',opacity:.75}));
+  }
+  const tip=$$('tip'+ci), panel=svg.parentNode;
+  pts.forEach((d,i)=>{
+    let x=X(d[key]);
+    if(ci===1&&d.h===1) x+=((i*37)%13-6)*0.9;
+    const y=Y(d.y), c=COL[d.s]||'#8f8bf0';
+    let node;
+    if(d.k===2){
+      const s=5, p=[[x,y-s],[x+s,y],[x,y+s],[x-s,y]].map(q=>q.join(',')).join(' ');
+      node=el('polygon',{points:p,fill:c,stroke:C.fg,'stroke-width':1,opacity:.9});
+    }else if(d.k===1){
+      node=el('circle',{cx:x,cy:y,r:5,fill:'transparent',stroke:c,'stroke-width':1.8,opacity:.95});
+    }else{
+      node=el('circle',{cx:x,cy:y,r:4.5,fill:c,stroke:C.surface,'stroke-width':.8,opacity:.9});
+    }
+    const ttl=el('title');ttl.textContent=d.s+' / '+d.n+'\n'+(ci===0?'步数 ':'手数 ')+f(d[key])+' · 难度分 '+d.y+'\n'+d.note;
+    node.appendChild(ttl);
+    node.addEventListener('mouseenter',e=>{
+      const r=panel.getBoundingClientRect();
+      tip.innerHTML='<b>'+d.n+'</b> <span class="m">'+d.s+'</span><br>'+
+        (ci===0?'最短步数':'手数')+' '+f(d[key])+' · 难度分 <b>'+d.y+'</b><br><span class="m">'+d.note+'</span>';
+      tip.style.left=Math.min(e.clientX-r.left+14,r.width-250)+'px';
+      tip.style.top=Math.max(e.clientY-r.top-10,6)+'px';tip.style.opacity=1;
+    });
+    node.addEventListener('mouseleave',()=>{tip.style.opacity=0;});
+    svg.appendChild(node);
+  });
+  const names=['汉诺塔之mc肝帝','万里征途','汉诺塔','狼烟四起2-1','镜在眼前','六柱连城'];
+  pts.forEach(d=>{ if(!names.includes(d.n))return;
+    const x=X(d[key])+((ci===1&&d.h===1)?4:0), y=Y(d.y);
+    const t=el('text',{x:x+8,y:y-7,fill:C.mut,'font-size':11});t.textContent=d.n;svg.appendChild(t);
+  });
+}
+draw(0,'log');draw(1,'log');
+document.querySelectorAll('button[data-ch]').forEach(b=>b.onclick=()=>{
+  const ci=+b.dataset.ch;
+  document.querySelectorAll('button[data-ch="'+ci+'"]').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); draw(ci,b.dataset.mode);
+});
+const tb=$$('tbl').querySelector('tbody');
+DATA.slice().sort((a,b)=>SETS.indexOf(a.s)-SETS.indexOf(b.s)||b.y-a.y).forEach(d=>{
+  const tr=document.createElement('tr');
+  tr.innerHTML='<td>'+d.s+'</td><td>'+d.n+'</td><td class="n">'+f(d.x)+'</td><td class="n">'+f(d.h)+'</td><td class="n">'+d.y+'</td><td style="color:var(--mut)">'+d.note+'</td>';
+  tb.appendChild(tr);
+});
+</script>
+</body></html>

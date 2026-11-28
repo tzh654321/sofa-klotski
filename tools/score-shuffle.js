@@ -8,6 +8,7 @@
  *       --cap   每个权重的展开上限（默认 3 万；大棋盘上 6 万常常是"能不能解出来"的分水岭，
  *               内存也翻倍，配 --jobs 3 更稳）
  *       --weights  一轮里依次试的权重（默认 5,8,11,14）
+ *       --ref    auto（默认：连环盘用 lockstep 求解器真解，其余 A*，失败退打乱逆序）| lockstep | astar | inv
  *
  * 为什么不能沿用一次性打分：这类关每次开局都是新题，最短解长度本身就是个分布。
  * 所以按 level.shuffleSteps 抽 N 轮随机关卡，每轮单独打分，再**去掉最高与最低**取平均
@@ -40,6 +41,9 @@ const CAP = Math.max(5000, +(arg('cap', 30000)) || 30000);
 const WEIGHTS = String(arg('weights', '5,8,11,14')).split(',').map(Number).filter(x => x > 0);
 const WRITE = has('write');
 const SEED = +(arg('seed', 7)) || 7;
+// 参考解口径：auto=能真解就真解（连环用 lockstep 求解器）、不行退打乱逆序；
+//             lockstep=只用连环求解器；astar=只用 A*；inv=只用打乱逆序
+const REF = String(arg('ref', 'auto'));
 // 默认 4 路并行：每轮一个子进程，大棋盘单轮几十秒，串行跑 8 轮要五分钟
 const JOBS = Math.max(1, Math.min(+(arg('jobs', 4)) || 4, ROUNDS, require('os').cpus().length - 1 || 1));
 
@@ -136,6 +140,51 @@ function runRoundIsolated(file, r) {
   });
 }
 
+/** 一轮「打乱逆序」参考解：专给 70+ 块的密铺滑块盘用。
+ *  这类盘 A* 根本进不去（每局面 12 个走法 × 几万步），但打乱本身就是一条合法解：
+ *  把打乱序列倒着走、每步反向，必然回到基准态。它显然不是最短解（随机游走里全是
+ *  来回倒腾），所以这一轮只能标 estimated —— 但同一关、同一口径下它随打乱深度单调，
+ *  拿来比较"3000 步和 12000 步差多少"是够用的。 */
+function roundInverse(L, start, goals, log) {
+  const t0 = Date.now();
+  if (!log || !log.length) return null;
+  const inv = [];
+  for (let k = log.length - 1; k >= 0; k--) {
+    const m = log[k];
+    inv.push({ i: m.i, t: 'm', dx: -m.dx, dy: -m.dy });
+  }
+  const est = K.estimatePath(L, start, goals, inv);
+  if (!est) return null;
+  const d = K.difficulty({ depth: -1, estimate: est, truncated: true, stopped: false, states: 0 });
+  if (!d) return null;
+  return {
+    score: d.score, depth: est.steps, exact: false, hands: est.hands, ref: 'inv',
+    retreats: est.cognition.retreats, revisit: est.cognition.revisits,
+    temptation: +(+est.cognition.temptation).toFixed(2), parts: d.parts, ms: Date.now() - t0
+  };
+}
+
+/** 一轮连环（单孔密铺）棋：`lockstep.js` 用闭环三循环给出**真解**（不依赖打乱日志），
+ *  再 estimatePath 量结构。解已回放校验过，但没证明最短。 */
+function roundLockstep(L, start, goals) {
+  const t0 = Date.now();
+  let r = null;
+  try { r = require('../lockstep.js').solve(L, start, goals); } catch (e) { r = null; }
+  if (!r || !r.ok || !r.moves || !r.moves.length) return null;
+  let cur = start.map(s => ({ ...s }));
+  for (const m of r.moves) cur = K.apply(cur, m);
+  if (!K.isGoal(L, cur, goals)) return null;
+  const est = K.estimatePath(L, start, goals, r.moves);
+  if (!est) return null;
+  const d = K.difficulty({ depth: -1, estimate: est, truncated: true, stopped: false, states: 0 });
+  if (!d) return null;
+  return {
+    score: d.score, depth: est.steps, exact: false, hands: est.hands, ref: 'lockstep',
+    retreats: est.cognition.retreats, revisit: est.cognition.revisits,
+    temptation: +(+est.cognition.temptation).toFixed(2), parts: d.parts, ms: Date.now() - t0
+  };
+}
+
 /** 一轮通用棋：加权 A* 拿参考解 → estimatePath 量结构。
  *  同一个局面，"权重"决定了会不会掉进"所有块都差一点"的平台：
  *  织布机上 w=10 可能 12 万节点都出不来，w=5 二十几万以内就通了。
@@ -176,11 +225,22 @@ if (has('one')) {
   const raw = SH.resolve(JSON.parse(JSON.stringify(lv)));
   const L = K.parse(raw), base = K.initialState(raw);
   const steps = Math.max(1, lv.shuffleSteps | 0 || 200);
-  const start = K.scramble(L, base, steps, { rng: rngOf(SEED * 1000 + r * 37 + 11) });
+  const log = [];
+  const start = K.scramble(L, base, steps, { rng: rngOf(SEED * 1000 + r * 37 + 11), log });
   let got = null;
   try {
     const is15 = !!require('../puzzle15.js').detect(L, base, raw.goals);
-    got = is15 ? roundP15(L, start, raw.goals) : roundGeneric(L, start, raw.goals);
+    // 密铺滑块盘（plainScramble）别让 A* 上：每局面十几个走法、几万步深，几十万节点的
+    // 开放表能把进程撑到 OOM，而它本来就打不进去。连环盘先让 lockstep 求解器真解，
+    // 求解器不支持的形状才退到「打乱逆序」。
+    const plain = !!L.plainScramble;
+    const invOnly = REF === 'inv';
+    got = is15 ? roundP15(L, start, raw.goals)
+      : (plain && REF !== 'inv' && REF !== 'astar') ? (roundLockstep(L, start, raw.goals) || roundInverse(L, start, raw.goals, log))
+        : invOnly ? roundInverse(L, start, raw.goals, log)
+          : roundGeneric(L, start, raw.goals);
+    // 通用盘面 A* 打不进去时也退到打乱逆序（总比这一轮直接丢掉好）
+    if (!got && !is15 && !invOnly && !plain && REF !== 'astar') got = roundInverse(L, start, raw.goals, log);
   } catch (e) {
     got = null;
     console.error('  轮内异常：' + (e && e.message));
@@ -200,7 +260,7 @@ async function scoreFile(file) {
   const is15 = (() => { try { return !!require('../puzzle15.js').detect(L, base, raw.goals); } catch (e) { return false; } })();
 
   console.log('\n=== ' + rec.name + '（' + L.w + '×' + L.h + '，打乱 ' + steps + ' 步 × ' + ROUNDS + ' 轮，' +
-    (is15 ? 'PDB 最优解' : '加权 A* 参考解') + '，' + JOBS + ' 路并行）===');
+    (is15 ? 'PDB 最优解' : REF === 'inv' ? '打乱逆序参考解' : REF === 'astar' ? '加权 A* 参考解' : '连环求解器／A* 参考解') + '，' + JOBS + ' 路并行）===');
   // 每一轮一个独立子进程（内存隔离），多轮同时跑（多核）：大棋盘单轮几十秒，串行太耽误事。
   const results = new Array(ROUNDS).fill(null);
   let next = 0;
@@ -233,7 +293,7 @@ async function scoreFile(file) {
     states: null, paths: 0, waste: 0, same: 0,
     estimated: true, unsolved: false,
     confidence: '随机型关卡：' + steps + ' 步打乱 × ' + rounds.length + ' 轮抽样，去头尾平均' +
-      (rounds.every(x => x.exact) ? '（每轮都是已证明的最优解）' : '（部分轮次用参考解，未证明最短）'),
+      (rounds.every(x => x.exact) ? '（每轮都是已证明的最优解）' : rounds.some(x => x.ref === 'lockstep') ? '（参考解=连环求解器给的真解，未证明最短）' : rounds.some(x => x.ref === 'inv') ? '（参考解=打乱序列的逆，未证明最短）' : '（部分轮次用参考解，未证明最短）'),
     shuffle: { steps, rounds: rounds.length, seed: SEED, trimmed: tm.trimmed },
     sample: {
       rounds: rounds.length, steps,

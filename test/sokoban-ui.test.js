@@ -2,6 +2,7 @@
  *   node test/sokoban-ui.test.js
  */
 const path = require('path');
+const fs = require('fs');
 const { launch, sleep } = require('./cdp.js');
 
 (async () => {
@@ -17,7 +18,10 @@ const { launch, sleep } = require('./cdp.js');
   const has = await ev(`SET_ORDER.indexOf('推箱子')>=0 && [...document.querySelectorAll('#setBar button')].some(x=>x.textContent.indexOf('推箱子')>=0)`);
   ok(has === true, 'SET_ORDER 和关卡集栏都有推箱子');
   const n = await ev(`lib.filter(e=>e.set==='推箱子').length`);
-  ok(n === 9, '关卡库里有 9 关推箱子', n);
+  // 从磁盘动态取期望数（关卡数会随新增关变化，别写死）
+  const dir = path.join(__dirname, '..', 'levels', '推箱子');
+  const want = fs.readdirSync(dir).filter(f => /^\d+_.*\.json$/.test(f)).length;
+  ok(n === want, '关卡库里推箱子关数与磁盘一致', { lib: n, disk: want });
 
   console.log('\n[2] 载入 仓库番 1');
   await ev(`curSet='推箱子'; buildLevelList(); loadLibEntry(lib.findIndex(e=>e.set==='推箱子')); void 0`);

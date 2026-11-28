@@ -468,10 +468,17 @@
  "meta": {
   "score": 47,
   "grade": "中等",
-  "version": 3,
+  "scoringVersion": 3,
+  "depth": 136,
+  "hands": 1,
+  "states": 267510,
+  "paths": 8,
+  "waste": 4.13,
+  "same": 1.02,
   "estimated": false,
-  "confidence": "结构估计",
-  "unsolved": false,
+  "truncated": false,
+  "stopped": false,
+  "estimate": null,
   "parts": {
    "depth": 30.5,
    "planning": 0.5,
@@ -481,9 +488,18 @@
    "unique": 0,
    "space": 0
   },
-  "depth": 136,
-  "hands": 1,
-  "scoringVersion": 3
+  "version": 3,
+  "unsolved": false,
+  "confidence": "结构估计",
+  "cognition": {
+   "active": 1,
+   "switches": 0,
+   "revisits": 0,
+   "retreats": 0,
+   "maxSetup": 1,
+   "temptation": 88.36
+  },
+  "ms": 1994
  },
  "solution": {
   "solver": "bfs",

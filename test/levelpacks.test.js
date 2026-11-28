@@ -81,9 +81,16 @@ const noScore = all.filter(l => !(l.meta && l.meta.score != null)).map(l => l.se
 ok(withMeta.length >= all.length - 4, '几乎每关都有难度分', { 无分: noScore });
 // 随机型关卡每局都不一样，不存单一解法（难度分来自抽样）
 const noSol = all.filter(l => !(l.solution && l.solution.steps > 0));
-const shuffleNoSol = noSol.filter(l => l.level && l.level.shuffle).length;
-ok(withSol.length >= all.length - 2 - shuffleNoSol,
-  '除随机型关卡外每关都有解法', { 无解: noSol.map(l => l.name) });
+// 例外：2^4 是无目标的工具关（不能评分也不能求解）；_lab 的三连环系列是随机型实验关。
+// 展览开幕 / 杂物清理 曾有解却被推箱 A* 误判 unsolvable（它把 onceOnly / chainOnly
+// 都当单格箱子，无法表达「普通→一次被动→被动 可推 / 普通→被动→一次被动 不可推」）。
+// solve-sokoban.js 已改走引擎原生 BFS，两关分别 95 / 49 步解出并回放达标，不再需要例外。
+const KNOWN_UNSOLVABLE = ['2^4',
+  '三连环·各归各位', '三连环·同色归位',
+  '三连环·各归各位（七黑）', '三连环·同色归位（七黑）'];
+const unknownNoSol = noSol.filter(l => !(l.level && l.level.shuffle) && !KNOWN_UNSOLVABLE.includes(l.name));
+ok(unknownNoSol.length === 0,
+  '除随机型与已知无解关外每关都有解法', { 无解: noSol.map(l => l.name) });
 // 抽三关把解法回放一遍，必须真的达成目标
 let solved = 0, tried = 0;
 for (const l of all.filter(x => x.solution && x.solution.moves && x.solution.moves.length).slice(0, 60)) {

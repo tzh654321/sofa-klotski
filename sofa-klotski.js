@@ -418,6 +418,14 @@
     // id → 下标：目标判定每次都要按 id 找块（BFS 里每个后继都查），少扫一遍列表
     level.of = Object.create(null);
     level.pieces.forEach((p, i) => { if (level.of[p.id] == null) level.of[p.id] = i; });
+    /* 纯滑块盘（单格单朝向的可动块 + 锁定不动的墙）：打乱可以走一条比 moves()
+     * 快两个数量级的专用通道 —— 见 scramblePlain。判据写死在这里，宁可保守：
+     * 任何一个可动块带旋转/被推/成组，都退回通用 moves()。
+     * 为什么值得单开：11×11 密铺盘每步 moves() 要 175µs，要打乱到"位置分布稳定"
+     * 是几万步量级，通用通道在浏览器里要跑十几秒；专用通道 ~1µs/步。 */
+    level.plainScramble = level.pieces.every(p =>
+      p.oris.length === 1 && (p.lock || p.oris[0].cells.length === 1) &&
+      !p.chainOnly && !p.onceOnly && !p.pair && !p.sector && !p.rotPlay);
     return level;
   }
 
@@ -438,6 +446,7 @@
     const rng = opts.rng || Math.random;
     const avoid = opts.avoidReverse !== false;
     const n = Math.max(0, Math.floor(steps || 0));
+    if (level.plainScramble) return scramblePlain(level, state, n, rng, avoid, opts.log);
     let cur = state.map(s => ({ x: s.x, y: s.y, ori: s.ori }));
     let last = null;
     for (let k = 0; k < n; k++) {
@@ -448,8 +457,65 @@
         if (f.length) pool = f;
       }
       const mv = pool[Math.min(pool.length - 1, Math.floor(rng() * pool.length))];
+      if (opts.log && mv.t === 'm') opts.log.push(mv);
       cur = apply(cur, mv);
       last = mv.t === 'm' ? { i: mv.i, dx: mv.dx, dy: mv.dy } : null;
+    }
+    return cur;
+  }
+
+  /* 纯滑块盘的快速打乱通道（level.plainScramble）。
+   * 每步只枚举「空格四邻」能挪进空格的块 —— 与 moves() 在该类盘面上的走法集合完全一致
+   * （每块一格、单朝向 ⇒ 只有 'm' 平移，推链/扇形/装配体都不存在），但省掉了每步
+   * 72 次 sectorAssembly，实测 175µs/步 → 1µs/步，几万步的打乱才敢放进浏览器。
+   * 顺序按「空格序号 → 方向」排，同一 seed 必得同一题；opts.log 收下走过的走法，
+   * 它反过来就是一条必然合法的参考解（难度抽样用）。 */
+  function scramblePlain(level, state, n, rng, avoid, log) {
+    const W = level.w, H = level.h, N = W * H;
+    const g = new Int32Array(N).fill(-1);
+    const cur = state.map(s => ({ x: s.x | 0, y: s.y | 0, ori: s.ori | 0 }));
+    const locked = level.pieces.map(p => !!p.lock);
+    // 逐格落网格：墙也是多格的，只画原点会把墙身当成空格，一步就把块塞进墙里
+    for (let i = 0; i < cur.length; i++) {
+      for (const [c, r] of level.pieces[i].oris[0].cells) {
+        const x = cur[i].x + c, y = cur[i].y + r;
+        if (x >= 0 && y >= 0 && x < W && y < H) g[y * W + x] = i;
+      }
+    }
+    const free = [];
+    for (let k = 0; k < N; k++) if (g[k] < 0) free.push(k);
+    const cap = Math.max(4, free.length * 4);
+    const poolI = new Int32Array(cap), poolD = new Int32Array(cap), poolF = new Int32Array(cap);
+    let lastI = -1, lastD = -1;
+    for (let s = 0; s < n; s++) {
+      let m = 0;
+      for (let guard = 0; guard < 2; guard++) {
+        m = 0;
+        for (let f = 0; f < free.length; f++) {
+          const cell = free[f], fc = cell % W, fr = (cell - fc) / W;
+          for (let d = 0; d < 4; d++) {
+            const dx = DIRS4[d][0], dy = DIRS4[d][1];
+            const oc = fc - dx, or = fr - dy;
+            if (oc < 0 || or < 0 || oc >= W || or >= H) continue;
+            const i = g[or * W + oc];
+            if (i < 0 || locked[i]) continue;
+            if (guard === 0 && avoid && i === lastI && d === (lastD + 2) % 4) continue;
+            poolI[m] = i; poolD[m] = d; poolF[m] = f; m++;
+          }
+        }
+        if (m) break;
+        // 唯一走法就是回头步：这种情况下 generic 通道也不过回头步，直接走
+      }
+      if (!m) break;
+      const k = Math.min(m - 1, Math.floor(rng() * m));
+      const i = poolI[k], d = poolD[k], f = poolF[k];
+      const nx = cur[i].x + DIRS4[d][0], ny = cur[i].y + DIRS4[d][1];
+      const oldCell = cur[i].y * W + cur[i].x, newCell = ny * W + nx;
+      g[oldCell] = -1; g[newCell] = i;
+      cur[i].x = nx; cur[i].y = ny;
+      free[f] = oldCell;
+      lastI = i; lastD = d;
+      if (log) log.push({ i, t: 'm', dx: DIRS4[d][0], dy: DIRS4[d][1] });
     }
     return cur;
   }
@@ -1532,6 +1598,9 @@
   }
 
   function estimatePath(level, start, goal, path) {
+    // 几万步的参考解（随机型密铺关的打乱逆序）不保留状态序列：128k 步 × 72 块
+    // 的 states 数组要 400MB 以上，三个进程并行就直接 OOM。
+    if (path.length > 4000) return estimatePathLong(level, start, goal, path);
     let state = start, last = -1, setup = 0, maxSetup = 0, retreats = 0, switches = 0;
     let plateau = 0, maxPlateau = 0, rebuilds = 0, previousH = heuristic(level, state, goal);
     const states = [state], active = new Set(), touchedBefore = new Set();
@@ -1568,6 +1637,90 @@
     return { steps:path.length, hands:handsOf(level,states,path).length, moves:path,
       cognition:{active:active.size,revisits:rebuilds,retreats,maxSetup,
         switches,temptation,measured:false,proxy:true,maxPlateau,...pathDecisions(level,states,path)}, optimal:false };
+  }
+
+  /* estimatePath 的流式版：口径一样（hands / revisits / retreats / maxSetup /
+   * temptation / junctions / sequenceNovelty），但只保留「前态 + 当前态」两个状态，
+   * 内存与步数无关。专门给随机型密铺关那种「打乱逆序 = 几万步参考解」用；
+   * 短解仍走上面那份（结果逐位不变，见 test/shuffle-mix.test.js 的对拍）。
+   *
+   * 两处刻意的近似：
+   *   - 合法性：路径是我们自己生成的走法，不逐步枚举验证，改为每 500 步抽验一次；
+   *   - junctions：只在可动块 ≤2（导航关）时逐走法统计 —— 65 块的盘每步枚举 200µs，
+   *     十几万步就是几十秒，而 navigation 在那类盘上本来就是 false。 */
+  function estimatePathLong(level, start, goal, path) {
+    let state = start, prev = null, last = -1, setup = 0, maxSetup = 0, retreats = 0, switches = 0;
+    let plateau = 0, maxPlateau = 0, rebuilds = 0, previousH = heuristic(level, state, goal);
+    let temptation = 0;
+    const active = new Set(), touchedBefore = new Set();
+    const tokens = [];
+    let junctions = 0, pushes = 0, pushChanges = 0, lastPush = '', previousDir = '', turns = 0;
+    const movers = level.pieces.filter(p => !p.lock && !p.onceOnly && !p.chainOnly).length;
+    const wantJunctions = movers <= 2;
+    const sameAsPrev = ns => !!prev && ns.every((q, i) => q.x === prev[i].x && q.y === prev[i].y && q.ori === prev[i].ori);
+    for (let j = 0; j < path.length; j++) {
+      const mv = path[j];
+      if (j % 500 === 0 && moveLegalFast(level, state, mv) === false) return null;
+      const ids = mv.chain || mv.ids || [mv.i];
+      const dir = (mv.t === 'r' || mv.t === 'cr') ? 'r' + mv.d : (mv.dx || 0) + ',' + (mv.dy || 0);
+      if (previousDir && dir !== previousDir) turns++;
+      previousDir = dir;
+      const pushed = ids.filter(i => i !== mv.i && (level.pieces[i].onceOnly || level.pieces[i].chainOnly));
+      if (pushed.length) {
+        pushes++;
+        const k = pushed.join(',') + ':' + dir;
+        if (k !== lastPush) pushChanges++;
+        lastPush = k;
+      }
+      const token = mv.i + ':' + dir + ':' + pushed.join(',');
+      if (tokens[tokens.length - 1] !== token) tokens.push(token);
+
+      const next = apply(state, mv), h = heuristic(level, next, goal);
+      const newHand = mv.i !== last || !['m', 'p'].includes(mv.t);
+      if (newHand) {
+        switches++; active.add(mv.i);
+        if (touchedBefore.has(mv.i)) rebuilds++;
+        touchedBefore.add(mv.i);
+        if (h > previousH) retreats++;
+        if (h >= previousH) { plateau++; maxPlateau = Math.max(maxPlateau, plateau); }
+        else plateau = 0;
+        const pool = moves(level, state);
+        if (wantJunctions) {
+          const alts = new Set();
+          for (const m of pool) if (m.i === mv.i) {
+            if (sameAsPrev(apply(state, m))) continue;
+            alts.add(m.t + ':' + (m.dx || 0) + ',' + (m.dy || 0));
+          }
+          if (alts.size > 1) junctions += Math.log2(alts.size);
+        }
+        // 局部候选数：同块里「不立刻回头、也不抬高 h、且不是这一步本身」的去向
+        let choices = 0;
+        for (const m of pool) if (m.i === mv.i) {
+          if (m.t === mv.t && m.dx === mv.dx && m.dy === mv.dy) continue;   // 这一步自己不算岔路
+          const ns = apply(state, m);
+          if (sameAsPrev(ns)) continue;
+          if (heuristic(level, ns, goal) <= previousH) choices++;
+        }
+        temptation += Math.log2(1 + choices);
+      }
+      if (h === previousH && newHand) { setup++; maxSetup = Math.max(maxSetup, setup); }
+      else if (h !== previousH) setup = 0;
+      last = mv.i; previousH = h; prev = state; state = next;
+    }
+    if (!isGoal(level, state, goal)) return null;
+    const grams = new Set();
+    for (let i = 0; i + 3 < tokens.length; i++) grams.add(tokens.slice(i, i + 4).join('|'));
+    const novelty = tokens.length < 40 ? 1 : Math.min(1, grams.size / Math.max(1, tokens.length - 3));
+    return {
+      steps: path.length, hands: mergeMoves(path).length, moves: path,
+      cognition: {
+        active: active.size, revisits: rebuilds, retreats, maxSetup, switches, temptation,
+        measured: false, proxy: true, maxPlateau,
+        junctions, pushes, pushChanges, turns, sequenceNovelty: novelty, actionRuns: tokens.length,
+        navigation: movers <= 2 && level.pieces.some(p => p.lock), boxPuzzle: pushes > 0
+      },
+      optimal: false
+    };
   }
 
   function* analyzeGen(level, rawState, goal, opts) {
@@ -1793,7 +1946,7 @@
     parse, initialState, scramble, moves, apply, grid, pieceCells, makeKeyer, isGoal, goalOne, solve,
     goalNorm, goalText, goalProgress, matchCount, cellFree, pieceIdx, tagsFor,
     quickSolve, quickSolveGen, solveGen, heuristic, goalDistance,
-    analyze, analyzeGen, difficulty, estimatePath, mergeMoves, handsOf, handClosure, components, driveSync,
+    analyze, analyzeGen, difficulty, estimatePath, estimatePathLong, mergeMoves, handsOf, handClosure, components, driveSync,
     cellsKey, rotate, norm, bbox, rectCells, chainShift, discPair, discMove, discSlide,
     rectOf, openingCell, flatCells, flatMid, flatMidLocal, openingInside,
     artOf, spinDesc, pivotOf, normDesc, rotP, DIRS4, segCenterOf,

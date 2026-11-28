@@ -277,6 +277,18 @@
         </div>
       </div>
 
+      <!-- 单空位环盘：闭环三循环构造任意局面解；其余随机关仍支持打乱逆序参考解。 -->
+      <div class="card" id="shuffleCard" style="display:none">
+        <div class="kv"><span class="k">专用求解</span><span id="shuffleMode">随机型关卡</span></div>
+        <div class="row" style="margin-top:7px">
+          <button class="b acc" id="btnShuffleRef">求解当前局面</button>
+          <button class="b" id="btnShuffleNew">再来一局</button>
+        </div>
+        <div class="hint" id="shuffleMsg" style="margin-top:6px">
+          单空位连环关使用闭环构造法独立求解当前局面；其余随机关可回放这一局打乱序列的逆。
+        </div>
+      </div>
+
       <div class="card" id="hanoiCard" style="display:none">
         <div class="kv"><span class="k">专用求解</span><span>汉诺塔（整盘搬动）</span></div>
         <div class="row" style="margin-top:7px">
@@ -442,6 +454,7 @@
 <script src="levelstore.js"></script>
 <script src="puzzle15.js"></script>
 <script src="pdb15.js"></script>
+<script src="lockstep.js"></script>
 <script>
 'use strict';
 const K = window.Klotski;
@@ -1324,7 +1337,11 @@ function drawGoal(g, gk) {
     for (const [c, r] of cells) { if (c < minC) minC = c; if (r < minR) minR = r; }
     // 多个落点时用序号代替块名：四五个重名标签比数字乱得多。
     // 目标再多也照写（15 子 15 条、织布机 24 条都一样）：位置让到框的左上角，就不会压住块本身。
-    const txt = ss.length > 1 ? String(si + 1)
+    // 例外：同色归位这种「整组同色、只要求颜色到位」的目标，落点彼此可换，序号纯属噪声 —— 不写。
+    const firstColor = idx0 >= 0 ? L.pieces[idx0].color : null;
+    const monoGroup = ss.length >= 8 && !!firstColor && ids.length > 1 &&
+      ids.every(id => { const q = L.pieces.find(z => z.id === id); return q && q.color === firstColor; });
+    const txt = monoGroup ? '' : ss.length > 1 ? String(si + 1)
       : (ids.length === 1 && idx0 >= 0 ? (L.pieces[idx0].name || L.pieces[idx0].id) : ids.length + ' 块');
     if (txt && (done ? ss.length > 1 : true)) {
       const tx = el('text', {
@@ -2124,8 +2141,12 @@ function undo() {
 /** 随机型关卡：文件里存的是基准态，每次开局/复位都从它随机走 shuffleSteps 步 */
 function shuffleSteps() { return Math.max(1, Math.round(raw.shuffleSteps | 0) || 200); }
 function baseState() { return K.initialState(raw); }
+/* 这一局是怎么乱出来的（走法序列）。留着它，「参考解」就是它的倒序取反 ——
+ * 密铺盘 60+ 块时通用 A* 会把内存撑爆，这条路是唯一能保证走通的解。 */
+let roundLog = [];
 function newRound() {
-  roundStart = K.scramble(L, baseState(), shuffleSteps());
+  roundLog = [];
+  roundStart = K.scramble(L, baseState(), shuffleSteps(), { log: roundLog });
   return roundStart.map(s => ({ ...s }));
 }
 function reset() {
@@ -2622,6 +2643,8 @@ function showSolveResult(d, ms) {
 function doSolve() {
   if (!raw.goals.length) { toast('先设置至少一个目标'); return; }
   if (!playable()) return;
+  // 随机型关卡不走 A*（60+ 块的密铺盘会把开放表撑爆），直接回放打乱逆序
+  if (isShuffleLevel()) { runShuffleRef(); return; }
   startJob('solve');
 }
 
@@ -2665,6 +2688,68 @@ function runHanoiSolve() {
 const LOOM_WEIGHTS = [5, 8, 11, 14];
 const LOOM_CAP = 60000;                    // 每个权重的展开上限（约 400MB 峰值）
 function isLoomLevel() { return !!(raw && raw.solver === 'loom'); }
+function isP15Level() { return !!(window.Puzzle15 && raw && raw.pieces.length === 15 && L.w === 4 && L.h === 4); }
+/* 随机型密铺盘（三连环 / 二连环这种 60+ 块、每次开局都重新打乱的关）：
+ * 通用求解走的是全图 BFS/A*，几百个走法 × 几万步 = 开放表几个 G，页面直接崩。
+ * 这类关只认「打乱逆序」这一条解，所以单独给一块面板，并且把通用「求解」按钮藏掉。 */
+function isShuffleLevel() {
+  return !!(raw && raw.shuffle) && !isLoomLevel() && !isHanoiLevel() && !isP15Level();
+}
+function runShuffleRef() {
+  if (!raw.goals.length) { toast('这关还没有目标'); return; }
+  if (!isShuffleLevel()) { toast('这一关不是随机型关卡'); return; }
+  const msg = document.getElementById('shuffleMsg');
+  if (window.Lockstep && window.Lockstep.solve && L.plainScramble && raw.pieces.length >= 29) {
+    const t0 = Date.now();
+    msg.textContent = '正在构造当前局面的独立解…';
+    try {
+      const solveStart = st.map(p => ({ ...p }));
+      const result = window.Lockstep.solve(L, solveStart, raw.goals);
+      if (!result || !result.ok) { msg.textContent = '专用求解器未能完成：' + (result && result.reason || '不支持此局面'); return; }
+      let cur = solveStart.map(p => ({ ...p }));
+      for (const m of result.moves) {
+        if (!K.moves(L, cur).some(x => JSON.stringify(x) === JSON.stringify(m))) throw new Error('生成了非法步');
+        cur = K.apply(cur, m);
+      }
+      if (!K.isGoal(L, cur, raw.goals)) throw new Error('解法终局未达标');
+      stopPlay(); playAt = 0; anim = null;
+      const merged = K.mergeMoves(result.moves);
+      st = cur; hands = merged.length; stepNow = result.moves.length;
+      solution = { moves: result.moves, hands: merged, states: null, start: solveStart.map(p => ({ ...p })) };
+      document.getElementById('shuffleMode').textContent = '独立构造解';
+      document.getElementById('svSteps').textContent = merged.length + ' 手';
+      document.getElementById('svStates').textContent = '闭环三循环';
+      document.getElementById('svMsg').textContent = '已求解当前局面：' + result.moves.length + ' 单步 / ' + merged.length + ' 手 · 独立构造，非最短（' + (Date.now() - t0) + 'ms）';
+      msg.textContent = '从当前盘面独立构造并验证完成；无需本局打乱记录。';
+      renderSteps(); updateUI(); return;
+    } catch (e) { msg.textContent = '求解失败：' + e.message; return; }
+  }
+  if (!roundLog || !roundLog.length) { msg.textContent = '没有适用的独立求解器，也没有本局打乱记录；请复位后回放参考解。'; return; }
+  const inv = [];
+  for (let k = roundLog.length - 1; k >= 0; k--) { const m = roundLog[k]; inv.push({ i: m.i, t: 'm', dx: -m.dx, dy: -m.dy }); }
+  const t0 = Date.now();
+  // 结构估算要逐步走完全程（每步一次 moves()），十几万步要二十几秒，大关直接跳过：
+  // 参考解的合法性由「走到最后一手是否达标」保证，统计量只是附注。
+  const est = inv.length > 20000 ? null : K.estimatePath(L, roundStart, raw.goals, inv);
+  if (!est && inv.length <= 20000) { msg.innerHTML = '<span style="color:#ff8d92">逆序列对不上这一局（走法非法或到不了目标）</span>'; return; }
+  stopPlay(); playAt = 0; anim = null;
+  solution = { moves: inv, hands: K.mergeMoves(inv), start: roundStart.map(p => ({ ...p })) };     // 不存 states：几万步的状态序列要几百 MB
+  document.getElementById('shuffleMode').textContent = '打乱逆序';
+  document.getElementById('svSteps').textContent = solution.hands.length + ' 手';
+  document.getElementById('svStates').textContent = '—';
+  document.getElementById('svMsg').innerHTML =
+    '参考解 = 这一局打乱序列的逆：' + inv.length + ' 单步 / ' + solution.hands.length + ' 手' +
+    (est ? '（' + (est.cognition.revisits || 0) + ' 次重访、' + (est.cognition.retreats || 0) + ' 次撤退）' : '') +
+    ' · 一定走得回去，<b>不保证最短</b>。播放按「手」跳转，不逐条列。';
+  msg.textContent = '已载入参考解：' + solution.hands.length + ' 手（' + (Date.now() - t0) + 'ms）· 点「播放」看它怎么回去。';
+  renderSteps(); updateUI();
+}
+function runShuffleNew() {
+  if (!isShuffleLevel()) return;
+  reset();
+  const msg = document.getElementById('shuffleMsg');
+  if (msg) msg.textContent = '已重新打乱（' + shuffleSteps() + ' 步）。参考解只对这一局有效。';
+}
 function runLoomSolve() {
   if (!raw.goals.length) { toast('这关还没有目标'); return; }
   if (!playable()) return;
@@ -3024,6 +3109,11 @@ function runSliced(gen, onProgress) {
 function startJob(cmd) {
   if (!raw.goals.length) { toast(cmd === 'analyze' ? '先设置目标才能评分' : '先设置至少一个目标'); return false; }
   if (!playable()) return false;
+  // 兜底：随机型密铺盘的全图搜索会吃光内存，任何路径都不许把它放进来
+  if (isShuffleLevel()) {
+    toast('随机型关卡不做全图搜索（会爆内存）：用「回放参考解」，难度分见关卡文件里的抽样结果');
+    return false;
+  }
   stopJob(true);
   const fp = levelFingerprint(raw);
   jobState = { cmd, cancelled: false, t0: Date.now(), timer: null };
@@ -3126,11 +3216,28 @@ function showDiffResult(res, d, ms) {
  *  指纹只取棋盘结构（levelFingerprint 不含 meta），所以写回不会让缓存失效。 */
 function commitMetaToLib(d, res) {
   if (!d) return;
+  // 与 tools/recompute-worker.js 写盘格式保持一致：必须带 cognition / parts / confidence，
+  // 否则分数写进 json 后无法用 tools/audit-meta.js 复现（曾因此把万里征途等 6 关的字段补了一遍）。
+  const it = res.interference || {};
   const meta = {
-    score: d.score, grade: d.grade, scoringVersion: 3, depth: res.depth, hands: res.hands,
-    states: res.states, paths: res.paths, estimated: !!d.estimated,
+    score: d.score, grade: d.grade, scoringVersion: 3,
+    depth: res.depth > 0 ? res.depth : null,
+    hands: res.hands > 0 ? res.hands : (res.estimate ? res.estimate.hands : null),
+    states: res.states, paths: res.paths,
+    waste: it.waste != null ? it.waste : null,
+    same: it.same != null ? it.same : null,
+    estimated: !!(res.truncated || d.estimated),
     truncated: !!res.truncated, stopped: !!res.stopped,
-    estimate: res.depth < 0 && res.estimate ? { ...res.estimate, optimal: false } : null
+    estimate: res.estimate ? { ...res.estimate, moves: undefined } : null,
+    parts: d.parts || null, version: d.version || null,
+    unsolved: !!d.unsolved, confidence: d.confidence || null,
+    cognition: res.cognition ? {
+      active: res.cognition.active, switches: res.cognition.switches,
+      revisits: res.cognition.revisits, retreats: res.cognition.retreats,
+      maxSetup: res.cognition.maxSetup,
+      temptation: +(+res.cognition.temptation || 0).toFixed(2)
+    } : null,
+    ms: +(res.ms || 0).toFixed(0)
   };
   raw.meta = meta;
   paintLevelMeta(d, res);   // 写回时也刷新「本关」面板，避免任何调用路径停留在「不计分」
@@ -3296,10 +3403,12 @@ function restoreSolution(sv, note) {
   renderSteps();
 }
 /* 第 si 个单步之后的局面。大解法（上万步 × 一百多块）不预存全部状态 ——
- * 那是几百万个对象，光加载就卡死；这里按需从开局回放（1 万步也就几十毫秒）。 */
+ * 那是几百万个对象，光加载就卡死；这里按需从开局回放（1 万步也就几十毫秒）。
+ * 随机型关卡必须从这一局的打乱态回放，不能从文件里的基准态回放（那是另一道题）。 */
 function stateAt(si) {
   if (solution.states && solution.states.length > si) return solution.states[si].map(s => ({ ...s }));
-  let cur = K.initialState(raw);
+  let cur = (solution && solution.start) ? solution.start.map(s => ({ ...s }))
+    : ((raw.shuffle && roundStart) ? roundStart.map(s => ({ ...s })) : K.initialState(raw));
   for (let i = 0; i < si; i++) cur = K.apply(cur, solution.moves[i]);
   return cur.map(s => ({ ...s }));
 }
@@ -3315,6 +3424,12 @@ function replayStates(st0, moves) {
 function runDiff() {
   if (!raw.goals.length) { toast('先设置目标才能评分'); return; }
   if (!playable()) return;
+  // 随机型关卡：单局穷举同样会爆内存，而难度分本来就是抽样平均 —— 直接显示关卡文件里的 meta
+  if (isShuffleLevel()) {
+    paintLevelMeta(raw.meta || null, null);
+    toast('随机型关卡不做单局穷举：难度分来自多轮抽样（见关卡文件 / tools/shuffle-converge.js）');
+    return;
+  }
   startJob('analyze');
 }
 
@@ -3327,7 +3442,7 @@ function updateUI() {
   document.getElementById('stSteps').textContent = stepNow;
   document.getElementById('stMoves').textContent = hands;
   const p15card = document.getElementById('p15Card');
-  const is15 = !!(window.Puzzle15 && raw.pieces.length === 15 && L.w === 4 && L.h === 4);
+  const is15 = isP15Level();
   if (p15card) p15card.style.display = is15 ? 'block' : 'none';
   const loomcard = document.getElementById('loomCard');
   const loom = isLoomLevel();
@@ -3335,8 +3450,11 @@ function updateUI() {
   const hanoicard = document.getElementById('hanoiCard');
   const hanoi = isHanoiLevel();
   if (hanoicard) hanoicard.style.display = hanoi ? 'block' : 'none';
+  const shufcard = document.getElementById('shuffleCard');
+  const shuf = isShuffleLevel();
+  if (shufcard) shufcard.style.display = shuf ? 'block' : 'none';
   const genBtn = document.getElementById('btnSolve');
-  if (genBtn) genBtn.style.display = (is15 || loom || hanoi) ? 'none' : '';
+  if (genBtn) genBtn.style.display = (is15 || loom || hanoi || shuf) ? 'none' : '';
 
   document.getElementById('stGoals').textContent = raw.goals.length;
   const done = raw.goals.length && checkWin();
@@ -4308,6 +4426,8 @@ document.getElementById('btnDiff').onclick = runDiff;
 document.getElementById('jobStop').onclick = () => stopJob(false);
 document.getElementById('btnFast').onclick = () => runP15('fast');
 document.getElementById('btnLoomFast').onclick = () => runLoomSolve();
+document.getElementById('btnShuffleRef').onclick = () => runShuffleRef();
+document.getElementById('btnShuffleNew').onclick = () => runShuffleNew();
 document.getElementById('btnHanoiFast').onclick = () => runHanoiSolve();
 document.getElementById('btnOpt').onclick = () => runP15('opt');
 document.getElementById('btnLayer').onclick = () => runP15('layer');
