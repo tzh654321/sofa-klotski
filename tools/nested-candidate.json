@@ -1,0 +1,579 @@
+{
+  "inner": [
+    {
+      "id": "c1",
+      "states": 320,
+      "holeMaps": 80,
+      "holes": 3
+    },
+    {
+      "id": "c2",
+      "states": 16,
+      "holeMaps": 16,
+      "holes": 1
+    },
+    {
+      "id": "c3",
+      "states": 232,
+      "holeMaps": 36,
+      "holes": 2
+    },
+    {
+      "id": "c5",
+      "states": 14,
+      "holeMaps": 14,
+      "holes": 8
+    },
+    {
+      "id": "c7",
+      "states": 34,
+      "holeMaps": 17,
+      "holes": 2
+    },
+    {
+      "id": "c8",
+      "states": 4,
+      "holeMaps": 4,
+      "holes": 4
+    },
+    {
+      "id": "c10",
+      "states": 202,
+      "holeMaps": 196,
+      "holes": 8
+    },
+    {
+      "id": "c9",
+      "states": 101,
+      "holeMaps": 100,
+      "holes": 4
+    }
+  ],
+  "outerReachable": 181440,
+  "counts": {
+    "aligned": 0,
+    "partial": 1
+  },
+  "goals": [
+    [
+      1,
+      1
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      10,
+      3
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      13,
+      8
+    ],
+    [
+      2,
+      9
+    ],
+    [
+      4,
+      9
+    ],
+    [
+      16,
+      9
+    ],
+    [
+      15,
+      14
+    ],
+    [
+      3,
+      15
+    ],
+    [
+      14,
+      15
+    ],
+    [
+      2,
+      16
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      9,
+      17
+    ]
+  ],
+  "answer": {
+    "outerState": [
+      7,
+      3,
+      1,
+      5,
+      2,
+      4,
+      -1,
+      0,
+      6
+    ],
+    "outerMoves": [
+      {
+        "frame": 1,
+        "source": 1,
+        "destination": 4
+      },
+      {
+        "frame": 0,
+        "source": 0,
+        "destination": 1
+      },
+      {
+        "frame": 3,
+        "source": 3,
+        "destination": 0
+      },
+      {
+        "frame": 5,
+        "source": 6,
+        "destination": 3
+      },
+      {
+        "frame": 6,
+        "source": 7,
+        "destination": 6
+      },
+      {
+        "frame": 7,
+        "source": 8,
+        "destination": 7
+      },
+      {
+        "frame": 4,
+        "source": 5,
+        "destination": 8
+      },
+      {
+        "frame": 1,
+        "source": 4,
+        "destination": 5
+      },
+      {
+        "frame": 7,
+        "source": 7,
+        "destination": 4
+      },
+      {
+        "frame": 6,
+        "source": 6,
+        "destination": 7
+      },
+      {
+        "frame": 5,
+        "source": 3,
+        "destination": 6
+      },
+      {
+        "frame": 7,
+        "source": 4,
+        "destination": 3
+      },
+      {
+        "frame": 0,
+        "source": 1,
+        "destination": 4
+      },
+      {
+        "frame": 2,
+        "source": 2,
+        "destination": 1
+      },
+      {
+        "frame": 1,
+        "source": 5,
+        "destination": 2
+      },
+      {
+        "frame": 4,
+        "source": 8,
+        "destination": 5
+      },
+      {
+        "frame": 6,
+        "source": 7,
+        "destination": 8
+      },
+      {
+        "frame": 0,
+        "source": 4,
+        "destination": 7
+      },
+      {
+        "frame": 2,
+        "source": 1,
+        "destination": 4
+      },
+      {
+        "frame": 3,
+        "source": 0,
+        "destination": 1
+      },
+      {
+        "frame": 7,
+        "source": 3,
+        "destination": 0
+      },
+      {
+        "frame": 5,
+        "source": 6,
+        "destination": 3
+      }
+    ],
+    "partial": {
+      "frame": "c1",
+      "source": 7,
+      "destination": 6,
+      "offset": 5
+    },
+    "frames": [
+      {
+        "id": "c1",
+        "slot": -1,
+        "x": 1,
+        "y": 12,
+        "mask": 4864,
+        "emptyMask": 4864,
+        "innerMoves": [
+          {
+            "i": 2,
+            "t": "r",
+            "d": 1,
+            "x": 1,
+            "y": 3,
+            "ori": 3,
+            "pivot": {
+              "x": 3,
+              "y": 2.5
+            }
+          },
+          {
+            "i": 1,
+            "t": "r",
+            "d": 1,
+            "x": 3,
+            "y": 0,
+            "ori": 2,
+            "pivot": {
+              "x": 2.5,
+              "y": 1
+            }
+          },
+          {
+            "i": 0,
+            "t": "r",
+            "d": 1,
+            "x": 0,
+            "y": 0,
+            "ori": 1,
+            "pivot": {
+              "x": 1,
+              "y": 1.5
+            }
+          },
+          {
+            "i": 3,
+            "t": "m",
+            "dx": -1,
+            "dy": 0
+          },
+          {
+            "i": 0,
+            "t": "r",
+            "d": 1,
+            "x": 2,
+            "y": 0,
+            "ori": 2,
+            "pivot": {
+              "x": 1.5,
+              "y": 1
+            }
+          },
+          {
+            "i": 3,
+            "t": "m",
+            "dx": 0,
+            "dy": -1
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "slot": 2,
+        "x": 12,
+        "y": 0,
+        "mask": 128,
+        "emptyMask": 128,
+        "innerMoves": [
+          {
+            "i": 2,
+            "t": "r",
+            "d": 1,
+            "x": 2,
+            "y": 2,
+            "ori": 1,
+            "pivot": {
+              "x": 3,
+              "y": 3
+            }
+          },
+          {
+            "i": 2,
+            "t": "r",
+            "d": 1,
+            "x": 2,
+            "y": 2,
+            "ori": 2,
+            "pivot": {
+              "x": 3,
+              "y": 3
+            }
+          },
+          {
+            "i": 1,
+            "t": "r",
+            "d": -1,
+            "x": 1,
+            "y": 1,
+            "ori": 3,
+            "pivot": {
+              "x": 2,
+              "y": 2
+            }
+          },
+          {
+            "i": 3,
+            "t": "r",
+            "d": -1,
+            "x": 2,
+            "y": 0,
+            "ori": 0,
+            "pivot": {
+              "x": 3,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "slot": 4,
+        "x": 6,
+        "y": 6,
+        "mask": 3072,
+        "emptyMask": 3072,
+        "innerMoves": [
+          {
+            "i": 2,
+            "t": "m",
+            "dx": 0,
+            "dy": -1
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "slot": 1,
+        "x": 6,
+        "y": 0,
+        "mask": 10639,
+        "emptyMask": 10639,
+        "innerMoves": [
+          {
+            "i": 2,
+            "t": "p",
+            "dx": 0,
+            "dy": 1,
+            "chain": [
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "slot": 5,
+        "x": 12,
+        "y": 6,
+        "mask": 2064,
+        "emptyMask": 2064,
+        "innerMoves": [
+          {
+            "i": 1,
+            "t": "r",
+            "d": 1,
+            "x": 0,
+            "y": 0,
+            "ori": 1,
+            "pivot": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "i": 2,
+            "t": "r",
+            "d": 1,
+            "x": 2,
+            "y": 2,
+            "ori": 3,
+            "pivot": {
+              "x": 3,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "c8",
+        "slot": 3,
+        "x": 0,
+        "y": 6,
+        "mask": 2570,
+        "emptyMask": 2570,
+        "innerMoves": []
+      },
+      {
+        "id": "c10",
+        "slot": 8,
+        "x": 12,
+        "y": 12,
+        "mask": 21331,
+        "emptyMask": 21331,
+        "innerMoves": [
+          {
+            "i": 2,
+            "t": "p",
+            "dx": 1,
+            "dy": 0,
+            "chain": [
+              2,
+              3
+            ]
+          },
+          {
+            "i": 0,
+            "t": "m",
+            "dx": 0,
+            "dy": 1
+          },
+          {
+            "i": 1,
+            "t": "m",
+            "dx": 1,
+            "dy": 0
+          },
+          {
+            "i": 3,
+            "t": "m",
+            "dx": 0,
+            "dy": -1
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "slot": 0,
+        "x": 0,
+        "y": 0,
+        "mask": 36873,
+        "emptyMask": 36873,
+        "innerMoves": [
+          {
+            "i": 2,
+            "t": "r",
+            "d": 1,
+            "x": 2,
+            "y": 1,
+            "ori": 1,
+            "pivot": {
+              "x": 2.5,
+              "y": 1.5
+            }
+          },
+          {
+            "i": 1,
+            "t": "p",
+            "dx": 0,
+            "dy": -1,
+            "chain": [
+              1,
+              2
+            ]
+          },
+          {
+            "i": 3,
+            "t": "r",
+            "d": 1,
+            "x": 0,
+            "y": 1,
+            "ori": 3,
+            "pivot": {
+              "x": 1.5,
+              "y": 2.5
+            }
+          },
+          {
+            "i": 0,
+            "t": "p",
+            "dx": 0,
+            "dy": 1,
+            "chain": [
+              0,
+              3
+            ]
+          },
+          {
+            "i": 2,
+            "t": "r",
+            "d": 1,
+            "x": 1,
+            "y": 0,
+            "ori": 2,
+            "pivot": {
+              "x": 2.5,
+              "y": 0.5
+            }
+          },
+          {
+            "i": 3,
+            "t": "r",
+            "d": 1,
+            "x": 1,
+            "y": 2,
+            "ori": 0,
+            "pivot": {
+              "x": 1.5,
+              "y": 3.5
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,363 @@
+{
+ "set": "待分类",
+ "id": "umx3esvyk",
+ "name": "刺笼",
+ "origin": "",
+ "lvKey": null,
+ "note": "不删改原有的 12 个锁定刺与 1×2 目标块，只新增 5 个普通块，把最短解从 9 步拉长到 15 步。",
+ "tip": "蓝色锁定块构成刺笼；粉色 1×2 要走到右下角。新增的普通块可推可挡，想清楚顺序。",
+ "source": "editor",
+ "level": {
+  "name": "刺笼",
+  "w": 7,
+  "h": 7,
+  "goals": [
+   {
+    "piece": "u239",
+    "cells": [
+     [
+      5,
+      5
+     ],
+     [
+      5,
+      6
+     ]
+    ]
+   }
+  ],
+  "pieces": [
+   {
+    "id": "u227",
+    "x": 0,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#49b2df",
+    "name": "1×1",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u228",
+    "x": 2,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#49b2df",
+    "name": "1×1",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u229",
+    "x": 4,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#49b2df",
+    "name": "1×1",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u230",
+    "x": 6,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#49b2df",
+    "name": "1×1",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u231",
+    "x": 6,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#49b2df",
+    "name": "1×1",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u232",
+    "x": 6,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#49b2df",
+    "name": "1×1",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u233",
+    "x": 6,
+    "y": 6,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#49b2df",
+    "name": "1×1",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u234",
+    "x": 4,
+    "y": 6,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#49b2df",
+    "name": "1×1",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u235",
+    "x": 2,
+    "y": 6,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#49b2df",
+    "name": "1×1",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u236",
+    "x": 0,
+    "y": 6,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#49b2df",
+    "name": "1×1",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u237",
+    "x": 0,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#49b2df",
+    "name": "1×1",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u238",
+    "x": 0,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#49b2df",
+    "name": "1×1",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u239",
+    "x": 1,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x2",
+    "color": "#df49c3",
+    "name": "1×2",
+    "hero": false
+   },
+   {
+    "id": "add1",
+    "x": 1,
+    "y": 3,
+    "shape": "2x2",
+    "color": "#df49c3",
+    "name": "增2×2",
+    "hero": false
+   },
+   {
+    "id": "add2",
+    "x": 3,
+    "y": 1,
+    "shape": "2x2",
+    "color": "#8ab72a",
+    "name": "增2×2",
+    "hero": false
+   },
+   {
+    "id": "add3",
+    "x": 2,
+    "y": 1,
+    "shape": "1x2",
+    "color": "#ffb03a",
+    "name": "增1×2",
+    "hero": false
+   },
+   {
+    "id": "add4",
+    "x": 3,
+    "y": 5,
+    "shape": "1x2",
+    "color": "#3f7fd6",
+    "name": "增1×2",
+    "hero": false
+   },
+   {
+    "id": "add5",
+    "x": 5,
+    "y": 1,
+    "shape": "2x1",
+    "color": "#a349a4",
+    "name": "增2×1",
+    "hero": false
+   }
+  ],
+  "note": "不删改原有的 12 个锁定刺与 1×2 目标块，只新增 5 个普通块，把最短解从 9 步拉长到 15 步。"
+ },
+ "meta": {
+  "score": 16,
+  "grade": "太简单",
+  "scoringVersion": 3,
+  "depth": 15,
+  "hands": 8,
+  "states": 763800,
+  "paths": 1467,
+  "waste": 7.07,
+  "same": 2.27,
+  "estimated": false,
+  "truncated": false,
+  "stopped": false,
+  "estimate": null,
+  "parts": {
+   "depth": 4.6,
+   "planning": 3.3,
+   "endurance": 0,
+   "choice": 8.4,
+   "trap": 8.4,
+   "unique": 0,
+   "space": 0
+  },
+  "version": 3,
+  "unsolved": false,
+  "confidence": "结构估计",
+  "cognition": {
+   "active": 5,
+   "switches": 7,
+   "revisits": 3,
+   "retreats": 0,
+   "maxSetup": 2,
+   "temptation": 23.56
+  },
+  "ms": 146856
+ },
+ "solution": {
+  "solver": "bfs-optimal",
+  "optimal": true,
+  "steps": 15,
+  "hands": 8,
+  "moves": [
+   {
+    "i": 12,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 12,
+    "t": "p",
+    "dx": 0,
+    "dy": 1,
+    "chain": [
+     12,
+     13
+    ]
+   },
+   {
+    "i": 14,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 12,
+    "t": "p",
+    "dx": 1,
+    "dy": 0,
+    "chain": [
+     12,
+     15,
+     14
+    ]
+   },
+   {
+    "i": 15,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 12,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 13,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 13,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 16,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 16,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 12,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 12,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 12,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 12,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 12,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   }
+  ]
+ }
+}

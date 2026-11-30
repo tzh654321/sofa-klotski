@@ -426,6 +426,28 @@
     level.plainScramble = level.pieces.every(p =>
       p.oris.length === 1 && (p.lock || p.oris[0].cells.length === 1) &&
       !p.chainOnly && !p.onceOnly && !p.pair && !p.sector && !p.rotPlay);
+    if (raw.nested) {
+      const used = new Set();
+      if (level.w !== 18 || level.h !== 18 || raw.nested.frames?.length !== 8) throw Error('嵌套关需要 18×18 棋盘和八个框');
+      level.nestedOwner = new Array(level.pieces.length).fill(-1);
+      level.nested = raw.nested.frames.map(({id, children}, fi) => {
+        const i = level.of[id], ids = children.map(id => level.of[id]);
+        for (const j of [i, ...ids]) {
+          if (j == null || used.has(j)) throw Error('嵌套框或内块的编号无效或重复');
+          used.add(j);
+        }
+        const frame = level.pieces[i], cells = frame.oris[0].cells;
+        if (frame.rotPlay || cells.length !== 20 || cells.some(([x,y]) => x<0 || x>5 || y<0 || y>5 || (x!==0 && x!==5 && y!==0 && y!==5))) throw Error('嵌套框必须是 6×6 的固定形状外缘');
+        level.nestedOwner[i] = fi; ids.forEach(j => { level.nestedOwner[j] = fi; });
+        return { id, i, ids, local: { w: 4, h: 4, pieces: ids.map(j => level.pieces[j]) } };
+      }).sort((a,b)=>{
+        const A=raw.pieces[a.i],B=raw.pieces[b.i];
+        return A.y-B.y||A.x-B.x;
+      });
+      level.nested.forEach((frame,fi)=>{level.nestedOwner[frame.i]=fi;frame.ids.forEach(j=>{level.nestedOwner[j]=fi;});});
+      if (used.size !== level.pieces.length) throw Error('嵌套关的每一块都必须归属一个框');
+      level.plainScramble = false;
+    }
     return level;
   }
 
@@ -855,7 +877,52 @@
     return true;
   }
 
+  function nestedMoves(level, state) {
+    const out = [], frames = level.nested;
+    const offGrid = frames.find(({i}) => state[i].x % 6 || state[i].y % 6);
+    for (const frame of frames) {
+      const {i, ids, local} = frame;
+      const {x, y} = state[i];
+      if ((!offGrid || offGrid === frame) && !level.pieces[i].lock) {
+        for (const [dx, dy] of DIRS4) {
+          if ((x % 6 && dy) || (y % 6 && dx)) continue;
+          const a = x + dx, b = y + dy;
+          if (a < 0 || b < 0 || a + 6 > level.w || b + 6 > level.h) continue;
+          // 框占 6×6（左上 (fx,fy) 到 (fx+5,fy+5)）：两框重叠当且仅当
+          // x 区间 [fx,fx+5] 与 [px,px+5] 相交、y 区间同理。用 <fx+6 / <py+6
+          // 而不是 <fx+5 —— 后者在两框左上角只差 5 格（重叠 1 列）时会漏判。
+          const covers=(fx,fy,px,py)=>px<fx+6&&px+6>fx&&py<fy+6&&py+6>fy;
+          if (frames.some(({i:j}) => j !== i && covers(a,b,state[j].x,state[j].y))) continue;
+          for (const child of ids) {
+            const cx=state[child].x+dx,cy=state[child].y+dy;
+            if (cx<a+1||cy<b+1||cx+level.pieces[child].oris[state[child].ori].w>a+5||cy+level.pieces[child].oris[state[child].ori].h>b+5) { break; }
+          }
+          if (ids.some(child=>{const cx=state[child].x+dx,cy=state[child].y+dy;return cx<a+1||cy<b+1||cx+level.pieces[child].oris[state[child].ori].w>a+5||cy+level.pieces[child].oris[state[child].ori].h>b+5;})) continue;
+          out.push({ i, t: 'p', dx, dy, chain: [i, ...ids] });
+        }
+      }
+      if (offGrid && offGrid !== frame) continue;
+      const ox = x + 1, oy = y + 1;
+      const inner = ids.map(j => ({ x: state[j].x - ox, y: state[j].y - oy, ori: state[j].ori }));
+      for (const m of moves(local, inner)) {
+        const mv = { ...m, i: ids[m.i] };
+        if (m.chain) mv.chain = m.chain.map(j => ids[j]);
+        if (m.ids) mv.ids = m.ids.map(j => ids[j]);
+        if (m.j != null) mv.j = ids[m.j];
+        if (m.x != null) { mv.x += ox; mv.y += oy; }
+        if (m.pivot) mv.pivot = { x: m.pivot.x + ox, y: m.pivot.y + oy };
+        if (m.poses) {
+          mv.poses = m.poses.map(p => ({ ...p, x: p.x + ox, y: p.y + oy }));
+          [mv.A, mv.B] = mv.poses;
+        }
+        out.push(mv);
+      }
+    }
+    return out;
+  }
+
   function moves(level, state, g) {
+    if (level.nested) return nestedMoves(level, state);
     g = g || grid(level, state);
     const out = [];
     // 先找出所有「同心扇形装配体」，成员共享同一份，避免重复登记走法
@@ -995,7 +1062,7 @@
     const groups = [];
     level.pieces.forEach((p, i) => {
       const sig = p.oris.map(o => o.key).join('|') + '#' + p.oris.length
-        + '@' + (tagOf ? (tagOf[i] || '') : '')
+        + '@' + (tagOf ? (tagOf[i] || '') : '') + (level.nested ? '#nested' + level.nestedOwner[i] : '')
         + '^' + (p.oris[0].pivot ? p.oris[0].pivot.join(',') : '')
         + JSON.stringify([!!p.lock, !!p.onceOnly, !!p.chainOnly, p.rotPlay, p.rotMode,
           p.open, p.flat, p.oris.map(o => o.pivot || null)]); // 只有动作规则和朝向编码相同才可互换
@@ -1588,7 +1655,7 @@
    * 一步要 enumerate 全部走法 + 算局面指纹；178 块 / 1.2 万步的关直接跑不动，
    * 而且推链步（t:'p'）的局面根本不是任何单块走法能到的，会被判成不合法。 */
   function moveLegalFast(level, state, mv) {
-    if (mv.t !== 'm' && mv.t !== 'p') return null;
+    if (level.nested || (mv.t !== 'm' && mv.t !== 'p')) return null;
     const ch = chainShift(level, state, grid(level, state), mv.i, mv.dx, mv.dy);
     if (!ch) return false;
     if (mv.t === 'm') return ch.length === 1;
