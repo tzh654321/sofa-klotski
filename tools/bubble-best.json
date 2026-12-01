@@ -1,0 +1,100 @@
+{
+ "spec": {
+  "w": 13,
+  "h": 13,
+  "pieces": [
+   {
+    "n": 5,
+    "R": 2,
+    "r": 0,
+    "x": 6,
+    "y": 0
+   },
+   {
+    "n": 5,
+    "R": 2,
+    "r": 0,
+    "x": 1,
+    "y": 6
+   },
+   {
+    "n": 5,
+    "R": 2,
+    "r": 0,
+    "x": 0,
+    "y": 0
+   },
+   {
+    "n": 5,
+    "R": 2,
+    "r": 0,
+    "x": 7,
+    "y": 8
+   },
+   {
+    "n": 5,
+    "R": 2,
+    "r": 0,
+    "x": 5,
+    "y": 5
+   },
+   {
+    "n": 5,
+    "R": 2,
+    "r": 0,
+    "x": 3,
+    "y": 2
+   },
+   {
+    "n": 5,
+    "R": 2,
+    "r": 0,
+    "x": 8,
+    "y": 3
+   }
+  ],
+  "goal": {
+   "piece": 1,
+   "dx": 5,
+   "dy": -4
+  }
+ },
+ "depth": 73,
+ "hands": 59,
+ "states": 21756,
+ "truncated": false,
+ "paths": 29302454880,
+ "fill": 0.497,
+ "ms": 482,
+ "cognition": {
+  "active": 7,
+  "switches": 60,
+  "revisits": 54,
+  "retreats": 3,
+  "setup": 47,
+  "maxSetup": 11,
+  "decisions": 69,
+  "temptation": 134.39725014497049,
+  "measured": true,
+  "junctions": 17,
+  "pushes": 0,
+  "pushChanges": 0,
+  "turns": 67,
+  "sequenceNovelty": 0.9090909090909091,
+  "actionRuns": 69,
+  "navigation": false,
+  "boxPuzzle": false
+ },
+ "score": 64,
+ "grade": "困难",
+ "parts": {
+  "depth": 24.3,
+  "planning": 23.9,
+  "endurance": 0,
+  "choice": 15.4,
+  "trap": 15.4,
+  "unique": 0,
+  "space": 0
+ },
+ "estimate": false
+}

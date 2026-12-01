@@ -23,7 +23,7 @@ const ok = (c, m, x) => {
 const ROOT = path.join(__dirname, '..');
 /* 这七关 2026-11-25 前后被移到实验集 levels/_lab/（页面仍能读到）。
  * 找不到文件就整段 SKIP，别让"搬目录"把回归打成红的。 */
-const FILES = ['levels/_lab/11_四重奏.json', 'levels/_lab/12_阶梯.json', 'levels/_lab/13_三叠.json'];
+const FILES = ['levels/_lab/四属性/11_四重奏.json', 'levels/_lab/四属性/12_阶梯.json', 'levels/_lab/四属性/13_三叠.json'];
 
 for (const rel of FILES) {
   const rec = JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
@@ -73,7 +73,7 @@ console.log('\n' + (fail ? 'FAILED  ' + pass + ' passed, ' + fail + ' failed' : 
 /* ── 长廊版（14/15/16）：滑块多（10 面石桩），逐条都用引擎复算太慢，
  * 这里用「freedom-check 全量 + 引擎抽检」：基线用引擎解一遍比对步数，
  * 再从每种属性里各抽一条升档/降档，确认引擎与表一致。 ── */
-const BIG = ['levels/_lab/14_回廊.json', 'levels/_lab/15_折返.json', 'levels/_lab/16_双人.json', 'levels/_lab/17_别针.json'];
+const BIG = ['levels/_lab/四属性/14_回廊.json', 'levels/_lab/四属性/15_折返.json', 'levels/_lab/四属性/16_双人.json', 'levels/_lab/四属性/17_别针.json'];
 for (const rel of BIG) {
   const rec = JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
   const fr = rec.freedom;

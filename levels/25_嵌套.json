@@ -101,7 +101,7 @@
     "ori": 0,
     "shape": "custom",
     "color": "#ec7979",
-    "name": "自绘1",
+    "name": "#EC7979",
     "hero": false,
     "cells": [
      {
@@ -194,7 +194,7 @@
     "ori": 0,
     "shape": "custom",
     "color": "#ea79ec",
-    "name": "自绘1",
+    "name": "#EA79EC",
     "hero": false,
     "cells": [
      {
@@ -287,7 +287,7 @@
     "ori": 0,
     "shape": "custom",
     "color": "#9879ec",
-    "name": "自绘1",
+    "name": "#9879EC",
     "hero": false,
     "cells": [
      {
@@ -380,7 +380,7 @@
     "ori": 0,
     "shape": "custom",
     "color": "#ecb179",
-    "name": "自绘1",
+    "name": "#ECB179",
     "hero": false,
     "cells": [
      {
@@ -473,7 +473,7 @@
     "ori": 0,
     "shape": "custom",
     "color": "#7996ec",
-    "name": "自绘1",
+    "name": "#7996EC",
     "hero": false,
     "cells": [
      {
@@ -566,7 +566,7 @@
     "ori": 0,
     "shape": "custom",
     "color": "#adec79",
-    "name": "自绘1",
+    "name": "#ADEC79",
     "hero": false,
     "cells": [
      {
@@ -659,7 +659,7 @@
     "ori": 0,
     "shape": "custom",
     "color": "#79eaec",
-    "name": "自绘1",
+    "name": "#79EAEC",
     "hero": false,
     "cells": [
      {
@@ -752,7 +752,7 @@
     "ori": 0,
     "shape": "custom",
     "color": "#79ec9f",
-    "name": "自绘1",
+    "name": "#79EC9F",
     "hero": false,
     "cells": [
      {
@@ -858,7 +858,7 @@
      }
     ],
     "rot": false,
-    "color": "#00a2e8",
+    "color": "#cb8f57",
     "name": "自绘10",
     "ori": 0
    },
@@ -882,7 +882,7 @@
      }
     ],
     "rot": false,
-    "color": "#00a2e8",
+    "color": "#cb8f57",
     "name": "自绘10",
     "ori": 0
    },
@@ -910,7 +910,7 @@
      }
     ],
     "rot": false,
-    "color": "#00a2e8",
+    "color": "#a7ee6d",
     "name": "自绘12",
     "ori": 0
    },
@@ -938,7 +938,7 @@
      }
     ],
     "rot": false,
-    "color": "#00a2e8",
+    "color": "#85d246",
     "name": "自绘12",
     "ori": 0
    },
@@ -966,7 +966,7 @@
      }
     ],
     "rot": false,
-    "color": "#00a2e8",
+    "color": "#90ba6d",
     "name": "自绘12",
     "ori": 0
    },
@@ -975,7 +975,7 @@
     "x": 1,
     "y": 1,
     "shape": "sofa",
-    "color": "#00a2e8",
+    "color": "#dd5f5f",
     "name": "沙发",
     "ori": 0
    },
@@ -984,7 +984,7 @@
     "x": 2,
     "y": 1,
     "shape": "sofa",
-    "color": "#00a2e8",
+    "color": "#dd5f5f",
     "name": "沙发",
     "ori": 1
    },
@@ -993,7 +993,7 @@
     "x": 4,
     "y": 2,
     "shape": "sofa",
-    "color": "#00a2e8",
+    "color": "#dd5f5f",
     "name": "沙发",
     "ori": 2
    },
@@ -1013,7 +1013,7 @@
      }
     ],
     "rot": false,
-    "color": "#00a2e8",
+    "color": "#e48c3a",
     "name": "自绘15",
     "ori": 0
    },
@@ -1022,7 +1022,7 @@
     "x": 7,
     "y": 1,
     "shape": "threeQuarter",
-    "color": "#00a2e8",
+    "color": "#d759d9",
     "name": "3/4 圆",
     "ori": 0
    },
@@ -1031,7 +1031,7 @@
     "x": 8,
     "y": 2,
     "shape": "threeQuarter",
-    "color": "#00a2e8",
+    "color": "#c443c7",
     "name": "3/4 圆",
     "ori": 0
    },
@@ -1040,7 +1040,7 @@
     "x": 9,
     "y": 3,
     "shape": "threeQuarter",
-    "color": "#00a2e8",
+    "color": "#d759d9",
     "name": "3/4 圆",
     "ori": 0
    },
@@ -1049,7 +1049,7 @@
     "x": 9,
     "y": 1,
     "shape": "threeQuarter",
-    "color": "#00a2e8",
+    "color": "#d759d9",
     "name": "3/4 圆",
     "ori": 1
    },
@@ -1058,7 +1058,7 @@
     "x": 7,
     "y": 3,
     "shape": "threeQuarter",
-    "color": "#00a2e8",
+    "color": "#d759d9",
     "name": "3/4 圆",
     "ori": 3
    },
@@ -1067,7 +1067,7 @@
     "x": 14,
     "y": 3,
     "shape": "1x2",
-    "color": "#00a2e8",
+    "color": "#815aed",
     "name": "1×2",
     "ori": 0
    },
@@ -1076,7 +1076,7 @@
     "x": 13,
     "y": 3,
     "shape": "1x2",
-    "color": "#00a2e8",
+    "color": "#815aed",
     "name": "1×2",
     "ori": 0
    },
@@ -1085,7 +1085,7 @@
     "x": 15,
     "y": 3,
     "shape": "2x1",
-    "color": "#00a2e8",
+    "color": "#6e46dd",
     "name": "2×1",
     "ori": 0
    },
@@ -1094,7 +1094,7 @@
     "x": 15,
     "y": 4,
     "shape": "2x1",
-    "color": "#00a2e8",
+    "color": "#6e46dd",
     "name": "2×1",
     "ori": 0
    },
@@ -1103,7 +1103,7 @@
     "x": 13,
     "y": 1,
     "shape": "2x2",
-    "color": "#00a2e8",
+    "color": "#7150ce",
     "name": "2×2",
     "ori": 0
    },
@@ -1112,7 +1112,7 @@
     "x": 15,
     "y": 1,
     "shape": "semi",
-    "color": "#00a2e8",
+    "color": "#7f5ed9",
     "name": "半圆",
     "ori": 0
    },
@@ -1140,7 +1140,7 @@
      }
     ],
     "rot": "pivot",
-    "color": "#00a2e8",
+    "color": "#4969ca",
     "name": "自绘16",
     "pivot": [
      1,
@@ -1153,7 +1153,7 @@
     "x": 13,
     "y": 7,
     "shape": "threeQuarter",
-    "color": "#00a2e8",
+    "color": "#3a64e4",
     "name": "3/4 圆",
     "ori": 0
    },
@@ -1162,7 +1162,7 @@
     "x": 15,
     "y": 9,
     "shape": "threeQuarter",
-    "color": "#00a2e8",
+    "color": "#3a64e4",
     "name": "3/4 圆",
     "ori": 2
    },
@@ -1171,7 +1171,7 @@
     "x": 16,
     "y": 7,
     "shape": "quarter",
-    "color": "#00a2e8",
+    "color": "#5d7bd5",
     "name": "1/4 圆",
     "ori": 1
    },
@@ -1180,7 +1180,7 @@
     "x": 15,
     "y": 7,
     "shape": "1x1",
-    "color": "#00a2e8",
+    "color": "#6084f0",
     "name": "1×1",
     "ori": 0
    },
@@ -1189,7 +1189,7 @@
     "x": 16,
     "y": 8,
     "shape": "1x1",
-    "color": "#00a2e8",
+    "color": "#6084f0",
     "name": "1×1",
     "ori": 0
    },
@@ -1198,7 +1198,7 @@
     "x": 13,
     "y": 9,
     "shape": "1x1",
-    "color": "#00a2e8",
+    "color": "#6084f0",
     "name": "1×1",
     "ori": 0
    },
@@ -1207,7 +1207,7 @@
     "x": 14,
     "y": 10,
     "shape": "1x1",
-    "color": "#00a2e8",
+    "color": "#6084f0",
     "name": "1×1",
     "ori": 0
    },
@@ -1216,7 +1216,7 @@
     "x": 13,
     "y": 10,
     "shape": "quarter",
-    "color": "#00a2e8",
+    "color": "#5d7bd5",
     "name": "1/4 圆",
     "ori": 3
    },
@@ -1225,7 +1225,7 @@
     "x": 2,
     "y": 2,
     "shape": "disc",
-    "color": "#00a2e8",
+    "color": "#ce4040",
     "name": "整圆",
     "ori": 0
    },
@@ -1234,7 +1234,7 @@
     "x": 13,
     "y": 13,
     "shape": "L3",
-    "color": "#00a2e8",
+    "color": "#3be0e3",
     "name": "L 3格",
     "ori": 1
    },
@@ -1243,7 +1243,7 @@
     "x": 15,
     "y": 15,
     "shape": "L3",
-    "color": "#00a2e8",
+    "color": "#3be0e3",
     "name": "L 3格",
     "ori": 3
    },
@@ -1252,7 +1252,7 @@
     "x": 15,
     "y": 13,
     "shape": "arcTri",
-    "color": "#00a2e8",
+    "color": "#50b2b4",
     "name": "小圆+两弓形",
     "ori": 0
    },
@@ -1261,7 +1261,7 @@
     "x": 13,
     "y": 15,
     "shape": "arcTri",
-    "color": "#00a2e8",
+    "color": "#50b2b4",
     "name": "小圆+两弓形",
     "ori": 2
    },
@@ -1281,7 +1281,7 @@
      }
     ],
     "rot": false,
-    "color": "#00a2e8",
+    "color": "#5ef38f",
     "name": "自绘18",
     "ori": 0
    },
@@ -1301,7 +1301,7 @@
      }
     ],
     "rot": false,
-    "color": "#00a2e8",
+    "color": "#4fba73",
     "name": "自绘18",
     "ori": 0
    },
@@ -1321,7 +1321,7 @@
      }
     ],
     "rot": false,
-    "color": "#00a2e8",
+    "color": "#5ef38f",
     "name": "自绘18",
     "ori": 0
    },
@@ -1341,7 +1341,7 @@
      }
     ],
     "rot": false,
-    "color": "#00a2e8",
+    "color": "#4fba73",
     "name": "自绘18",
     "ori": 0
    }

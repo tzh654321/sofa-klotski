@@ -25,6 +25,20 @@
     for (const [c, r] of cells) { if (c + 1 > w) w = c + 1; if (r + 1 > h) h = r + 1; }
     return [w, h];
   }
+  /** 平移一格时真正要检查的格子（按 DIRS4 顺序给四份）。
+   *  朝某方向走一格，只有「目标格不在本块内」的那些格子需要判空 —— 目标格落在本块自己身上的，
+   *  一定被自己占着，本来就放行。于是 50×50 的方块从每步 2500 次检查降到 50 次。
+   *  parse 时算一次，moves() 每步直接用。 */
+  function edgeLists(cells) {
+    const has = new Set(cells.map(([c, r]) => c + ',' + r));
+    const out = [];
+    for (const [dx, dy] of DIRS4) {
+      const list = [];
+      for (const [c, r] of cells) if (!has.has((c + dx) + ',' + (r + dy))) list.push([c, r]);
+      out.push(list);
+    }
+    return out;
+  }
   function norm(cells) {
     let mc = Infinity, mr = Infinity;
     for (const [c, r] of cells) { if (c < mc) mc = c; if (r < mr) mr = r; }
@@ -84,10 +98,77 @@
     })).sort((a, b) => a.r - b.r || a.c - b.c);
   }
 
+  /** 一组格 → 尽量少的矩形（行优先贪心：先向右铺满，再整行向下铺）。
+   *  只为**画路径**服务：112×112 这类大盘的一件 42×42 方块，
+   *  原来每格一条子路径（1764 条，130KB），合并后是 1 条（13 字节）。
+   *  Chromium 每次重绘都要重新细分为三角，10k 条子路径实测只有 17fps。 */
+  function rectRuns(cells) {
+    const set = new Set(cells.map(([c, r]) => sk(c | 0, r | 0)));
+    const used = new Set();
+    const out = [];
+    const list = cells.map(([c, r]) => [c | 0, r | 0]).sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+    for (const [c0, r0] of list) {
+      if (used.has(sk(c0, r0))) continue;
+      let w = 1;
+      while (set.has(sk(c0 + w, r0)) && !used.has(sk(c0 + w, r0))) w++;
+      let h = 1;
+      grow: for (; ; h++) {
+        for (let i = 0; i < w; i++) {
+          const kk = sk(c0 + i, r0 + h);
+          if (!set.has(kk) || used.has(kk)) break grow;
+        }
+      }
+      for (let rr = 0; rr < h; rr++) for (let cc = 0; cc < w; cc++) used.add(sk(c0 + cc, r0 + rr));
+      out.push([c0, r0, w, h]);
+    }
+    return out;
+  }
+
+  /** 纯方块的外轮廓：只留「外面没邻格」的边，再把同一条直线上的相邻段并成一条。
+   *  合并后 42×42 的方块从 168 段降到 4 段。 */
+  function plainEdgePath(cells, occ) {
+    const hs = new Map(), vs = new Map();
+    const add = (m, key, a, b) => {
+      if (!m.has(key)) m.set(key, []);
+      m.get(key).push([a, b]);
+    };
+    for (const [c, r] of cells) {
+      if (!occ.has(sk(c, r - 1))) add(hs, r, c, c + 1);
+      if (!occ.has(sk(c, r + 1))) add(hs, r + 1, c, c + 1);
+      if (!occ.has(sk(c - 1, r))) add(vs, c, r, r + 1);
+      if (!occ.has(sk(c + 1, r))) add(vs, c + 1, r, r + 1);
+    }
+    let d = '';
+    for (const [y, segs] of hs) {
+      segs.sort((a, b) => a[0] - b[0]);
+      for (let i = 0; i < segs.length;) {
+        let a = segs[i][0], b = segs[i][1];
+        while (++i < segs.length && segs[i][0] <= b) b = Math.max(b, segs[i][1]);
+        d += 'M' + a + ' ' + y + 'L' + b + ' ' + y;
+      }
+    }
+    for (const [x, segs] of vs) {
+      segs.sort((a, b) => a[0] - b[0]);
+      for (let i = 0; i < segs.length;) {
+        let a = segs[i][0], b = segs[i][1];
+        while (++i < segs.length && segs[i][0] <= b) b = Math.max(b, segs[i][1]);
+        d += 'M' + x + ' ' + a + 'L' + x + ' ' + b;
+      }
+    }
+    return d;
+  }
+
   /** 由格内容生成可直接喂给 <path> 的填充/描边路径（坐标以格为单位） */
   function artOf(desc) {
     const occ = new Set(desc.map(q => sk(q.c, q.r)));
     let fill = '', stroke = '';
+    // 纯方块格先整体走「矩形合并 + 共线边合并」：它们的 fill / stroke 与逐格画完全等价，
+    // 但子路径数能少两三个数量级（大盘关的帧率就卡在这里，不在逻辑上）。
+    const plain = desc.filter(q => q.seg == null && !q.disc && !q.arc).map(q => [q.c, q.r]);
+    if (plain.length) {
+      for (const [c, r, w, h] of rectRuns(plain)) fill += 'M' + c + ' ' + r + 'h' + w + 'v' + h + 'h' + -w + 'z';
+      stroke += plainEdgePath(plain, occ);
+    }
     for (const q of desc) {
       if (q.seg != null) {
         // 弓形：弦贴一条格边、弧朝格内凸 0.2071。弦外侧有邻格时不描弦（拼斜半圆不留中缝）
@@ -109,18 +190,7 @@
           'A0.5 0.5 0 1 1 ' + cx + ' ' + q.r;
         fill += d2 + 'Z';
         stroke += d2;
-      } else if (!q.arc) {
-        fill += 'M' + q.c + ' ' + q.r + 'h1v1h-1z';
-        const edges = [
-          [q.c, q.r, q.c + 1, q.r, 0, -1],
-          [q.c + 1, q.r, q.c + 1, q.r + 1, 1, 0],
-          [q.c + 1, q.r + 1, q.c, q.r + 1, 0, 1],
-          [q.c, q.r + 1, q.c, q.r, -1, 0]
-        ];
-        for (const [x1, y1, x2, y2, ox, oy] of edges) {
-          if (!occ.has(sk(q.c + ox, q.r + oy))) stroke += 'M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2;
-        }
-      } else {
+      } else if (q.arc) {
         const ax = q.c + q.arc[0], ay = q.r + q.arc[1];
         // 圆心在格角上：弧的两个端点正好是该格的另两个角
         const qx = q.arc[0] === 0 ? 1 : -1;
@@ -390,6 +460,18 @@
           cells = rotate(cells);
         }
       }
+      for (const o of oris) if (!o.edges) o.edges = edgeLists(o.cells);
+
+      /* 镂空（纯美术，不参与移动/碰撞）：块里挖掉几个矩形，用来在大方块上「刻」出数字。
+       * 写法是往填充路径后面追加子路径 + evenodd 填充规则 —— 物理形状仍由 cells 决定，
+       * 所以解法、难度分、可走步数都不会有任何变化（35_完美正方形 的边长数字就是这么刻的）。
+       * 🔴 只支持单朝向的块：多朝向块的洞得跟着转，这里没实现，宁可报错也别画出错位的洞。 */
+      if (p.holes && p.holes.length) {
+        if (oris.length > 1) throw new Error('piece ' + (p.id || i) + ': holes 只支持单朝向块（多朝向要先实现洞随块旋转）');
+        const hp = p.holes.map(h => 'M' + (h[0] | 0) + ' ' + (h[1] | 0) +
+          'h' + (h[2] | 0) + 'v' + (h[3] | 0) + 'h' + -(h[2] | 0) + 'z').join('');
+        for (const o of oris) o.art = { fill: o.art.fill + hp, stroke: o.art.stroke, w: o.art.w, h: o.art.h, eo: true };
+      }
 
       level.pieces.push({
         id: p.id || ('p' + i),
@@ -410,6 +492,7 @@
         nodedup: !!p.nodedup,
         spin: !!p.spin,               // 自绘的「可绕自身格心转」标记（斜半圆+方块）
         custom: isCustom,
+        holes: p.holes || null,       // 美术镂空矩形（本地坐标 [c,r,w,h]），不影响移动/目标
         sector: sec,                  // 纯扇形块：{center, quads}，UI 用来解释转轴
         desc: desc0,
         oris
@@ -418,6 +501,13 @@
     // id → 下标：目标判定每次都要按 id 找块（BFS 里每个后继都查），少扫一遍列表
     level.of = Object.create(null);
     level.pieces.forEach((p, i) => { if (level.of[p.id] == null) level.of[p.id] = i; });
+    /* 有没有「能被推的块」。没有的话 moves() 里每个走不通的方向都不必再试 chainShift ——
+     * 那是全盘扫描，112×112 大块盘上一次 moves() 能占九成时间。
+     * 🔴 判据只能是「有没有非锁定的块」：被动/一次被动只是「不能自己主动走」，
+     *    **普通块一样会被推**（历史关卡里 54 关的解法都含 t:'p'，而被动的块数是 0）。
+     *    早先写成 some(chainOnly||onceOnly) 把普通盘的推法全吞了 —— 01_阴晴圆缺 的 7 次推
+     *    直接变成非法步，顺便把气泡/嵌套那批关的最短解也顶长了 10 步以上。 */
+    level.hasPush = level.pieces.some(p => !p.lock);
     /* 纯滑块盘（单格单朝向的可动块 + 锁定不动的墙）：打乱可以走一条比 moves()
      * 快两个数量级的专用通道 —— 见 scramblePlain。判据写死在这里，宁可保守：
      * 任何一个可动块带旋转/被推/成组，都退回通用 moves()。
@@ -426,6 +516,11 @@
     level.plainScramble = level.pieces.every(p =>
       p.oris.length === 1 && (p.lock || p.oris[0].cells.length === 1) &&
       !p.chainOnly && !p.onceOnly && !p.pair && !p.sector && !p.rotPlay);
+    /* 大块大盘（比如 112×112 的完美正方形）：单朝向、不转、不联动，就用「前沿格」版快速打乱。
+     * 只在格子总数 > 2000 时启用 —— 小盘走通用通道，行为与以前完全一致，免得动到既有关卡的手感。 */
+    const totalCells = level.pieces.reduce((a, p) => a + p.oris[0].cells.length, 0);
+    level.slideScramble = !level.plainScramble && totalCells > 2000 &&
+      level.pieces.every(p => p.oris.length === 1 && !p.pair && !p.sector && !p.rotPlay && !p.spin);
     if (raw.nested) {
       const used = new Set();
       if (level.w !== 18 || level.h !== 18 || raw.nested.frames?.length !== 8) throw Error('嵌套关需要 18×18 棋盘和八个框');
@@ -469,10 +564,18 @@
     const avoid = opts.avoidReverse !== false;
     const n = Math.max(0, Math.floor(steps || 0));
     if (level.plainScramble) return scramblePlain(level, state, n, rng, avoid, opts.log);
+    if (level.slideScramble) return scrambleSlide(level, state, n, rng, avoid, opts.log);
     let cur = state.map(s => ({ x: s.x, y: s.y, ori: s.ori }));
     let last = null;
     for (let k = 0; k < n; k++) {
       let pool = moves(level, cur);
+      /* 要记日志（= 之后要把逆序列当参考解）时只能走单块平移：
+       * 'p' 是连推，逆过来不是一步，记进日志会让「逆序列」变成非法解。
+       * 只影响打乱，玩家照样能推。 */
+      if (opts.log) {
+        const only = pool.filter(m => m.t === 'm');
+        if (only.length) pool = only;
+      }
       if (!pool.length) break;
       if (avoid && last && pool.length > 1) {
         const f = pool.filter(m => !(m.t === 'm' && m.i === last.i && m.dx === -last.dx && m.dy === -last.dy));
@@ -491,8 +594,7 @@
    * （每块一格、单朝向 ⇒ 只有 'm' 平移，推链/扇形/装配体都不存在），但省掉了每步
    * 72 次 sectorAssembly，实测 175µs/步 → 1µs/步，几万步的打乱才敢放进浏览器。
    * 顺序按「空格序号 → 方向」排，同一 seed 必得同一题；opts.log 收下走过的走法，
-   * 它反过来就是一条必然合法的参考解（难度抽样用）。 */
-  function scramblePlain(level, state, n, rng, avoid, log) {
+   * 它反过来就是一条必然合法的参考解（难度抽样用）。 */  function scramblePlain(level, state, n, rng, avoid, log) {
     const W = level.w, H = level.h, N = W * H;
     const g = new Int32Array(N).fill(-1);
     const cur = state.map(s => ({ x: s.x | 0, y: s.y | 0, ori: s.ori | 0 }));
@@ -542,6 +644,65 @@
     return cur;
   }
 
+  /* 大盘面（万级格子、块很大）的快速打乱：每块单一朝向、不能转，于是「走一格」只取决于
+   * 前沿那一列/行是否空着（ori.edges），自己维护占位网格、按前沿格增删即可。
+   * 与 moves() 的差别：这里只走平移（不用推链），日志里的每一步都仍然合法，逆序列照样能回放。
+   * 实测 35_完美正方形（112×112、20 块、10044 格）：通用通道 3.5ms/步 → 这里 0.05ms/步。 */
+  function scrambleSlide(level, state, n, rng, avoid, log) {
+    const W = level.w, H = level.h;
+    const g = new Int32Array(W * H).fill(-1);
+    const cur = state.map(s => ({ x: s.x | 0, y: s.y | 0, ori: s.ori | 0 }));
+    for (let i = 0; i < cur.length; i++) {
+      const cs = level.pieces[i].oris[cur[i].ori].cells;
+      for (let k = 0; k < cs.length; k++) {
+        const c = cur[i].x + cs[k][0], r = cur[i].y + cs[k][1];
+        if (c >= 0 && r >= 0 && c < W && r < H) g[r * W + c] = i;
+      }
+    }
+    const poolI = [], poolD = [];
+    let lastI = -1, lastDx = 0, lastDy = 0;
+    for (let s = 0; s < n; s++) {
+      poolI.length = 0; poolD.length = 0;
+      for (let i = 0; i < cur.length; i++) {
+        const p = level.pieces[i];
+        if (p.lock) continue;
+        const o = p.oris[cur[i].ori];
+        const sx = cur[i].x, sy = cur[i].y;
+        for (let d = 0; d < 4; d++) {
+          const dx = DIRS4[d][0], dy = DIRS4[d][1];
+          const list = o.edges[d];
+          let ok = true;
+          for (let t = 0; t < list.length; t++) {
+            const c = sx + list[t][0] + dx, r = sy + list[t][1] + dy;
+            if (c < 0 || r < 0 || c >= W || r >= H) { ok = false; break; }
+            const occ = g[r * W + c];
+            if (occ !== -1 && occ !== i) { ok = false; break; }
+          }
+          if (ok) { poolI.push(i); poolD.push(d); }
+        }
+      }
+      if (!poolI.length) break;
+      let k = Math.floor(rng() * poolI.length);
+      if (avoid && poolI.length > 1) {
+        for (let t = 0; t < 4 && poolI[k] === lastI &&
+          DIRS4[poolD[k]][0] === -lastDx && DIRS4[poolD[k]][1] === -lastDy; t++) {
+          k = (k + 1) % poolI.length;
+        }
+      }
+      const i = poolI[k], d = poolD[k];
+      const dx = DIRS4[d][0], dy = DIRS4[d][1];
+      const o = level.pieces[i].oris[cur[i].ori];
+      const sx = cur[i].x, sy = cur[i].y;
+      const outL = o.edges[(d + 2) % 4], inL = o.edges[d];
+      for (let t = 0; t < outL.length; t++) g[(sy + outL[t][1]) * W + sx + outL[t][0]] = -1;
+      for (let t = 0; t < inL.length; t++) g[(sy + inL[t][1] + dy) * W + sx + inL[t][0] + dx] = i;
+      cur[i].x = sx + dx; cur[i].y = sy + dy;
+      if (log) log.push({ i, t: 'm', dx, dy });
+      lastI = i; lastDx = dx; lastDy = dy;
+    }
+    return cur;
+  }
+
   function pieceCells(level, state, i) {
     const o = level.pieces[i].oris[state[i].ori % level.pieces[i].oris.length];
     return o.cells.map(([c, r]) => [state[i].x + c, state[i].y + r]);
@@ -552,10 +713,17 @@
     // 超过 128 块的关（如 19×19 密林穿行有 136 块）会溢出成负数，
     // 被当成「这里有个块」→ level.pieces[-121] 直接炸。用 Int32 一劳永逸。
     const g = new Int32Array(level.w * level.h).fill(-1);
+    const W = level.w, H = level.h;
+    // 不走 pieceCells()：那里每格都会 new 一个 [c,r] 数组，112×112 的大盘一格关
+    // 光建网格就要十几毫秒；这里直接读 ori.cells 的原始坐标。
     for (let i = 0; i < level.pieces.length; i++) {
-      for (const [c, r] of pieceCells(level, state, i)) {
-        if (c < 0 || r < 0 || c >= level.w || r >= level.h) continue;
-        g[r * level.w + c] = i;
+      const p = level.pieces[i];
+      const cs = p.oris[state[i].ori % p.oris.length].cells;
+      const sx = state[i].x, sy = state[i].y;
+      for (let k = 0; k < cs.length; k++) {
+        const c = sx + cs[k][0], r = sy + cs[k][1];
+        if (c < 0 || r < 0 || c >= W || r >= H) continue;
+        g[r * W + c] = i;
       }
     }
     return g;
@@ -764,12 +932,20 @@
   function chainShift(level, state, g, i, dx, dy) {
     const set = new Set([i]);
     const q = [i];
+    const W = level.w, H = level.h;
+    /* 直接读 ori.cells + 状态里的 x/y，不走 pieceCells()：后者每格 new 一个 [c,r]，
+     * 112×112 的盘上（一个块 2500 格）光这一项就能把 moves() 拖到 4ms/步。 */
+    const peek = (pI) => {
+      const p = level.pieces[pI], o = p.oris[state[pI].ori % p.oris.length];
+      return [o.cells, state[pI].x, state[pI].y];
+    };
     while (q.length) {
       const pI = q.pop();
-      for (const [c, r] of pieceCells(level, state, pI)) {
-        const nc = c + dx, nr = r + dy;
-        if (nc < 0 || nr < 0 || nc >= level.w || nr >= level.h) return null;
-        const o = g[nr * level.w + nc];
+      const [cs, sx, sy] = peek(pI);
+      for (let k = 0; k < cs.length; k++) {
+        const nc = sx + cs[k][0] + dx, nr = sy + cs[k][1] + dy;
+        if (nc < 0 || nr < 0 || nc >= W || nr >= H) return null;
+        const o = g[nr * W + nc];
         if (o !== -1 && !set.has(o)) {
           const once = level.pieces[o].onceOnly;
           if (once && pI !== i) return null;   // 间接受力：一次被动块不动，这一推整个作废
@@ -784,10 +960,11 @@
     }
     for (const pI of set) {
       if (level.pieces[pI].lock) return null;          // 锁定的块推不动
-      for (const [c, r] of pieceCells(level, state, pI)) {
-        const nc = c + dx, nr = r + dy;
-        if (nc < 0 || nr < 0 || nc >= level.w || nr >= level.h) return null;
-        const o = g[nr * level.w + nc];
+      const [cs, sx, sy] = peek(pI);
+      for (let k = 0; k < cs.length; k++) {
+        const nc = sx + cs[k][0] + dx, nr = sy + cs[k][1] + dy;
+        if (nc < 0 || nr < 0 || nc >= W || nr >= H) return null;
+        const o = g[nr * W + nc];
         if (o !== -1 && !set.has(o)) return null;
       }
     }
@@ -936,18 +1113,22 @@
       if (p.lock) continue;                             // 锁定的块完全不动
       // 被动 / 一次被动：自己不主动走、也不主动转，只可能被别的块推着让位（p 走法由推的那块生成）
       if (p.chainOnly || p.onceOnly) continue;
-      const cells = pieceCells(level, state, i);
+      const oi = state[i].ori % p.oris.length;
+      const edges = p.oris[oi].edges || edgeLists(p.oris[oi].cells);
+      const sx = state[i].x, sy = state[i].y;
 
-      for (const [dx, dy] of DIRS4) {
+      for (let d = 0; d < 4; d++) {
+        const dx = DIRS4[d][0], dy = DIRS4[d][1];
         let ok = true;
-        for (const [c, r] of cells) {
-          const nc = c + dx, nr = r + dy;
+        // 只查「目标格落在本块之外」的那些格子，见 edgeLists()
+        for (const [c, r] of edges[d]) {
+          const nc = sx + c + dx, nr = sy + r + dy;
           if (nc < 0 || nr < 0 || nc >= level.w || nr >= level.h) { ok = false; break; }
-          const o = g[nr * level.w + nc];
-          if (o !== -1 && o !== i) { ok = false; break; }
+          const occ = g[nr * level.w + nc];
+          if (occ !== -1 && occ !== i) { ok = false; break; }
         }
         if (ok) out.push({ i, t: 'm', dx, dy });
-        else {
+        else if (level.hasPush !== false) {     // undefined 也要试：嵌套关的子关卡是手搭的 level 对象
           const ch = chainShift(level, state, g, i, dx, dy);
           if (ch && ch.length > 1) out.push({ i, t: 'p', dx, dy, chain: ch });
         }
@@ -1192,6 +1373,16 @@
     const c = goalNorm(level, goal);
     if (!c) return false;
     if (c.kind === 'empty') {
+      /* 别逐格调 cellFree()：那是对「所有块的所有格」的线性扫描，112×112 盘上
+       * 2500 格的空区一次判定要 2500×10044 次比较（几十毫秒）。建一次占位网格再查。 */
+      if (c.cells.length > 64) {
+        const g = grid(level, state);
+        for (const [cc, rr] of c.cells) {
+          if (cc < 0 || rr < 0 || cc >= level.w || rr >= level.h) return false;
+          if (g[rr * level.w + cc] !== -1) return false;
+        }
+        return true;
+      }
       for (const [cc, rr] of c.cells) if (!cellFree(level, state, cc, rr)) return false;
       return true;
     }
@@ -2016,7 +2207,7 @@
     analyze, analyzeGen, difficulty, estimatePath, estimatePathLong, mergeMoves, handsOf, handClosure, components, driveSync,
     cellsKey, rotate, norm, bbox, rectCells, chainShift, discPair, discMove, discSlide,
     rectOf, openingCell, flatCells, flatMid, flatMidLocal, openingInside,
-    artOf, spinDesc, pivotOf, normDesc, rotP, DIRS4, segCenterOf,
+    artOf, rectRuns, plainEdgePath, spinDesc, pivotOf, normDesc, rotP, DIRS4, segCenterOf,
     sectorDesc, sectorOf, sectorAssembly, assemblySlide, assemblyTurn, sweepFree, quadHitsSquare,
     sectorSweepClear, sweptCells, sweepClear, spinOptions, notchMidLocal, notchAnchorOk,
     quadOf, quadCW, quadCCW, quadCell, effectivePivot

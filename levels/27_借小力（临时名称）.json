@@ -1,0 +1,366 @@
+{
+ "set": "待分类",
+ "id": "待分类-27",
+ "name": "借小力（临时名称）",
+ "origin": "",
+ "lvKey": null,
+ "note": "警报！被动属性感染了滑块。那么还能在全部被传染之前找到通关方法吗",
+ "tip": "4×5 · 12 块（8 块被动）· 单目标",
+ "source": null,
+ "level": {
+  "name": "借小力（临时名称）",
+  "w": 4,
+  "h": 5,
+  "goals": [
+   {
+    "piece": "p11",
+    "cells": [
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  ],
+  "pieces": [
+   {
+    "id": "p0",
+    "x": 1,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x2",
+    "color": "#f9cd7b",
+    "name": "",
+    "hero": false
+   },
+   {
+    "id": "p1",
+    "x": 0,
+    "y": 2,
+    "ori": 0,
+    "shape": "2x1",
+    "color": "#6858d5",
+    "name": "",
+    "hero": false,
+    "chainOnly": true
+   },
+   {
+    "id": "p2",
+    "x": 2,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#8a7fd0",
+    "name": "",
+    "hero": false,
+    "chainOnly": true
+   },
+   {
+    "id": "p3",
+    "x": 3,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#8a7fd0",
+    "name": "",
+    "hero": false,
+    "chainOnly": true
+   },
+   {
+    "id": "p4",
+    "x": 0,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#8a7fd0",
+    "name": "",
+    "hero": false,
+    "chainOnly": true
+   },
+   {
+    "id": "p5",
+    "x": 2,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#d9a441",
+    "name": "",
+    "hero": false
+   },
+   {
+    "id": "p6",
+    "x": 0,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#8a7fd0",
+    "name": "",
+    "hero": false,
+    "chainOnly": true
+   },
+   {
+    "id": "p7",
+    "x": 1,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#d9a441",
+    "name": "",
+    "hero": false
+   },
+   {
+    "id": "p8",
+    "x": 2,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x2",
+    "color": "#f9cd7b",
+    "name": "",
+    "hero": false
+   },
+   {
+    "id": "p9",
+    "x": 3,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#d9a441",
+    "name": "",
+    "hero": false
+   },
+   {
+    "id": "p10",
+    "x": 3,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#8a7fd0",
+    "name": "",
+    "hero": false,
+    "chainOnly": true
+   },
+   {
+    "id": "p11",
+    "x": 2,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#c030b4",
+    "name": "行",
+    "hero": true
+   },
+   {
+    "id": "p12",
+    "x": 0,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#d9a441",
+    "name": "",
+    "hero": false
+   },
+   {
+    "id": "p13",
+    "x": 3,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#8a7fd0",
+    "name": "",
+    "hero": false,
+    "chainOnly": true
+   }
+  ],
+  "note": "警报！被动属性感染了滑块。那么还能在全部被传染之前找到通关方法吗"
+ },
+ "meta": {
+  "score": 31,
+  "grade": "简单",
+  "depth": 18,
+  "hands": 14,
+  "states": 138294,
+  "paths": 24,
+  "waste": 9,
+  "same": 1.22,
+  "estimated": false,
+  "scoringVersion": 3,
+  "estimate": null,
+  "parts": {
+   "depth": 9.4,
+   "planning": 9.7,
+   "endurance": 0,
+   "choice": 11.7,
+   "trap": 11.7,
+   "unique": 0,
+   "space": 0
+  },
+  "version": 3,
+  "unsolved": false,
+  "confidence": "结构估计",
+  "cognition": {
+   "active": 7,
+   "switches": 13,
+   "revisits": 7,
+   "retreats": 1,
+   "maxSetup": 3,
+   "temptation": 28.8
+  },
+  "ms": 5537
+ },
+ "solution": {
+  "solver": "bfs-optimal",
+  "optimal": true,
+  "steps": 18,
+  "hands": 14,
+  "moves": [
+   {
+    "i": 5,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 8,
+    "t": "p",
+    "dx": 0,
+    "dy": 1,
+    "chain": [
+     8,
+     2,
+     11
+    ]
+   },
+   {
+    "i": 9,
+    "t": "p",
+    "dx": 0,
+    "dy": -1,
+    "chain": [
+     9,
+     10
+    ]
+   },
+   {
+    "i": 9,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 12,
+    "t": "p",
+    "dx": 1,
+    "dy": 0,
+    "chain": [
+     12,
+     7,
+     2
+    ]
+   },
+   {
+    "i": 11,
+    "t": "p",
+    "dx": 0,
+    "dy": -1,
+    "chain": [
+     11,
+     7,
+     8
+    ]
+   },
+   {
+    "i": 5,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": 0,
+    "dy": 1,
+    "chain": [
+     0,
+     1,
+     12
+    ]
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 7,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 5,
+    "t": "p",
+    "dx": 0,
+    "dy": -1,
+    "chain": [
+     5,
+     11
+    ]
+   },
+   {
+    "i": 11,
+    "t": "p",
+    "dx": -1,
+    "dy": 0,
+    "chain": [
+     11,
+     7
+    ]
+   },
+   {
+    "i": 8,
+    "t": "m",
+    "dx": 0,
+    "dy": 1
+   },
+   {
+    "i": 8,
+    "t": "p",
+    "dx": 0,
+    "dy": 1,
+    "chain": [
+     8,
+     5
+    ]
+   },
+   {
+    "i": 0,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 11,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 11,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 0,
+    "t": "p",
+    "dx": -1,
+    "dy": 0,
+    "chain": [
+     0,
+     11
+    ]
+   }
+  ]
+ }
+}

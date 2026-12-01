@@ -127,8 +127,15 @@ const { launch, sleep } = require('./cdp.js');
   G = await goals();
   ok(JSON.stringify(G[1].empty) === '[[1,2]]', '点空格子加进目标', G[1].empty);
   ok(await ev(`document.querySelectorAll('#gGoalTop [data-kind="empty"]').length`) === 1, '画出空格轮廓');
-  ok(await ev(`document.querySelectorAll('#gGhost rect[fill="url(#emptyHatch)"]').length`) === 1,
-    '铺了一格斜纹');
+  // 斜纹现在是**合并后的整块路径**：一格一个 <rect> 的写法在 112×112 那种大盘
+  // （35_完美正方形 的「空出 50×50」= 2500 格）会让整关重绘掉到 14fps，实测去掉后 59fps。
+  ok(await ev(`(function(){
+    const ps = document.querySelectorAll('#gGhost path[fill="url(#emptyHatch)"]');
+    if (ps.length !== 1) return 'count=' + ps.length;
+    const b = ps[0].getBBox();
+    return (Math.abs(b.x-1)<1e-6 && Math.abs(b.y-2)<1e-6 && Math.abs(b.width-1)<1e-6 && Math.abs(b.height-1)<1e-6)
+      ? true : JSON.stringify({ x: b.x, y: b.y, w: b.width, h: b.height });
+  })()`) === true, '斜纹只画一条路径，且正好盖住这一格');
   ok(await ev('checkWin()') === true, '两格都空 + 成组到位 → 全目标达成');
   await put(1, 1, 2); await sleep(150);
   ok(await ev('checkWin()') === false, '空格被乙占住 → 未达成');

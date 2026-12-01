@@ -736,7 +736,7 @@ function artFor(p, o, box, deg, artDeg, pvW) {
       tf = `translate(${box.x + box.w / 2} ${box.y + box.h / 2}) rotate(${artDeg}) translate(${-box.w / 2} ${-box.h / 2})`;
     }
   } else tf = `translate(${box.x} ${box.y})`;
-  return { fill: a.fill, stroke: a.stroke, tf };
+  return { fill: a.fill, stroke: a.stroke, eo: !!a.eo, tf };
 }
 
 function lockIcon(cx, cy) {
@@ -923,13 +923,30 @@ function ghostOf() {
   return pieceGhost;
 }
 
+/** 每块（每个朝向）只算一次的东西：分量划分 + 文字落点。
+ *  这两样都只跟形状有关、和块摆在哪无关，但都是 O(格数) 的重活
+ *  （components 建 Map、labelSpot 建距离场）。112×112 的关一件 42×42 就是 1764 格，
+ *  拖动时每帧给移动块重算一遍纯属浪费 —— 缓存到 ori 上，一次 parse 只算一次。 */
+function shapeCache(o, p) {
+  if (!o.__sc) {
+    const comps = K.components(o.cells);
+    const cents = comps.map(comp => {
+      let sx = 0, sy = 0;
+      for (const [c, r] of comp) { sx += c + 0.5; sy += r + 0.5; }
+      return [sx / comp.length, sy / comp.length];
+    });
+    o.__sc = { comps: comps.length, cents, spot: labelSpot(o.cells, o, p) };
+  }
+  return o.__sc;
+}
+
 function drawInto(host, i, box, deg, artDeg, e, t) {
   const out = [];
   const pushNode = n => { out.push(n); return host.appendChild(n); };
     const p = L.pieces[i];
     const o = p.oris[st[i].ori % p.oris.length];
-    const cs = pieceCells(st, i);
-    const dx = box.x - st[i].x, dy = box.y - st[i].y;
+    // 不再每次 pieceCells() 逐格造数组：形状相关的东西都在 shapeCache 里，
+    // 位置只影响 point() 的平移量（112×112 的关一件 42×42 = 每帧 1764 个临时数组，纯属 GC 负担）
     const point = (x, y) => {
       const a = artDeg * Math.PI / 180;
       const lx = x - st[i].x - box.w / 2, ly = y - st[i].y - box.h / 2;
@@ -938,9 +955,12 @@ function drawInto(host, i, box, deg, artDeg, e, t) {
     };
     const art = artFor(p, o, box, deg, artDeg, pvWorldOf(i, o, box, e, t));
 
+    /* art.eo = 这块有镂空洞（35_完美正方形 的边长数字）：洞是填充路径里额外的子路径，
+     * 靠 evenodd 掏空 —— 物理上还是原来的实心方块，只是画出来少了几个矩形。 */
     pushNode(el('path', {
       d: art.fill, fill: p.color, 'data-i': i, 'data-part': 'fill', transform: art.tf,
-      'stroke-linejoin': 'round'
+      'stroke-linejoin': 'round',
+      ...(art.eo ? { 'fill-rule': 'evenodd' } : {})
     }));
     if (art.stroke) {
       pushNode(el('path', {
@@ -955,13 +975,9 @@ function drawInto(host, i, box, deg, artDeg, e, t) {
     }
 
     // 多分量：各段重心连线，表达"这是同一块"
-    const comps = K.components(cs);
-    if (comps.length > 1) {
-      const cents = comps.map(comp => {
-        let sx = 0, sy = 0;
-        for (const [c, r] of comp) { sx += c + 0.5; sy += r + 0.5; }
-        return point(sx / comp.length, sy / comp.length);
-      });
+    const sh = shapeCache(o, p);
+    if (sh.comps > 1) {
+      const cents = sh.cents.map(([cx2, cy2]) => point(cx2 + st[i].x, cy2 + st[i].y));
       let d = '';
       for (let k = 1; k < cents.length; k++) {
         d += `M${cents[k - 1][0]} ${cents[k - 1][1]}L${cents[k][0]} ${cents[k][1]}`;
@@ -1010,7 +1026,7 @@ function drawInto(host, i, box, deg, artDeg, e, t) {
     }
 
     // 文字与小锁共用同一个「块内落点」：任意形状都不会写到块外
-    const spot = labelSpot(cs, o, p);
+    const spot = { x: sh.spot.x + st[i].x, y: sh.spot.y + st[i].y, half: sh.spot.half, sector: sh.spot.sector };
     const [labelX, labelY] = point(spot.x, spot.y);
 
     // 锁定：斜线覆盖 + 小锁
@@ -1281,11 +1297,14 @@ function drawGoal(g, gk) {
   if (g.empty) {
     const cells = (g.empty || []).map(c => [c[0] | 0, c[1] | 0]);
     if (!cells.length) return;
-    for (const [c, r] of cells)
-      gGhost.appendChild(el('rect', {
-        x: c, y: r, width: 1, height: 1, fill: 'url(#emptyHatch)',
-        opacity: 0.95 * dim, 'pointer-events': 'none'
-      }));
+    /* 一格一个 <rect> 的时代结束了：35_完美正方形 的「空出 50×50」是 2500 格，
+     * 2500 个带 pattern 填充的 rect 让整关重绘掉到 14fps（实测；去掉后 59fps）。
+     * 合并成矩形路径后同一个区域只有 1 条子路径，pattern 照样沿用户坐标铺。 */
+    let d = '';
+    for (const [c, r, w, h] of K.rectRuns(cells)) d += 'M' + c + ' ' + r + 'h' + w + 'v' + h + 'h' + -w + 'z';
+    gGhost.appendChild(el('path', {
+      d, fill: 'url(#emptyHatch)', opacity: 0.95 * dim, 'pointer-events': 'none'
+    }));
     gGoalTop.appendChild(el('path', {
       d: unionOutline(cells), fill: 'none',
       stroke: done ? '#6ee29a' : '#8bd0ff', 'stroke-width': on ? 0.055 : 0.032,

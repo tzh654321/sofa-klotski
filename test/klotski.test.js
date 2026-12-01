@@ -289,7 +289,11 @@ console.log('[10] 自绘块：四分之一圆格 / 多分量 / 绕圆心（pivot
   const comps = K.components(K.pieceCells(L, st, 0));
   ok(comps.length === 2, '识别出两个互不相邻的分量', comps.length);
   ok(comps[0].length === 2 && comps[1].length === 2, '每个分量 2 格');
-  ok((L.pieces[0].oris[0].art.fill.match(/[Zz]/g) || []).length === 4, '四格各画一块（没有连成一片）', L.pieces[0].oris[0].art.fill);
+  // 填充走「矩形合并」：同一行相邻的格子并成一条，跨分量绝不合（否则会出现一座桥）。
+  // 所以断言看的是「两个分量各一条子路径」，而不是旧的「每格一条」。
+  const fills = L.pieces[0].oris[0].art.fill;
+  ok((fills.match(/[Zz]/g) || []).length === 2, '两个分量各画一块（没有连成一片，也没有逐格画）', fills);
+  ok(!fills.includes('h4') && !fills.includes('h3') && !fills.includes('h5'), '跨分量的格没有被合并', fills);
 }
 {
   // 自绘实心块：pivot 落点（奇偶相同时）应该在包围盒中心
