@@ -3564,6 +3564,24 @@ function updateUI() {
   renderPieceList();
   renderGoalList();
 }
+/* 把「块名 / 关卡名 / 目录名 / 目标描述」这类用户可改的数据拼进列表行时，
+ * 一律走 textContent —— 别用 innerHTML 拼字符串。kids 里的字符串会被当纯文本插入，
+ * 对象形如 { tag, cls, text, style, attrs }（tag 默认 span）。 */
+function buildRow(el, kids) {
+  el.textContent = '';
+  for (const k of kids) {
+    if (k == null || k === false) continue;
+    if (typeof k === 'string' || typeof k === 'number') { el.appendChild(document.createTextNode(String(k))); continue; }
+    const n = document.createElement(k.tag || 'span');
+    if (k.cls) n.className = k.cls;
+    if (k.text != null) n.textContent = k.text;
+    if (k.style) n.style.cssText = k.style;
+    if (k.attrs) for (const [a, v] of Object.entries(k.attrs)) n.setAttribute(a, v);
+    el.appendChild(n);
+  }
+  return el;
+}
+
 function renderPieceList() {
   const host = document.getElementById('pillist');
   if (!host) return;
@@ -3571,10 +3589,12 @@ function renderPieceList() {
   raw.pieces.forEach((p, i) => {
     const row = document.createElement('div');
     row.className = 'prow' + (selSet.has(i) ? ' on' : '');
-    row.innerHTML = '<span class="sw" style="background:' + p.color + '"></span>' +
-      '<span class="nm">' + (p.name || p.id) + (p.lock ? ' 🔒' : (p.onceOnly ? ' ▣' : (p.chainOnly ? ' 🔗' : ''))) + '</span>' +
-      '<span class="lk" data-lk="' + i + '" title="锁定/解锁">' + (p.lock ? '🔒' : '·') + '</span>' +
-      '<span class="x" data-i="' + i + '">×</span>';
+    buildRow(row, [
+      { cls: 'sw', style: 'background:' + p.color },
+      { cls: 'nm', text: (p.name || p.id) + (p.lock ? ' 🔒' : (p.onceOnly ? ' ▣' : (p.chainOnly ? ' 🔗' : ''))) },
+      { cls: 'lk', text: (p.lock ? '🔒' : '·'), attrs: { 'data-lk': i, title: '锁定/解锁' } },
+      { cls: 'x', text: '×', attrs: { 'data-i': i } },
+    ]);
     row.onclick = ev2 => {
       if (ev2.target.dataset.i != null) { pushHist(); delPiece(i); return; }
       if (ev2.target.dataset.lk != null) { toggleLock(i); return; }
@@ -3653,9 +3673,11 @@ function renderGoalList() {
     const done = K.goalOne(L, st, g);
     const d = document.createElement('div');
     d.className = 'prow' + (i === goalSel ? ' on' : '');
-    d.innerHTML = '<span class="sw" style="background:' + goalColor(g) + '"></span>' +
-      '<span class="nm">' + (done ? '✓ ' : '') + K.goalText(L, g) + '</span>' +
-      '<span class="x" data-i="' + i + '">×</span>';
+    buildRow(d, [
+      { cls: 'sw', style: 'background:' + goalColor(g) },
+      { cls: 'nm', text: (done ? '✓ ' : '') + K.goalText(L, g) },
+      { cls: 'x', text: '×', attrs: { 'data-i': i } },
+    ]);
     d.onclick = ev2 => {
       if (ev2.target.classList.contains('x')) {
         pushHist(); raw.goals.splice(i, 1);
@@ -4041,7 +4063,7 @@ function buildSetBar() {
     const b = document.createElement('button');
     b.dataset.set = set;
     b.className = set === curSet ? 'on' : '';
-    b.innerHTML = label + '<i>' + n + '</i>';
+    buildRow(b, [label, { tag: 'i', text: n }]);
     b.onclick = () => { curSet = set; buildLevelList(); };
     host.appendChild(b);
   };
@@ -4110,8 +4132,10 @@ function buildLevelList() {
       const fb = document.createElement('button');
       fb.className = 'lvbtn dir' + (open ? ' open' : '');
       fb.title = g.dir + '\n点一下' + (open ? '收起' : '展开');
-      fb.innerHTML = '<span class="nm">' + (open ? '▿ ' : '▸ ') + g.dir.split('/').pop() + '</span>' +
-        '<span class="sc">' + g.items.length + ' 关</span>';
+      buildRow(fb, [
+        { cls: 'nm', text: (open ? '▿ ' : '▸ ') + g.dir.split('/').pop() },
+        { cls: 'sc', text: g.items.length + ' 关' },
+      ]);
       fb.onclick = () => { openDirs[g.dir] = !open; saveListPrefs(); buildLevelList(); };
       host.appendChild(fb);
       if (!open) continue;
@@ -4147,10 +4171,12 @@ function renderLevelRow(host, e, indented) {
     b.title = (line1 + (numTxt ? ' ' + numTxt : '')).trim() +
       (probe && probe.shuffle ? '\n随机打乱 ' + (probe.shuffleSteps || 0) + ' 步（每次复位重新出题）' : '') +
       (e.file ? '\n' + e.file : '');
-    b.innerHTML = '<span class="nm">' + nm + '</span>' +
-      '<span class="sc">' + (m && m.score != null ? m.score + ' 分 · ' + m.grade + (m.estimated ? '（估算）' : '') : '不计分') + '</span>' +
-      (diskMode ? '<span class="ed" title="重命名">✎</span>' +
-        '<span class="del" title="删除">×</span>' : '');   // 纯 html 打开 = 只读库，不显示改名/删除
+    buildRow(b, [
+      { cls: 'nm', text: nm },
+      { cls: 'sc', text: (m && m.score != null ? m.score + ' 分 · ' + m.grade + (m.estimated ? '（估算）' : '') : '不计分') },
+      diskMode && { cls: 'ed', text: '✎', attrs: { title: '重命名' } },
+      diskMode && { cls: 'del', text: '×', attrs: { title: '删除' } },
+    ]);
     b.onclick = ev2 => {
       const t = ev2.target;
       if (t.classList.contains('ed')) { startRename(i, b); return; }

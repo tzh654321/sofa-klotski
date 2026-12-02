@@ -1,5 +1,5 @@
 @echo off
-chcp 65001 >nul
+chcp 65001 >nul 2>&1
 title Sofa Klotski - Level Writer
 cd /d "%~dp0"
 set "NODEEXE=C:\Users\tzh\.workbuddy\binaries\node\versions\22.22.2\node.exe"

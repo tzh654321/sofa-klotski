@@ -24,7 +24,7 @@
       "ok": true,
       "steps": 8,
       "expanded": 129,
-      "ms": 6
+      "ms": 7
     },
     "after": {
       "ok": true,
@@ -92,13 +92,13 @@
       "ok": true,
       "steps": 18,
       "expanded": 224903,
-      "ms": 1895
+      "ms": 1799
     },
     "after": {
       "ok": true,
       "steps": 18,
       "expanded": 108774,
-      "ms": 412
+      "ms": 388
     }
   },
   {
@@ -124,14 +124,14 @@
     ],
     "before": {
       "ok": false,
-      "expanded": 353485,
+      "expanded": 381546,
       "ms": 3001,
       "lowerBound": 13
     },
     "after": {
       "ok": false,
-      "expanded": 694681,
-      "ms": 3002,
+      "expanded": 803819,
+      "ms": 3001,
       "lowerBound": 24
     }
   },
@@ -158,14 +158,14 @@
     ],
     "before": {
       "ok": false,
-      "expanded": 288567,
+      "expanded": 359424,
       "ms": 3000,
       "lowerBound": 14
     },
     "after": {
       "ok": false,
-      "expanded": 691894,
-      "ms": 3002,
+      "expanded": 771248,
+      "ms": 3033,
       "lowerBound": 25
     }
   },
@@ -192,14 +192,14 @@
     ],
     "before": {
       "ok": false,
-      "expanded": 300546,
+      "expanded": 357481,
       "ms": 3001,
       "lowerBound": 12
     },
     "after": {
       "ok": false,
-      "expanded": 673630,
-      "ms": 3006,
+      "expanded": 746712,
+      "ms": 3000,
       "lowerBound": 23
     }
   }

@@ -179,6 +179,34 @@ console.log('\n[2] 大块路径体积');
   }
   if (b) b.close();
 
+  console.log('\n[3] 首屏预算：包体 < 10 MB、关卡包解析 < 1000 ms');
+  {
+    const FIRST = ['sofa-klotski.js', 'shapes.js', 'levels.js', 'levelpacks.js',
+      'levelstore.js', 'puzzle15.js', 'pdb15.js', 'lockstep.js'];
+    let total = 0;
+    const missing = [];
+    for (const f of FIRST) {
+      const p = path.join(__dirname, '..', f);
+      if (!fs.existsSync(p)) { missing.push(f); continue; }
+      total += fs.statSync(p).size;
+    }
+    ok(missing.length === 0, 'index.html 声明的 8 个首屏脚本都在', missing);
+    const mb = total / 1048576;
+    ok(mb < 10, '首屏脚本总量 < 10 MB（实际 ' + mb.toFixed(2) + ' MB）', +mb.toFixed(2));
+
+    // 模拟浏览器：干净上下文里执行 levelpacks.js，耗时 ≈ 解析 + 执行（关卡继续膨胀会先撞这条）
+    const vm = require('vm');
+    const sandbox = { window: {} };
+    sandbox.window.window = sandbox.window;
+    const t0 = process.hrtime.bigint();
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'levelpacks.js'), 'utf8'),
+      sandbox, { filename: 'levelpacks.js' });
+    const ms = Number(process.hrtime.bigint() - t0) / 1e6;
+    ok(ms < 1000, '关卡包解析 + 执行 < 1000 ms（实际 ' + ms.toFixed(0) + ' ms）', +ms.toFixed(0));
+    const packs = sandbox.window.LEVELPACKS;
+    ok(Array.isArray(packs) && packs.length > 0, '解析后能拿到关卡包', packs && packs.length);
+  }
+
   console.log(`\n${fail ? 'FAILED' : 'ALL PASS'}  ${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
 })();
