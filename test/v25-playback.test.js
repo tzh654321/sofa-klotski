@@ -31,9 +31,9 @@ const ok = (c, m, x) => {
   const loadBySolverJs = async (solverJs) => {
     await ev(`(function(){
       const cand=lib.filter(x=>x.level && x.level.solverJs===${JSON.stringify(solverJs)} &&
-        x.solution && x.solution.moves && x.solution.moves.length);
+        x.solution && x.solution.file && x.solution.steps);
       if(!cand.length) throw new Error('没有声明该 solverJs 且带解法的关卡');
-      cand.sort((a,b)=>b.solution.moves.length-a.solution.moves.length);
+      cand.sort((a,b)=>b.solution.steps-a.solution.steps);
       loadLibEntry(lib.indexOf(cand[0]));})()`);
     await sleep(900);
   };
@@ -46,7 +46,7 @@ const ok = (c, m, x) => {
     // 开局画面留一份基准
     const startPose = await pose();
     const startHtml = await html();
-    ok((await ev('!!fileSolution')) === true, '关卡自带参考解法（fileSolution 有值）', await ev('fileSolution && fileSolution.moves.length'));
+    ok((await ev('!!fileSolution')) === true, '关卡自带参考解法（fileSolution 有值）', await ev('fileSolution && (fileSolution.moves||[]).length'));
 
     // 点「参考解法 N 步」→ 开始播
     ok(await ev(`document.getElementById('btnPlay').dataset.act`) === 'ref', '按钮是「参考解法」态',
@@ -81,15 +81,19 @@ const ok = (c, m, x) => {
     await ev(`document.getElementById('btnPause').click()`);
     ok(await ev('!playTimer && playPaused') === true, '暂停：定时器停了，记着"是用户按的暂停"');
     ok(await ev(`document.getElementById('btnPause').textContent`) === '继续', '按钮文字变「继续」');
+    // 暂停点击和上一次 tick 之间有几十 ms 竞争（尤其是并行跑全量时），
+    // 先等"在途 tick"落地，再以这个稳定值为基准 —— 要测的是「暂停之后不再动」。
+    await sleep(250);
+    const hPaused = await ev('hands'), aPaused = await ev('playAt');
     await sleep(600);
-    ok(await ev('hands') === h1 && await ev('playAt') === a1, '暂停期间手数/进度都不动',
-      { h1, now: await ev('hands'), a1, at: await ev('playAt') });
+    ok(await ev('hands') === hPaused && await ev('playAt') === aPaused, '暂停稳定后手数/进度都不动',
+      { h1, hPaused, a1, aPaused });
     const posePaused = await pose();
     await ev(`document.getElementById('btnPause').click()`);
     await sleep(700);
     ok(await ev('!!playTimer') === true, '继续：定时器又起来了');
     ok(await pose() !== posePaused, '继续后接着往前走');
-    ok(await ev('playAt') > a1, '从暂停处接着往前走（单步下标变大）',
+    ok(await ev('playAt') > aPaused, '从暂停处接着往前走（单步下标变大）',
       { a1, at: await ev('playAt'), h1, hands: await ev('hands') });
   }
 

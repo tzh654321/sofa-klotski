@@ -8,7 +8,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const MD = require('../tools/maze/difficulty.js');
+const MD = require('../lib/difficulty.js');
 const EV = require('../tools/maze/evolve.cjs');
 
 let pass = 0, fail = 0;

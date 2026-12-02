@@ -1,6 +1,6 @@
 # 迷宫难度（maze-3）与迭代生成器
 
-> 2026-11-21。口径来自用户口述的公式 + 两轮「逻辑问题」修正。代码只有这一份：`tools/maze/difficulty.js`
+> 2026-11-21。口径来自用户口述的公式 + 两轮「逻辑问题」修正。代码只有这一份：`lib/difficulty.js`
 > （Node 里 `require`，浏览器里 `window.MazeDiff`，预览页 `回型迷宫.html` 用的就是它）。
 > **改了公式要同时改 `test/maze-difficulty.test.js` 里的手算样例与排序断言。**
 

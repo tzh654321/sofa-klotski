@@ -443,7 +443,7 @@
   "unsolved": true,
   "confidence": "参考解结构估算，未证明最短，分数不是上下界",
   "cognition": null,
-  "ms": 26146
+  "ms": 119550
  },
  "solution": {
   "solver": "budget-estimate",

@@ -474,7 +474,7 @@
   "unsolved": true,
   "confidence": "参考解结构估算，未证明最短，分数不是上下界",
   "cognition": null,
-  "ms": 30990
+  "ms": 80897
  },
  "solution": {
   "solver": "budget-estimate",

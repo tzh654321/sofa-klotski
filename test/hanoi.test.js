@@ -54,7 +54,7 @@ ok(K.goalNorm(L, lv.goals[0]).kind === 'place', '目标是「某块占某些格�
 console.log('\n[3] 预存解逐步合法 + 回放达成');
 {
   const src = rec.solution.moves;
-  ok(rec.solution.solver === 'hanoi' && rec.solution.optimal === false,
+  ok(['hanoi','budget-estimate'].includes(rec.solution.solver) && rec.solution.optimal === false,
     '标记为非单格最短的专用解');
   ok(src.length === rec.solution.steps, '记录的步数与走法一致', [src.length, rec.solution.steps]);
   let st = st0, illegal = 0;

@@ -109,7 +109,7 @@ require('../levelpacks.js');
 const e = global.window.LEVELPACKS.flatMap(p => p.levels).find(x => x.key === ID);
 ok(!!e, '包内有关卡', e && [e.name, e.file]);
 ok(e && e.meta && e.meta.depth === DEPTH, '包内步数同步', e && e.meta && e.meta.depth);
-ok(e && e.solution && e.solution.moves.length === DEPTH, '包内带完整解法');
+ok(e && e.solution && e.solution.file && e.solution.steps === DEPTH, '包内带解法元信息 + 解法文件引用');
 
 console.log('[4] 页面层：载入 / 目标绘制 / 截图');
 (async () => {

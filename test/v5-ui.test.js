@@ -104,8 +104,8 @@ const ok = (c, m, x) => { c ? (pass++, console.log('  ok  ' + m)) : (fail++, con
   ok(!(await ev('checkWin()')), '开局未完成');
   await ev('document.getElementById("tabs").querySelector(\'[data-mode="solve"]\').click()'); await sleep(120);
   await ev('document.getElementById("btnSolve").click()');
-  // 等结果出来（十五子单解可能要几秒；等到"手数/超限/无解"之一出现）
-  await b.waitFor('/手|超限|无解/.test(document.getElementById("svSteps").textContent)', 90000);
+  // 等结果出来（十五子单解在这台机器上要 ~85s，并行跑全量时会更慢 → 给足 180s）
+  await b.waitFor('/手|超限|无解/.test(document.getElementById("svSteps").textContent)', 180000);
   const st5 = await ev('document.getElementById("svSteps").textContent');
   const msg5 = await ev('document.getElementById("svMsg").textContent');
   console.log('     ' + st5 + ' | ' + msg5);

@@ -22,6 +22,11 @@ const SET_WHITELIST = [LAB_SET];
  * 没归类的关直接平铺在 levels/NN_名字.json，网页里仍显示成一个关卡集。 */
 const ROOT_SET = '待分类';
 const HEADER = '/* 自动生成：node tools/build-levelpacks.js —— 不要手改 */\n';
+/* 解法单独成文件：主包只留 steps/hands 这种小字段，首屏从 ~5 MB 降到 ~0.6 MB。
+ * 页面在真正要点「参考解法 / 汉诺塔求解 / 分析候选」时才用 <script> 注入对应关卡集的文件。
+ * 一个关卡集一个文件，避免一关一个文件产生上百个小脚本。 */
+const SOL_DIR = 'solutions';
+const SOL_HEADER = HEADER;
 
 function levelsDir(root) { return path.join(root, 'levels'); }
 /** 关卡集 → 目录（待分类 = levels 根目录） */
@@ -69,9 +74,10 @@ function readPack(root, set) {
       return null;
     }
     const sol = r.solution || null;
+    const hasMoves = !!(sol && Array.isArray(sol.moves) && sol.moves.length);
     const declared = / (\d+)$/.exec(r.origin || '');
     const id = r.id || (set + '-' + path.basename(rel));
-    return {
+    const lv = {
       file: rel,
       id,
       // levels.js 里来的关沿用原来的 key（classic / sofaSeat…），老脚本、老测试按 key 找还找得到
@@ -89,9 +95,13 @@ function readPack(root, set) {
       solution: sol ? {
         solver: sol.solver, optimal: !!sol.optimal,
         steps: sol.steps, hands: sol.hands,
-        moves: sol.moves || null            // 带着走法，页面里可以直接回放
+        file: hasMoves ? SOL_DIR + '/' + set + '.js' : null   // 走法在按需加载的文件里
       } : null
     };
+    /* 走法只在本次构建里用（writePacks 抽出来写 solutions/）；
+     * 不可枚举 → JSON.stringify / HTTP 响应都看不见，主包自然不带走法。 */
+    if (hasMoves) Object.defineProperty(lv, '__moves', { value: sol.moves, enumerable: false });
+    return lv;
   }).filter(Boolean);                      // 上面「不是关卡记录」的守卫会返回 null
 }
 
@@ -126,13 +136,50 @@ function readPacks(root) {
   return packs;
 }
 
-/** 重建 levelpacks.js（原子替换），返回打包结果 */
+/** 重建 levelpacks.js + solutions/*.js（原子替换），返回打包结果 */
 function writePacks(root, out) {
   const dst = out || path.join(root, 'levelpacks.js');
   const packs = readPacks(root);
-  const js = HEADER + 'window.LEVELPACKS = ' + JSON.stringify(packs, null, 1) + ';\n';
+  // 把不可枚举的 __moves 收集成「关卡集 → { key: moves }」
+  const sols = {};
+  for (const p of packs) for (const lv of p.levels) {
+    if (lv.__moves && lv.solution && lv.solution.file) {
+      (sols[p.set] || (sols[p.set] = {}))[lv.key] = lv.__moves;
+    }
+  }
+  // 紧凑输出：构建产物不需要缩进，4.98 MB → ~1.7 MB
+  const js = HEADER + 'window.LEVELPACKS = ' + JSON.stringify(packs) + ';\n';
   atomicWrite(dst, js);
-  return { packs, count: packs.reduce((a, p) => a + p.levels.length, 0), size: fs.statSync(dst).size };
+  const solSize = writeSolutions(root, sols);
+  return {
+    packs, count: packs.reduce((a, p) => a + p.levels.length, 0),
+    size: fs.statSync(dst).size, solSize
+  };
+}
+
+/** 写 solutions/<关卡集>.js，并清掉本次没生成的旧文件（只动带生成标记的） */
+function writeSolutions(root, sols) {
+  const dir = path.join(root, SOL_DIR);
+  fs.mkdirSync(dir, { recursive: true });
+  const written = new Set();
+  let total = 0;
+  for (const set of Object.keys(sols)) {
+    const file = set + '.js';
+    written.add(file);
+    const body = SOL_HEADER +
+      'Object.assign(window.LEVELSOLUTIONS = window.LEVELSOLUTIONS || {}, ' +
+      JSON.stringify(sols[set]) + ');\n';
+    atomicWrite(path.join(dir, file), body);
+    total += fs.statSync(path.join(dir, file)).size;
+  }
+  for (const f of fs.readdirSync(dir)) {
+    if (!f.endsWith('.js') || written.has(f)) continue;
+    const p = path.join(dir, f);
+    try {
+      if (fs.readFileSync(p, 'utf8').startsWith(HEADER.trim())) fs.unlinkSync(p);
+    } catch (e) { /* 删不掉就留着，不影响页面 */ }
+  }
+  return total;
 }
 
 /** 先写同目录临时文件再 rename：断电/异常不会留下半个文件 */
@@ -145,11 +192,16 @@ function atomicWrite(dst, text) {
 
 function main() {
   const root = path.join(__dirname, '..');
-  const { packs, count, size } = writePacks(root);
+  const { packs, count, size, solSize } = writePacks(root);
   console.log('levelpacks.js：' + packs.length + ' 个关卡集、' + count + ' 关、' +
-    (size / 1024).toFixed(0) + ' KB');
+    (size / 1024).toFixed(0) + ' KB（首屏）');
+  console.log('solutions/：' + (solSize / 1024).toFixed(0) + ' KB（点「参考解法」时才加载）');
   packs.forEach(p => console.log('  ' + p.set.padEnd(5) + ' ' + p.levels.length + ' 关'));
 }
 
 if (require.main === module) main();
-module.exports = { ORDER, ROOT_SET, LAB_SET, readPack, scanSets, readPacks, writePacks, atomicWrite, setDir, relFile };
+module.exports = {
+  ORDER, ROOT_SET, LAB_SET, SOL_DIR,
+  readPack, scanSets, readPacks, writePacks, writeSolutions,
+  atomicWrite, setDir, relFile
+};

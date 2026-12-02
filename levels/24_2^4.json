@@ -1050,6 +1050,41 @@
   ],
   "note": "编辑器里新建的关"
  },
- "meta": null,
+ "meta": {
+  "score": 48,
+  "grade": "中等",
+  "scoringVersion": 3,
+  "depth": 500,
+  "hands": 1,
+  "states": 2979,
+  "paths": 196608,
+  "waste": 0.54,
+  "same": 1.03,
+  "estimated": false,
+  "truncated": false,
+  "stopped": false,
+  "estimate": null,
+  "parts": {
+   "depth": 31.9,
+   "planning": 0.1,
+   "endurance": 0,
+   "choice": 16,
+   "trap": 16,
+   "unique": 0,
+   "space": 0
+  },
+  "version": 3,
+  "unsolved": false,
+  "confidence": "结构估计",
+  "cognition": {
+   "active": 1,
+   "switches": 0,
+   "revisits": 0,
+   "retreats": 0,
+   "maxSetup": 1,
+   "temptation": 127.7
+  },
+  "ms": 136
+ },
  "solution": null
 }

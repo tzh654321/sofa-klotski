@@ -4,10 +4,30 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 
-const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+/* Chrome 路径：优先 CHROME_PATH，其次常见安装位置。
+ * 找不到时 available=false，launch 抛带 skip 标记的错误；run-all 会把 UI 测试标成 SKIP。 */
+const CANDIDATES = [
+  process.env.CHROME_PATH,
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+  process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Google/Chrome/Application/chrome.exe'),
+  'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+  '/usr/bin/google-chrome',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+].filter(Boolean);
+const CHROME = CANDIDATES.find(p => { try { return fs.statSync(p).isFile(); } catch (e) { return false; } }) || null;
+const available = !!CHROME;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function launch(pageFile, port) {
+  if (!CHROME) {
+    const e = new Error('SKIP: 未找到 Chrome（设置 CHROME_PATH 指向 chrome.exe 后重试）');
+    e.skip = true;
+    throw e;
+  }
   const isUrl = /^https?:/.test(pageFile);
   const targetUrl = isUrl ? pageFile : 'file:///' + pageFile.replace(/\\/g, '/');
   const userDir = path.join(os.tmpdir(), 'sofa-cdp-' + Date.now() + '-' + Math.floor(Math.random() * 1e6));
@@ -124,4 +144,4 @@ async function launch(pageFile, port) {
   };
 }
 
-module.exports = { launch, sleep };
+module.exports = { launch, sleep, available, chromePath: CHROME };

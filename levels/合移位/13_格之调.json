@@ -292,7 +292,6 @@
  "meta": {
   "score": 66,
   "grade": "极难",
-  "scoringVersion": 3,
   "depth": 91,
   "hands": 55,
   "states": 43335,
@@ -300,8 +299,7 @@
   "waste": 8.88,
   "same": 1.43,
   "estimated": false,
-  "truncated": false,
-  "stopped": false,
+  "scoringVersion": 3,
   "estimate": null,
   "parts": {
    "depth": 23.9,
@@ -323,7 +321,7 @@
    "maxSetup": 9,
    "temptation": 185.85
   },
-  "ms": 2132
+  "ms": 3763
  },
  "solution": {
   "solver": "bfs-optimal",

@@ -283,7 +283,7 @@
   ]
  },
  "solution": {
-  "solver": "engine-bfs",
+  "solver": "bfs-optimal",
   "optimal": true,
   "steps": 95,
   "hands": 1,
@@ -949,7 +949,6 @@
  "meta": {
   "score": 43,
   "grade": "中等",
-  "scoringVersion": 3,
   "depth": 95,
   "hands": 1,
   "states": 17103,
@@ -957,8 +956,7 @@
   "waste": 3.58,
   "same": 1.01,
   "estimated": false,
-  "truncated": false,
-  "stopped": false,
+  "scoringVersion": 3,
   "estimate": null,
   "parts": {
    "depth": 27.1,
@@ -972,7 +970,14 @@
   "version": 3,
   "unsolved": false,
   "confidence": "结构估计",
-  "cognition": null,
-  "ms": 0
+  "cognition": {
+   "active": 1,
+   "switches": 0,
+   "revisits": 0,
+   "retreats": 0,
+   "maxSetup": 1,
+   "temptation": 50.02
+  },
+  "ms": 353
  }
 }

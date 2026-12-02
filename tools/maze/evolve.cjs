@@ -12,7 +12,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const MD = require('./difficulty.js');
+const MD = require('../../lib/difficulty.js');
 
 /* ── 命令行 ── */
 const argv = process.argv.slice(2);

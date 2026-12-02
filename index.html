@@ -524,6 +524,34 @@ let boxSel = null;
 let hands = 0, stepNow = 0, history = [];
 let solution = null, playTimer = null, anim = null;
 let fileSolution = null;          // 关卡文件里存的参考解法（= 磁盘上那份 json 的 solution）
+/* 解法按需加载：主包只带 steps/hands，走法在 solutions/<关卡集>.js。
+ * 这里记住每个文件只注入一次；真正点「参考解法 / 汉诺塔求解 / 分析候选」时才加载。 */
+let solScripts = {};
+function loadSolutionScript(file) {
+  if (!file) return Promise.resolve(false);
+  if (solScripts[file]) return solScripts[file];
+  solScripts[file] = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = file;
+    s.onload = () => resolve(true);
+    s.onerror = () => { delete solScripts[file]; reject(new Error('解法文件加载失败：' + file)); };
+    document.head.appendChild(s);
+  });
+  return solScripts[file];
+}
+/** 当前关卡的 fileSolution 若只有元信息，就把走法从 solutions/ 里补上 */
+async function ensureFileSolution() {
+  const fs0 = fileSolution;
+  if (!fs0) return null;
+  if (fs0.moves && fs0.moves.length) return fs0;
+  if (!fs0.file) return null;
+  try { await loadSolutionScript(fs0.file); }
+  catch (e) { toast(e.message); return null; }
+  const m = window.LEVELSOLUTIONS && window.LEVELSOLUTIONS[fs0.key];
+  if (m && m.length) { fs0.moves = m; return fs0; }
+  toast('解法文件里没有这一关：' + ((raw && raw.name) || fs0.key));
+  return null;
+}
 let palShape = null, uid = 1;
 // 新块属性：普通 / 被动 / 一次被动 / 锁定。放了哪一档，接下来放的块就继承哪一档。
 const KIND_LIST = ['normal', 'passive', 'once', 'lock'];
@@ -2680,10 +2708,11 @@ function isHanoiLevel() {
     return /(^|\/)solve-hanoi\.js$/i.test(raw.solverJs);
   return raw.solver === 'hanoi';
 }
-function runHanoiSolve() {
+async function runHanoiSolve() {
   if (!raw.goals.length) { toast('这关还没有目标'); return; }
   if (!playable()) return;
-  const src = fileSolution && fileSolution.moves && fileSolution.moves.length ? fileSolution.moves : null;
+  const fsol = await ensureFileSolution();
+  const src = fsol && fsol.moves && fsol.moves.length ? fsol.moves : null;
   if (!src) { toast('关卡文件里没有汉诺塔解法'); return; }
   let s = K.initialState(window.resolveShapes(raw));
   for (const m of src) s = K.apply(s, m);
@@ -2873,7 +2902,11 @@ function renderSteps() {
     si += mv.n || 1;
     const d = document.createElement('div');
     d.dataset.i = k; d.dataset.s = si;
-    d.innerHTML = '<i>' + (k + 1) + '</i><span>' + moveLabel(mv) + '</span>';
+    const iEl = document.createElement('i');
+    iEl.textContent = k + 1;
+    const sEl = document.createElement('span');
+    sEl.textContent = moveLabel(mv);       // 块名是用户可改的，别拼进 innerHTML
+    d.append(iEl, sEl);
     d.onclick = () => {
       stopPlay(); anim = null;
       st = stateAt(si);
@@ -3142,7 +3175,8 @@ function startJob(cmd) {
   const initial = K.initialState(raw), cached = cacheGet();
   const initialSolution = solution && solution.moves &&
     JSON.stringify(stateAt(0)) === JSON.stringify(initial) ? solution : null;
-  const candidate = initialSolution || (cached && cached.solved) || fileSolution;
+  const fileCand = fileSolution && fileSolution.moves && fileSolution.moves.length ? fileSolution : null;
+  const candidate = initialSolution || (cached && cached.solved) || fileCand;
   const gen = cmd === 'analyze'
     ? K.analyzeGen(L, initial, raw.goals, { maxNodes: JOB_MEM_CAP, candidateMoves: candidate && candidate.moves })
     : K.solveGen(L, st, raw.goals, { maxNodes: JOB_MEM_CAP });
@@ -3672,19 +3706,10 @@ function toast(msg) {
 }
 
 /* ══════════ 关卡列表（可删 / 改 / 增 / 重命名） ══════════ */
-const LEVEL_TIP = {
-  classic: '4×5 · 经典布局',
-  yinQingYuanQue: '4×4 · 满月的自转',
-  lockedGate: '横刀立马去卒 + 焊一块',
-  ambush: '4×5 · 传统华容道最难布局',
-  quJingTongYou: '4×5 · 二横二竖沙发关最长',
-  furnitureMall: '5×5 · 双目标，状态少',
-  sofaSeat: '5×4 · 目标块就是沙发',
-  shangXiaHui: '4×4 · 两块"隔格双联"的上下交汇',
-  wanLiZhengTu: '4×7 · 已知最长关',
-  cengCengSheKa: '4×5 · 三横一竖沙发关最长',
-  fifteen: '4×4 · 数字华容道'
-};
+/* 关卡名 / 备注一律从关卡文件（levelpacks.js ← levels/**.json）读，
+ * 这里不留任何硬编码的副本 —— 原来那份 LEVEL_TIP 是死的，已删。 */
+
+/* 写盘模式：页面由 http://127.0.0.1:PORT/ 打开且 tools/serve.js 在跑时为 true。
 
 /* 写盘模式：页面由 http://127.0.0.1:PORT/ 打开且 tools/serve.js 在跑时为 true。
  * 这时 levels/ 目录是唯一真相，增删改直接改磁盘上的 json；
@@ -4146,7 +4171,8 @@ function loadLibEntry(i) {
   if (!lv.meta && e.meta) lv.meta = e.meta;
   curLib = e.key;
   loadLevel(lv);
-  fileSolution = (e.solution && e.solution.moves && e.solution.moves.length) ? e.solution : null;
+  fileSolution = (e.solution && ((e.solution.moves && e.solution.moves.length) || e.solution.steps)) ? e.solution : null;
+  if (fileSolution) fileSolution.key = e.key;
   updateRunBtn();
   if (e.meta && e.meta.score != null) paintStoredMeta(e.meta);   // 文件里带着难度信息，直接摆出来
   if (e.solution && e.solution.steps) {
@@ -4381,7 +4407,8 @@ function updateRunBtn() {
   const b = document.getElementById('btnPlay');
   if (!b) return;
   const sol = (solution && solution.moves && solution.moves.length) ? solution : null;
-  const refOnly = !sol && fileSolution && fileSolution.moves && fileSolution.moves.length ? fileSolution : null;
+  const refOnly = !sol && fileSolution &&
+    ((fileSolution.moves && fileSolution.moves.length) || fileSolution.steps) ? fileSolution : null;
   if (!atStartPose()) {
     b.dataset.act = 'reset';
     b.textContent = '复位';
@@ -4426,15 +4453,17 @@ document.getElementById('seekBar').oninput = e => {
   syncPlayUI();
 };
 document.getElementById('seekBar').onchange = e => jumpToHand(+e.target.value);
-document.getElementById('btnPlay').onclick = () => {
+document.getElementById('btnPlay').onclick = async () => {
   const act = document.getElementById('btnPlay').dataset.act;
   if (act === 'reset') { stopPlay(); reset(); toast('已复位'); return; }
   if (act === 'ref') {
-    restoreSolution({ moves: fileSolution.moves, optimal: fileSolution.optimal, visited: 0, viaQuick: !fileSolution.optimal });
+    const fsol = await ensureFileSolution();
+    if (!fsol || fsol !== fileSolution) { updateRunBtn(); return; }   // 等加载时切了关，就别播旧解
+    restoreSolution({ moves: fsol.moves, optimal: fsol.optimal, visited: 0, viaQuick: !fsol.optimal });
     if (!solution) { updateRunBtn(); return; }      // 自检没过（解法和盘面对不上）就别播
     solution.fromFile = true;                       // 标一下：这个解来自关卡文件
     document.getElementById('svMsg').textContent = '（关卡文件里的解法）' +
-      (fileSolution.optimal ? '最短解 ' : '解 ') + solution.hands.length + ' 手（' + solution.moves.length + ' 单位步）。';
+      (fsol.optimal ? '最短解 ' : '解 ') + solution.hands.length + ' 手（' + solution.moves.length + ' 单位步）。';
     updateRunBtn();
     playSolution();
     return;

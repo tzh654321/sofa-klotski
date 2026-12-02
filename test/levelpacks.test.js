@@ -24,6 +24,16 @@ global.window = global;
 require('../levelpacks.js');
 const PACKS = global.LEVELPACKS;
 
+/* 解法按需加载：主包只有 steps/hands，走法在 solutions/<关卡集>.js。
+ * 测试里一次性全读进来（浏览器里是点「参考解法」时才注入）。 */
+const SOL_DIR = path.join(__dirname, '..', 'solutions');
+if (fs.existsSync(SOL_DIR)) {
+  for (const f of fs.readdirSync(SOL_DIR)) {
+    if (f.endsWith('.js')) require(path.join(SOL_DIR, f));
+  }
+}
+const SOLS = global.LEVELSOLUTIONS || {};
+
 console.log('[1] 目录结构：关卡集 = 文件夹（待分类 = 根目录），一关 = 一个文件');
 /* `_lab`（实验关）要算进来：页面能读到它；其它 `_xxx`（_trash 等）仍然跳过。
  * 与 tools/build-levelpacks.js 的 SET_WHITELIST 保持一致。 */
@@ -72,6 +82,11 @@ ok(bad.length === 0, '全部 ' + files.length + ' 个关卡文件合法', bad.sl
 
 console.log('\n[3] 难度信息 + 解法');
 const all = PACKS.reduce((a, p) => a.concat(p.levels), []);
+// 主包里不能带走法；测试把走法从 solutions/ 接回来再回放
+const packHasMoves = all.filter(l => l.solution && l.solution.moves && l.solution.moves.length);
+for (const l of all) {
+  if (l.solution && !l.solution.moves && SOLS[l.key] && SOLS[l.key].length) l.solution.moves = SOLS[l.key];
+}
 const withMeta = all.filter(l => l.meta && l.meta.score != null);
 const withSol = all.filter(l => l.solution && l.solution.steps > 0);
 console.log('     ' + all.length + ' 关：有难度分 ' + withMeta.length + '，有解法 ' + withSol.length);
@@ -161,6 +176,17 @@ const extra = [...inPack].filter(f => !inDir.has(f));
 ok(missing.length === 0, '文件夹里的每一关都打包进去了（改完记得 node tools/build-levelpacks.js）', missing.slice(0, 4));
 ok(extra.length === 0, '打包数据里没有已删除的关', extra.slice(0, 4));
 
+console.log('\n[4.5] 解法按需加载 + 首屏体积');
+ok(packHasMoves.length === 0, '主包不带走法（首屏只加载关卡数据）', packHasMoves.slice(0, 3).map(l => l.name));
+const needSol = all.filter(l => l.solution && l.solution.file);
+const missingSol = needSol.filter(l => !(SOLS[l.key] && SOLS[l.key].length));
+ok(needSol.length > 0, '有需要按需加载的解法', needSol.length);
+ok(missingSol.length === 0, '每关的走法都在 solutions/ 里', missingSol.slice(0, 4).map(l => l.name));
+const solStale = Object.keys(SOLS).filter(k => !all.some(l => l.key === k));
+ok(solStale.length === 0, 'solutions/ 里没有已删除关的残留', solStale.slice(0, 4));
+const packKB = fs.statSync(path.join(__dirname, '..', 'levelpacks.js')).size / 1024;
+ok(packKB < 900, 'levelpacks.js 首屏预算 < 900 KB（当前 ' + packKB.toFixed(0) + ' KB）', packKB);
+
 console.log('\n[5] 关卡集与来历');
 SETS.forEach(s => {
   const p = PACKS.find(x => x.set === s);
@@ -189,15 +215,25 @@ console.log('\n[5.5] 关卡里不再用斜半圆');
 const semi = all.filter(l => (l.level.pieces || []).some(p => p.shape === 'diagSemi'));
 ok(semi.length === 0, '没有关卡再用斜半圆', semi.map(l => l.name));
 
-console.log('\n[6] levels.js 与关卡文件同步');
+console.log('\n[6] levels.js 兼容层与关卡包一致');
+/* levels.js 现在只是老 key（classic / sofaSeat…）→ 关卡包的兼容映射，
+ * 不再单独维护一份几何。这里保证映射没写错、返回的是可安全修改的副本。 */
 const LV = require('../levels.js');
 const normLv = lv => JSON.stringify((lv.pieces || []).map(p => [p.id, p.x, p.y, p.ori, p.shape || '', p.cells || null, p.lock ? 1 : 0, p.name]));
+const lvKeys = Object.keys(LV).filter(k => typeof LV[k] === 'function' && k !== 'blank');
+const noPackKey = lvKeys.filter(k => !all.some(l => l.key === k));
+ok(noPackKey.length === 0, 'levels.js 的每个老 key 都能在关卡包里找到', noPackKey);
 const drift = [];
 all.filter(l => l.key && typeof LV[l.key] === 'function').forEach(l => {
   const code = LV[l.key]();
   if (normLv(code) !== normLv(l.level)) drift.push(l.name);
 });
-ok(drift.length === 0, '改过 levels.js 的关要重新导出（node tools/export-builtin.js）', drift.slice(0, 4));
+ok(drift.length === 0, '兼容层返回的布局和关卡包一致', drift.slice(0, 4));
+if (lvKeys.length) {
+  const a = LV[lvKeys[0]](), b = LV[lvKeys[0]]();
+  if (a.pieces && a.pieces.length) a.pieces[0].x = -999;
+  ok(!b.pieces || !b.pieces.length || b.pieces[0].x !== -999, '每次返回新副本（改一盘不会污染关卡包）');
+}
 
 console.log('\n' + (fail === 0 ? 'ALL PASS' : 'FAILED') + '  ' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

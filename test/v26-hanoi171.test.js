@@ -136,8 +136,8 @@ console.log('\n[3] 关卡包与磁盘一致');
   const e = pack && pack.levels.find(l => l.name === NAME);
   ok(!!e, '关卡包里有这一关（按关卡名找，名字从文件读）');
   ok(e && e.meta && e.meta.score === rec.meta.score, '关卡包里的分数同步', e && e.meta && e.meta.score);
-  ok(e && e.solution && e.solution.moves.length === rec.solution.moves.length,
-    '关卡包里带着完整解法（播放器要用）', e && e.solution && e.solution.moves.length);
+  ok(e && e.solution && e.solution.file && e.solution.steps === rec.solution.steps,
+    '关卡包里带解法元信息 + 解法文件引用（播放器按需加载）', e && e.solution);
   ok(e && e.file === hit.file.replace(/^levels\//, ''), 'file 字段与磁盘找出的路径一致', e && e.file);
 }
 

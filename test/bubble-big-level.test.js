@@ -48,7 +48,7 @@ global.window={};require('../levelpacks.js');
 const e=global.window.LEVELPACKS.flatMap(p=>p.levels).find(x=>x.key==='待分类-31'||x.name===rec.name);
 ok(!!e&&e.key==='待分类-31','包内 key 正确',e&&[e.name,e.file,e.key]);
 ok(e&&e.meta&&e.meta.depth===76,'包内步数同步',e&&e.meta&&e.meta.depth);
-ok(e&&e.solution&&e.solution.moves.length===76,'包内带完整解法');
+ok(e&&e.solution&&e.solution.file&&e.solution.steps===76,'包内带解法元信息 + 解法文件引用');
 
 console.log('[4] 页面层：载入');
 (async()=>{

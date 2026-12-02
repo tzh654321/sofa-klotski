@@ -5,7 +5,7 @@
  *   ① 10×10 用同一套 x ≡ 2y (mod 5) 规则铺出 13 块，占 65/100 格，外圈 35 格空；
  *   ② 开局整盘只有 1 步合法走法，c1 一个方向都动不了 —— 完整 BFS 穷尽只有 2 个可达局面，
  *      所以「不删块」是**严格无解**，最少删块数 ≥ 1；
- *   ③ 删掉 (6,3) 的 c7 之后 12 块盘面可解（48 步，引擎逐步校验）⇒ 最少删块数 = 1，已证；
+ *   ③ 删掉 (6,3) 的 c7 之后 12 块盘面可解（**45 步，BFS 最优**，引擎逐步校验）⇒ 最少删块数 = 1，已证；
  *   ④ 对比：「清一条直走廊」要删 6 块（c3/c2/c5/c7/c10/c12），实际只删 1 块 ——
  *      其余 5 块全是自己挪开的。
  */
@@ -107,8 +107,8 @@ console.log('\n[5] 只删了 c7（在 (6,3)）');
 console.log('\n[6] 解法：逐步合法、回放达标');
 {
   const sv = rec.solution;
-  ok(sv && sv.solver === 'beam' && sv.optimal === false, '标明是束搜索给的参考解（未证最短）', sv && sv.solver);
-  ok(sv.moves.length === sv.steps && sv.steps === 48, '48 步', [sv.steps, sv.moves.length]);
+  ok(sv && sv.optimal === true, '标明是 BFS 最优解（12 块盘面能穷尽）', sv && sv.solver);
+  ok(sv.moves.length === sv.steps && sv.steps === 45, '45 步', [sv.steps, sv.moves.length]);
   ok(sv.moves.filter(m => m.t === 'p').length > 0, '解法里有连锁推', sv.moves.filter(m => m.t === 'p').length);
   let st = K.initialState(raw), bad = null;
   const sig = ch => (ch || []).slice().sort((p, q) => p - q).join(',');

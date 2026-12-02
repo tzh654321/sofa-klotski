@@ -1,8 +1,9 @@
 /* 全量回归：并行跑所有测试文件
  *   node test/run-all.js            并行（默认 min(6, 核数-1) 路）
+ *   node test/run-all.js --fast     只跑纯 Node（跳过要 Chrome 的 UI 测试）
  *   node test/run-all.js --serial   串行（定位卡点用）
  *   node test/run-all.js --only v11 只跑名字含 v11 的
- * 每个文件独立进程、独立 Chrome，互不干扰。
+ * 每个文件独立进程、独立 Chrome，互不干扰。没装 Chrome 时自动跳过 UI 测试。
  */
 const { spawn } = require('child_process');
 const fs = require('fs');
@@ -25,9 +26,23 @@ const ONCE = (() => {
 
 const argv = process.argv.slice(2);
 const serial = argv.includes('--serial');
+const fast = argv.includes('--fast');
 const onlyIdx = argv.indexOf('--only');
 const only = onlyIdx >= 0 ? argv[onlyIdx + 1] : null;
-const list = only ? files.filter(f => f.indexOf(only) >= 0) : files;
+let list = only ? files.filter(f => f.indexOf(only) >= 0) : files;
+
+/* UI 测试 = 文件里 require('./cdp')（要开 Chrome）。
+ * --fast 只跑纯 Node；没装 Chrome 时全量也自动跳过 UI，避免几十个文件一起红。 */
+const isUi = f => /require\(['"]\.\/cdp(?:\.js)?['"]\)/.test(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+let uiSkipped = 0;
+const chromeOk = (() => { try { return require('./cdp').available; } catch (e) { return false; } })();
+if (fast || !chromeOk) {
+  uiSkipped = list.filter(isUi).length;
+  list = list.filter(f => !isUi(f));
+}
+if (!chromeOk && !fast) {
+  console.log('未找到 Chrome（可用 CHROME_PATH 指定）→ 跳过 ' + uiSkipped + ' 个 UI 测试，只跑纯 Node。\n');
+}
 
 const SUMMARY = /ALL PASS|FAILED|全部通过|旋转回归通过|Chrome 实际页面旋转动画通过/;
 
@@ -47,9 +62,12 @@ function runOne(f) {
 
 (async () => {
   const t0 = Date.now();
-  const cores = Math.max(2, Math.min(os.cpus().length - 1, 6));
+  // UI 测试每个都要起一个 Chrome，6 路并行时 CPU 抢得太狠，求解类断言会假超时
+  // （v5-ui / v21-shuffle 都栽在这里），所以压到 3 路；纯 Node 的快，多跑几路影响不大。
+  const cores = Math.max(2, Math.min(os.cpus().length - 1, 3));
   const width = serial ? 1 : Math.min(cores, list.length);
   console.log('跑 ' + list.length + ' 个测试文件（' + (serial ? '串行' : width + ' 路并行') + '）…' +
+    (uiSkipped ? '　跳过 ' + uiSkipped + ' 个 UI 测试' : '') +
     (ONCE ? '　另有 ' + ONCE + ' 个一次性内容体检在 test/once/（node test/once/run.js）' : '') + '\n');
 
   const results = new Array(list.length);
@@ -74,7 +92,8 @@ function runOne(f) {
     return n + (m ? +m[1] : 0);
   }, 0);
   console.log('\n总计 ' + ((Date.now() - t0) / 1000).toFixed(1) + 's，' + results.length + ' 个文件，' +
-    totalPass + ' 条断言，' + (bad.length ? bad.length + ' 个文件失败' : '全部通过'));
+    totalPass + ' 条断言，' + (bad.length ? bad.length + ' 个文件失败' : '全部通过') +
+    (uiSkipped ? '（跳过 ' + uiSkipped + ' 个 UI 测试）' : ''));
   if (bad.length) {
     console.log('\n失败文件：');
     for (const r of bad) {

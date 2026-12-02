@@ -192,7 +192,7 @@
    "maxSetup": 5,
    "temptation": 85.37
   },
-  "ms": 835
+  "ms": 687
  },
  "solution": {
   "solver": "bfs-optimal",

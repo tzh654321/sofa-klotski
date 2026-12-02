@@ -22,6 +22,11 @@ const pack = LEVELPACKS.find(p => p.set === '推箱子');
 console.log('[1] 关卡集');
 ok(!!pack, '有「推箱子」关卡集');
 const all = pack ? pack.levels : [];
+// 解法按需加载：主包只有 steps/hands，走法在 solutions/<关卡集>.js —— 测试要把走法接回来
+global.LEVELSOLUTIONS = {};
+const SOL_DIR = path.join(__dirname, '..', 'solutions');
+for (const f of fs.readdirSync(SOL_DIR)) if (f.endsWith('.js')) require(path.join(SOL_DIR, f));
+for (const l of all) if (l.solution && !l.solution.moves && LEVELSOLUTIONS[l.key]) l.solution.moves = LEVELSOLUTIONS[l.key];
 // 9 关社区/移植关（墙=锁定、箱=一次被动、玩家=普通）+ 2 关「四属性」手工关（展览开幕/杂物清理）：
 // 后者用的是 普通→一次被动→被动 可推、普通→被动→一次被动 不可推 的推链规则，不是推箱子移植关，
 // 所以只在前者上套「砖墙/木箱/推箱人 + 一条 goal」那套约定，后者单独一节体检。

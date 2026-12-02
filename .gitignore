@@ -21,6 +21,9 @@ tools/gen/logs/
 levels/_trash/
 *.bak
 *.tmp
+levelpacks.js.tmp-*
+solutions/*.tmp-*
+.tmp/
 *~
 
 # ── 临时调试 / 一次性探针脚本（下划线开头）──
@@ -63,8 +66,13 @@ desktop.ini
 
 # ── 明确保留，勿误加进忽略规则 ──
 #   levelpacks.js            页面直接 <script> 加载的关卡包，虽是构建产物但必须入库
+#   solutions/*.js           按需加载的参考解法（file:// 也要能直接打开，必须入库）
 #   levels/**/*.json         关卡数据（唯一真相）
 #   tools/inbox/*.json|*.js  add-levels / import-hanoi / import-loom 的导入源数据
 #   test/*benchmark.json     p15-pdb-bench.cjs 的测试输入
 #   lab/                     几何 / 物理实验源码
 #   *.test.js / *.test.cjs   回归测试代码
+
+# ── 一次性实验 / 废稿：留在磁盘，不进仓库 ──
+tools/_experiments/
+levels/_lab/不满意*/

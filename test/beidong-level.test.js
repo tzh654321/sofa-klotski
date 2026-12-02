@@ -69,8 +69,8 @@ const e = global.window.LEVELPACKS.flatMap(p => p.levels).find(x => x.name === '
 ok(!!e, '关卡包含本关');
 ok(e && e.file === '28_被动推演.json' && e.key === '待分类-28', '包内 file/key 正确', e && [e.file, e.key]);
 ok(e && e.meta && e.meta.score === rec.meta.score, '包内分数同步', e && e.meta && e.meta.score);
-ok(e && e.solution && e.solution.moves.length === rec.solution.moves.length, '包内带完整解法',
-  e && e.solution && e.solution.moves.length);
+ok(e && e.solution && e.solution.file && e.solution.steps === rec.solution.steps, '包内带解法元信息 + 解法文件引用',
+  e && e.solution);
 
 console.log('[4] 页面层：载入 / 被动块样式');
 (async () => {

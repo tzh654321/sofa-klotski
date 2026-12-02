@@ -1,0 +1,15 @@
+{
+  "name": "sofa-klotski",
+  "version": "1.0.0",
+  "private": true,
+  "description": "沙发华容道：浏览器里玩的滑块解谜",
+  "scripts": {
+    "serve": "node tools/serve.js --port 8765 --open",
+    "build": "node tools/build-levelpacks.js",
+    "test": "node test/run-all.js",
+    "test:fast": "node test/run-all.js --fast"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

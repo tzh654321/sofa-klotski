@@ -468,7 +468,6 @@
  "meta": {
   "score": 47,
   "grade": "中等",
-  "scoringVersion": 3,
   "depth": 136,
   "hands": 1,
   "states": 267510,
@@ -476,8 +475,7 @@
   "waste": 4.13,
   "same": 1.02,
   "estimated": false,
-  "truncated": false,
-  "stopped": false,
+  "scoringVersion": 3,
   "estimate": null,
   "parts": {
    "depth": 30.5,
@@ -499,10 +497,10 @@
    "maxSetup": 1,
    "temptation": 88.36
   },
-  "ms": 1994
+  "ms": 4514
  },
  "solution": {
-  "solver": "bfs",
+  "solver": "bfs-optimal",
   "optimal": true,
   "steps": 136,
   "hands": 1,
