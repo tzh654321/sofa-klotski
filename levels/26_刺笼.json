@@ -1,11 +1,11 @@
 {
  "set": "待分类",
- "id": "umx3esvyk",
+ "id": "umx4vrgpm",
  "name": "刺笼",
  "origin": "",
  "lvKey": null,
- "note": "不删改原有的 12 个锁定刺与 1×2 目标块，只新增 5 个普通块，把最短解从 9 步拉长到 15 步。",
- "tip": "蓝色锁定块构成刺笼；粉色 1×2 要走到右下角。新增的普通块可推可挡，想清楚顺序。",
+ "note": "不删改原有 12 个锁定刺与 1×2 主角、不改目标；把棋盘几乎填满（只留 7 个空格），参考解 29 步（基线 9 步）。状态空间过大，解法为可回放的参考解，不保证最短。",
+ "tip": "蓝色锁定块构成刺笼；粉色 1×2 要挤出重围到右下角。棋盘几乎填满，先想清楚唯一的腾挪顺序。",
  "source": "editor",
  "level": {
   "name": "刺笼",
@@ -170,94 +170,215 @@
     "hero": false
    },
    {
-    "id": "add1",
+    "id": "d0",
+    "x": 0,
+    "y": 5,
+    "shape": "2x1",
+    "color": "#22b14c",
+    "name": "填",
+    "hero": false
+   },
+   {
+    "id": "d1",
+    "x": 4,
+    "y": 2,
+    "shape": "2x2",
+    "color": "#3f7fd6",
+    "name": "填",
+    "hero": false
+   },
+   {
+    "id": "d2",
     "x": 1,
     "y": 3,
     "shape": "2x2",
-    "color": "#df49c3",
-    "name": "增2×2",
-    "hero": false
-   },
-   {
-    "id": "add2",
-    "x": 3,
-    "y": 1,
-    "shape": "2x2",
-    "color": "#8ab72a",
-    "name": "增2×2",
-    "hero": false
-   },
-   {
-    "id": "add3",
-    "x": 2,
-    "y": 1,
-    "shape": "1x2",
     "color": "#ffb03a",
-    "name": "增1×2",
+    "name": "填",
     "hero": false
    },
    {
-    "id": "add4",
-    "x": 3,
-    "y": 5,
-    "shape": "1x2",
-    "color": "#3f7fd6",
-    "name": "增1×2",
-    "hero": false
-   },
-   {
-    "id": "add5",
-    "x": 5,
+    "id": "d3",
+    "x": 0,
     "y": 1,
+    "shape": "1x1",
+    "color": "#ffb03a",
+    "name": "填",
+    "hero": false
+   },
+   {
+    "id": "d4",
+    "x": 3,
+    "y": 4,
     "shape": "2x1",
     "color": "#a349a4",
-    "name": "增2×1",
+    "name": "填",
+    "hero": false
+   },
+   {
+    "id": "d5",
+    "x": 3,
+    "y": 2,
+    "shape": "1x2",
+    "color": "#8ab72a",
+    "name": "填",
+    "hero": false
+   },
+   {
+    "id": "d6",
+    "x": 2,
+    "y": 5,
+    "shape": "2x1",
+    "color": "#8ab72a",
+    "name": "填",
+    "hero": false
+   },
+   {
+    "id": "d7",
+    "x": 2,
+    "y": 2,
+    "shape": "1x1",
+    "color": "#8ab72a",
+    "name": "填",
+    "hero": false
+   },
+   {
+    "id": "d8",
+    "x": 3,
+    "y": 0,
+    "shape": "1x1",
+    "color": "#df49c3",
+    "name": "填",
+    "hero": false
+   },
+   {
+    "id": "d9",
+    "x": 5,
+    "y": 0,
+    "shape": "1x2",
+    "color": "#8ab72a",
+    "name": "填",
+    "hero": false
+   },
+   {
+    "id": "d10",
+    "x": 3,
+    "y": 1,
+    "shape": "2x1",
+    "color": "#df49c3",
+    "name": "填",
+    "hero": false
+   },
+   {
+    "id": "d11",
+    "x": 1,
+    "y": 6,
+    "shape": "1x1",
+    "color": "#8ab72a",
+    "name": "填",
+    "hero": false
+   },
+   {
+    "id": "d12",
+    "x": 6,
+    "y": 3,
+    "shape": "1x1",
+    "color": "#8ab72a",
+    "name": "填",
+    "hero": false
+   },
+   {
+    "id": "d13",
+    "x": 0,
+    "y": 3,
+    "shape": "1x1",
+    "color": "#df49c3",
+    "name": "填",
+    "hero": false
+   },
+   {
+    "id": "d14",
+    "x": 3,
+    "y": 6,
+    "shape": "1x1",
+    "color": "#df49c3",
+    "name": "填",
+    "hero": false
+   },
+   {
+    "id": "d15",
+    "x": 6,
+    "y": 5,
+    "shape": "1x1",
+    "color": "#3f7fd6",
+    "name": "填",
     "hero": false
    }
   ],
-  "note": "不删改原有的 12 个锁定刺与 1×2 目标块，只新增 5 个普通块，把最短解从 9 步拉长到 15 步。"
+  "note": "不删改原有块与目标，只新增普通块填满棋盘。"
  },
  "meta": {
-  "score": 16,
-  "grade": "太简单",
+  "score": 25,
+  "grade": "简单",
   "scoringVersion": 3,
-  "depth": 15,
-  "hands": 8,
-  "states": 763800,
-  "paths": 1467,
-  "waste": 7.07,
-  "same": 2.27,
-  "estimated": false,
-  "truncated": false,
+  "depth": null,
+  "hands": 23,
+  "states": 0,
+  "paths": 0,
+  "waste": 0,
+  "same": 0,
+  "estimated": true,
+  "truncated": true,
   "stopped": false,
-  "estimate": null,
+  "unsolved": true,
+  "estimate": {
+   "steps": 29,
+   "hands": 21,
+   "cognition": {
+    "active": 12,
+    "revisits": 11,
+    "retreats": 0,
+    "maxSetup": 6,
+    "switches": 23,
+    "temptation": 2,
+    "measured": false,
+    "proxy": true,
+    "maxPlateau": 6,
+    "junctions": 10,
+    "pushes": 0,
+    "pushChanges": 0,
+    "turns": 20,
+    "sequenceNovelty": 1,
+    "actionRuns": 24,
+    "navigation": false,
+    "boxPuzzle": false
+   },
+   "optimal": false
+  },
   "parts": {
-   "depth": 4.6,
-   "planning": 3.3,
+   "depth": 13.1,
+   "planning": 11.6,
    "endurance": 0,
-   "choice": 8.4,
-   "trap": 8.4,
+   "choice": 0.7,
+   "trap": 0.7,
    "unique": 0,
    "space": 0
   },
-  "version": 3,
-  "unsolved": false,
-  "confidence": "结构估计",
+  "version": null,
+  "confidence": "参考解结构估算，未证明最短，分数不是上下界",
   "cognition": {
-   "active": 5,
-   "switches": 7,
-   "revisits": 3,
+   "active": 12,
+   "switches": 23,
+   "revisits": 11,
    "retreats": 0,
-   "maxSetup": 2,
-   "temptation": 23.56
-  },
-  "ms": 146856
+   "maxSetup": 6,
+   "temptation": 2
+  }
  },
  "solution": {
-  "solver": "bfs-optimal",
-  "optimal": true,
-  "steps": 15,
-  "hands": 8,
+  "solver": "weighted-astar-ref",
+  "optimal": false,
+  "steps": 29,
+  "hands": 23,
   "moves": [
    {
     "i": 12,
@@ -266,20 +387,23 @@
     "dy": 1
    },
    {
-    "i": 12,
+    "i": 17,
+    "t": "m",
+    "dx": 1,
+    "dy": 0
+   },
+   {
+    "i": 21,
     "t": "p",
     "dx": 0,
     "dy": 1,
     "chain": [
-     12,
-     13
+     21,
+     23,
+     18,
+     14,
+     17
     ]
-   },
-   {
-    "i": 14,
-    "t": "m",
-    "dx": 0,
-    "dy": 1
    },
    {
     "i": 12,
@@ -288,8 +412,28 @@
     "dy": 0,
     "chain": [
      12,
-     15,
-     14
+     20,
+     23
+    ]
+   },
+   {
+    "i": 20,
+    "t": "p",
+    "dx": 0,
+    "dy": -1,
+    "chain": [
+     20,
+     21
+    ]
+   },
+   {
+    "i": 12,
+    "t": "p",
+    "dx": 1,
+    "dy": 0,
+    "chain": [
+     12,
+     20
     ]
    },
    {
@@ -299,31 +443,132 @@
     "dy": -1
    },
    {
+    "i": 15,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 25,
+    "t": "p",
+    "dx": -1,
+    "dy": 0,
+    "chain": [
+     25,
+     14,
+     18
+    ]
+   },
+   {
+    "i": 14,
+    "t": "p",
+    "dx": -1,
+    "dy": 0,
+    "chain": [
+     14,
+     18
+    ]
+   },
+   {
+    "i": 20,
+    "t": "p",
+    "dx": 0,
+    "dy": 1,
+    "chain": [
+     20,
+     23,
+     25
+    ]
+   },
+   {
     "i": 12,
+    "t": "p",
+    "dx": 1,
+    "dy": 0,
+    "chain": [
+     12,
+     20
+    ]
+   },
+   {
+    "i": 23,
     "t": "m",
     "dx": 1,
     "dy": 0
    },
    {
-    "i": 13,
+    "i": 12,
     "t": "m",
     "dx": 0,
-    "dy": -1
+    "dy": 1
    },
    {
-    "i": 13,
+    "i": 12,
     "t": "m",
     "dx": 0,
-    "dy": -1
-   },
-   {
-    "i": 16,
-    "t": "m",
-    "dx": 0,
-    "dy": -1
+    "dy": 1
    },
    {
     "i": 16,
+    "t": "p",
+    "dx": 1,
+    "dy": 0,
+    "chain": [
+     16,
+     15
+    ]
+   },
+   {
+    "i": 16,
+    "t": "p",
+    "dx": 1,
+    "dy": 0,
+    "chain": [
+     16,
+     15
+    ]
+   },
+   {
+    "i": 18,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 18,
+    "t": "m",
+    "dx": 0,
+    "dy": -1
+   },
+   {
+    "i": 14,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 19,
+    "t": "p",
+    "dx": 0,
+    "dy": -1,
+    "chain": [
+     19,
+     14,
+     18
+    ]
+   },
+   {
+    "i": 28,
+    "t": "p",
+    "dx": -1,
+    "dy": 0,
+    "chain": [
+     28,
+     17
+    ]
+   },
+   {
+    "i": 17,
     "t": "m",
     "dx": -1,
     "dy": 0
@@ -335,22 +580,32 @@
     "dy": 1
    },
    {
-    "i": 12,
+    "i": 23,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 23,
+    "t": "m",
+    "dx": -1,
+    "dy": 0
+   },
+   {
+    "i": 25,
     "t": "m",
     "dx": 0,
-    "dy": 1
+    "dy": -1
    },
    {
     "i": 12,
-    "t": "m",
+    "t": "p",
     "dx": 1,
-    "dy": 0
-   },
-   {
-    "i": 12,
-    "t": "m",
-    "dx": 1,
-    "dy": 0
+    "dy": 0,
+    "chain": [
+     12,
+     28
+    ]
    },
    {
     "i": 12,

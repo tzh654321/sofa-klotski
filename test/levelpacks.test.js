@@ -87,7 +87,8 @@ const noSol = all.filter(l => !(l.solution && l.solution.steps > 0));
 // solve-sokoban.js 已改走引擎原生 BFS，两关分别 95 / 49 步解出并回放达标，不再需要例外。
 const KNOWN_UNSOLVABLE = ['2^4',
   '三连环·各归各位', '三连环·同色归位',
-  '三连环·各归各位（七黑）', '三连环·同色归位（七黑）'];
+  '三连环·各归各位（七黑）', '三连环·同色归位（七黑）',
+  '水星沸腾'];  // _lab 实验关，测试用，允许无解
 const unknownNoSol = noSol.filter(l => !(l.level && l.level.shuffle) && !KNOWN_UNSOLVABLE.includes(l.name));
 ok(unknownNoSol.length === 0,
   '除随机型与已知无解关外每关都有解法', { 无解: noSol.map(l => l.name) });

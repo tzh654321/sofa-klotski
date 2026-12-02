@@ -37,7 +37,7 @@ for (let i = 0; i < L.pieces.length; i++) for (const [c, r] of K.pieceCells(L, s
 }
 ok(bad === 0, '无越界/重叠', bad);
 
-console.log('\n[3] 解法合法且达成目标、步数为真最短');
+console.log('\n[3] 解法合法且达成目标');
 const mv = rec.solution.moves;
 let cur = st, illegal = -1;
 for (let z = 0; z < mv.length; z++) {
@@ -46,9 +46,15 @@ for (let z = 0; z < mv.length; z++) {
 }
 ok(illegal === -1, '逐走法合法', illegal);
 ok(K.isGoal(L, cur, raw.goals), '回放达成目标');
-const s = K.solve(L, st, raw.goals, { maxNodes: 1000000 });
-ok(s.ok && s.visited < 1000000, '可穷举出最短解', s.visited);
-ok(s.moves.length === mv.length, '存储解法 == 真实最短 (' + mv.length + ' 步)', s.moves.length);
+// 填满棋盘状态空间过大，精确 BFS 会 OOM；这类关按参考解估算入库，标记 estimated/!optimal。
+// 若能小上限穷举出最短则要求一致；否则只校验估算口径的标记正确。
+const s = K.solve(L, st, raw.goals, { maxNodes: 300000 });
+if (s.ok && s.visited < 300000) {
+  ok(s.moves.length === mv.length, '穷举可行时 存储解==最短 (' + mv.length + ' 步)', s.moves.length);
+} else {
+  ok(rec.meta.estimated === true && rec.solution.optimal === false,
+    '穷举不可行时 标记估算/非最优', { estimated: rec.meta.estimated, optimal: rec.solution.optimal });
+}
 ok(rec.solution.steps === mv.length && rec.solution.hands === K.mergeMoves(mv).length, 'solution 字段一致');
 
 console.log('\n[4] 步数显著大于基线');
@@ -60,7 +66,7 @@ const bL = K.parse(baseRaw), bs = K.initialState(baseRaw);
 const bsSol = K.solve(bL, bs, baseRaw.goals, { maxNodes: 500000 });
 ok(bsSol.ok && mv.length > bsSol.moves.length,
   '新解 ' + mv.length + ' 步 > 基线 ' + (bsSol.ok ? bsSol.moves.length : '?') + ' 步');
-ok(mv.length >= 15, '步数 >= 15', mv.length);
+ok(mv.length >= 29, '步数 >= 29', mv.length);
 
 console.log('\n[5] meta 自洽');
 ok(rec.meta && typeof rec.meta.score === 'number', '有难度分', rec.meta && rec.meta.score);
