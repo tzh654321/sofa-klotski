@@ -8,6 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const K = require('../sofa-klotski.js');
 const { solveHanoi } = require('./solve-hanoi.js');
+const LIO = require('./levelio.js');
 const PK = require('./build-levelpacks.js');
 
 const ROOT = path.join(__dirname, '..');
@@ -71,14 +72,14 @@ function main() {
     meta: {
       score: diff ? diff.score : null, grade: diff ? diff.grade : '不计分',
       depth: sol.steps, hands: sol.hands, states: 243, paths: null,
-      estimated: true, ms: Date.now() - t0
+      estimated: true
     },
     solution: {
       solver: 'hanoi', optimal: false, steps: sol.steps,
       hands: sol.hands, moves: sol.moves
     }
   };
-  fs.writeFileSync(FILE, JSON.stringify(rec, null, 1) + '\n', 'utf8');
+  fs.writeFileSync(FILE, LIO.recText(rec), 'utf8');
   console.log('写入 ' + path.relative(ROOT, FILE));
   const built = PK.writePacks(ROOT);
   console.log('levelpacks.js 重建：' + built.count + ' 关');

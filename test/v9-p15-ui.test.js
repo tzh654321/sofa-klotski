@@ -14,15 +14,15 @@ const ok = (c, m, x) => { c ? (pass++, console.log('  ok  ' + m)) : (fail++, con
   await ev('document.getElementById("btnN15").click()'); await sleep(300);
   ok(await ev('L.w') === 4 && await ev('L.h') === 4, '4×4');
   ok(await ev('raw.pieces.length') === 15, '15 块');
-  const info = JSON.parse(await ev('JSON.stringify(p15info())'));
+  const info = JSON.parse(await ev('JSON.stringify((function(){try{return Puzzle15.detect(L,st,raw.goals)}catch(e){return null}})())'));
   ok(info && info.start.length === 16, 'detect 返回 16 格盘面');
   ok(JSON.stringify(info.goal) === '[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0]', '目标盘面 = 1..15 + 空格');
   ok(info.start.filter(x => x === 0).length === 1, '恰好一个空格');
   await ev('document.getElementById("tabs").querySelector(\'[data-mode="solve"]\').click()'); await sleep(150);
-  ok(await ev('getComputedStyle(document.getElementById("p15Card")).display') !== 'none', '十五子专用面板可见');
+  ok((await ev('document.getElementById("svSolver").textContent')).indexOf('数字华容道') >= 0, '求解面板标出「数字华容道」');
 
   console.log('\n[2] 快速解');
-  await ev('document.getElementById("btnFast").click()');
+  await ev('(function(){const p=document.getElementById("svPick");p.value="p15:fast";p.onchange({target:p});document.getElementById("btnSolve").click();})()');
   await b.waitFor('/^\\d+ 手$/.test(document.getElementById("svSteps").textContent)', 60000, 200);
   const f1 = await txt('#svSteps'), m1 = await txt('#svMsg');
   console.log('     ' + f1 + ' | ' + m1);
@@ -37,10 +37,10 @@ const ok = (c, m, x) => { c ? (pass++, console.log('  ok  ' + m)) : (fail++, con
 
   console.log('\n[4] 最短解（预制局面；深局面允许超预算，但必须说实话）');
   await ev('document.getElementById("btnN15").click()'); await sleep(300);
-  await ev('document.getElementById("btnOpt").click()');
+  await ev('(function(){const p=document.getElementById("svPick");p.value="p15:opt";p.onchange({target:p});document.getElementById("btnSolve").click();})()');
   // 等最短解跑完（PDB 构建 + IDA*；成功写手数，失败写"超限/无解"）
   await b.waitFor('/手|超限|无解/.test(document.getElementById("svSteps").textContent)', 120000, 300);
-  const o1 = await txt('#svSteps'), om = await txt('#p15Msg');
+  const o1 = await txt('#svSteps'), om = await txt('#svMsg');
   console.log('     ' + o1 + ' | ' + om.slice(0, 90));
   if (/^\d+ 手$/.test(o1)) {
     ok(/已证明最短/.test(await txt('#svMsg')), '给出"已证明最短"结论');
@@ -53,7 +53,7 @@ const ok = (c, m, x) => { c ? (pass++, console.log('  ok  ' + m)) : (fail++, con
 
   console.log('\n[5] 分层解（A/B/C 三层）');
   await ev('document.getElementById("btnN15").click()'); await sleep(350);   // 上一段把盘面走完了，重新载入
-  await ev('document.getElementById("btnLayer").click()');
+  await ev('(function(){const p=document.getElementById("svPick");p.value="p15:layer";p.onchange({target:p});document.getElementById("btnSolve").click();})()');
   await b.waitFor('/^\\d+ 手$/.test(document.getElementById("svSteps").textContent)', 60000, 200);
   const l1 = await txt('#svSteps'), lm = await txt('#svMsg');
   console.log('     ' + l1 + ' | ' + lm);
@@ -66,7 +66,7 @@ const ok = (c, m, x) => { c ? (pass++, console.log('  ok  ' + m)) : (fail++, con
   await ev('reset()'); await sleep(400);          // 随机型关卡：复位就是重新出一道题
   const scrambled = await ev('checkWin()');
   ok(scrambled === false, '复位（随机打乱）后未完成');
-  await ev('document.getElementById("btnFast").click()');
+  await ev('(function(){const p=document.getElementById("svPick");p.value="p15:fast";p.onchange({target:p});document.getElementById("btnSolve").click();})()');
   await b.waitFor('/^\\d+ 手$/.test(document.getElementById("svSteps").textContent)', 60000, 200);
   const f2 = await txt('#svSteps');
   console.log('     打乱后快速解 ' + f2);
@@ -88,7 +88,7 @@ const ok = (c, m, x) => { c ? (pass++, console.log('  ok  ' + m)) : (fail++, con
     const after = await ev('JSON.stringify(st)');
     ok(after !== before, '再点复位又换了一道题');
     ok(await ev('checkWin()') === false, '复位后不在终局');
-    ok(await ev('p15info() && true'), '仍是合法的 4×4 盘面');
+    ok(await ev('!!(function(){try{return Puzzle15.detect(L,st,raw.goals)}catch(e){return null}})()'), '仍是合法的 4×4 盘面');
     // 连续复位 5 次应该出 5 个不同局面（300 步打乱，撞车概率可忽略）
     const seen = new Set();
     for (let k = 0; k < 5; k++) { await ev('reset()'); seen.add(await ev('JSON.stringify(st)')); }
@@ -97,8 +97,8 @@ const ok = (c, m, x) => { c ? (pass++, console.log('  ok  ' + m)) : (fail++, con
 
   console.log('\n[7] 非十五子关卡不该出现专用面板');
   await ev('document.getElementById("btnClassic").click()'); await sleep(300);
-  ok(await ev('getComputedStyle(document.getElementById("p15Card")).display') === 'none', '非十五子关隐藏专用面板');
-  ok(await ev('p15info() === null'), 'detect 返回 null');
+  ok((await ev('document.getElementById("svSolver").textContent')).indexOf('数字华容道') < 0, '非十五子关的求解器换成通用 BFS');
+  ok(await ev('!(function(){try{return Puzzle15.detect(L,st,raw.goals)}catch(e){return null}})()'), 'detect 返回 null');
 
   console.log('\n[8] 无 JS 异常');
   ok(b.errors.length === 0, '没有未捕获异常', b.errors.slice(0, 3));

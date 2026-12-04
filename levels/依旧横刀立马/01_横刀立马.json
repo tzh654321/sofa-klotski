@@ -1,0 +1,176 @@
+{
+ "set": "华容之书",
+ "id": "华容之书-01",
+ "name": "横刀立马",
+ "origin": "横刀立马",
+ "lvKey": "classic",
+ "note": "4×5 · 10 块 · 最短 76 步",
+ "source": "华容之书.txt",
+ "tip": "源游戏里的这一局，用我们已有的「横刀立马」顶替（同构成）",
+ "level": {
+  "name": "横刀立马",
+  "w": 4,
+  "h": 5,
+  "pieces": [
+   {
+    "id": "zhang",
+    "x": 0,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x2",
+    "color": "#3f48cc",
+    "name": "张飞"
+   },
+   {
+    "id": "hero",
+    "x": 1,
+    "y": 0,
+    "ori": 0,
+    "shape": "2x2",
+    "color": "#ff7f27",
+    "name": "曹操",
+    "hero": true
+   },
+   {
+    "id": "zhao",
+    "x": 3,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x2",
+    "color": "#3f48cc",
+    "name": "赵云"
+   },
+   {
+    "id": "ma",
+    "x": 0,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x2",
+    "color": "#3f48cc",
+    "name": "马超"
+   },
+   {
+    "id": "guan",
+    "x": 1,
+    "y": 2,
+    "ori": 0,
+    "shape": "2x1",
+    "color": "#00a2e8",
+    "name": "关羽"
+   },
+   {
+    "id": "huang",
+    "x": 3,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x2",
+    "color": "#3f48cc",
+    "name": "黄忠"
+   },
+   {
+    "id": "z1",
+    "x": 1,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#ffaec9",
+    "name": "卒1"
+   },
+   {
+    "id": "z2",
+    "x": 2,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#ffaec9",
+    "name": "卒2"
+   },
+   {
+    "id": "z3",
+    "x": 0,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#ffaec9",
+    "name": "卒3"
+   },
+   {
+    "id": "z4",
+    "x": 3,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#ffaec9",
+    "name": "卒4"
+   }
+  ],
+  "goals": [
+   {
+    "piece": "hero",
+    "label": "底行正中",
+    "cells": [
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      4
+     ]
+    ]
+   }
+  ],
+  "solvers": [
+   "bfs"
+  ],
+  "note": "4×5 · 10 块 · 最短 76 步"
+ },
+ "meta": {
+  "score": 70,
+  "grade": "极难",
+  "depth": 76,
+  "hands": 63,
+  "states": 25955,
+  "paths": 620544,
+  "waste": 5.2,
+  "same": 1.16,
+  "estimated": false,
+  "scoringVersion": 3,
+  "estimate": null,
+  "parts": {
+   "depth": 25.4,
+   "planning": 27.2,
+   "endurance": 0.9,
+   "choice": 16,
+   "trap": 16,
+   "unique": 0,
+   "space": 0
+  },
+  "version": 3,
+  "unsolved": false,
+  "confidence": "结构估计",
+  "cognition": {
+   "active": 10,
+   "switches": 63,
+   "revisits": 54,
+   "retreats": 3,
+   "maxSetup": 28,
+   "temptation": 134.88
+  }
+ },
+ "solution": {
+  "solver": "bfs-optimal",
+  "optimal": true,
+  "steps": 76,
+  "hands": 63,
+  "code": "!61!80!31!52!93!60!51!400!83!72!83!62!41!70!33!70!53!922!71!50!93!603!42!81!72!81!30!011!12!73!823!400!11!92!73!62!73!10!033!82!61!22!533!10!71!61!90!33!82!61!12!511!00!333!52!21!90!43!800!01!31!922!63!10"
+ }
+}

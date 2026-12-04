@@ -40,12 +40,27 @@ function chi(L, state, home) {
   return sum / Math.max(1, n);
 }
 
-const FILES = ['_lab/21_三连环·各归各位.json', '随机型关卡/03_三连环·各归各位.json', '随机型关卡/05_二连环·各归各位.json'];
-const PLATEAU = {
-  '_lab/21_三连环·各归各位.json': 128000,
-  '随机型关卡/03_三连环·各归各位.json': 12000,
-  '随机型关卡/05_二连环·各归各位.json': 4000
+/* 关卡文件可以随便挪/改名：按**关卡名**递归找，不写死目录和编号。
+ * （以前写死 '随机型关卡/03_三连环·各归各位.json'，文件一搬进子文件夹就红） */
+const byName = name => {
+  const walk = d => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      if (e.name === '_trash') continue;
+      const q = path.join(d, e.name);
+      if (e.isDirectory()) { const r = walk(q); if (r) return r; continue; }
+      if (!e.name.endsWith('.json')) continue;
+      try { if (JSON.parse(fs.readFileSync(q, 'utf8')).name === name) return path.relative(ROOT, q).replace(/\\/g, '/'); } catch (err) { }
+    }
+    return null;
+  };
+  return walk(ROOT);
 };
+const NAMES = ['三连环·各归各位', '三连环·各归各位（七黑）', '二连环·各归各位'];
+const PLATEAU_BY_NAME = { '三连环·各归各位': 128000, '三连环·各归各位（七黑）': 12000, '二连环·各归各位': 4000 };
+const FILES = NAMES.map(byName);
+const PLATEAU = {};
+NAMES.forEach((n, k) => { if (FILES[k]) PLATEAU[FILES[k]] = PLATEAU_BY_NAME[n]; });
+FILES.forEach((f, k) => { if (!f) throw new Error('找不到关卡：' + NAMES[k]); });
 
 for (const f of FILES) {
   console.log('\n=== ' + f + ' ===');

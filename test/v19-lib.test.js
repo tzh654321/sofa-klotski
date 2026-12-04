@@ -37,6 +37,7 @@ const { launch, sleep } = require('./cdp.js');
     return true;
   })()`);
   await ev('location.reload()'); await sleep(1300);
+  await ev('expandDirs(true)');                 // 关卡按文件夹分组、默认折叠
   const r2 = JSON.parse(await ev(`JSON.stringify({
     rows: [...document.querySelectorAll('#lvList button')].filter(x=>x.querySelector('.nm').textContent==='万里征途').length,
     one: lib.filter(x=>x.name==='万里征途').map(x=>[x.src, x.meta && x.meta.score]),

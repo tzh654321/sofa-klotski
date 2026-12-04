@@ -1,3 +1,4 @@
+const LIO = require('./levelio.js');
 /* 生成「Y 形滑块」关卡：一根长条 + 末端两撇（两撇之间留一格空），不旋转，四朝向当四种固定形状。
  *
  *   node tools/gen-y-anchor.js --seed 9514 --w 10 --h 11 --pieces 9 --min-len 3 --max-len 6 --dry
@@ -202,7 +203,7 @@ function main() {
     level: lv, meta: null, solution: null
   };
   const dest = path.join(__dirname, '..', 'levels', set, file);
-  fs.writeFileSync(dest, JSON.stringify(rec, null, 1) + '\n', 'utf8');
+  fs.writeFileSync(dest, LIO.recText(rec), 'utf8');
   console.log('\n写入 ' + dest);
   console.log('下一步：node tools/recompute.js --file ' + path.relative(path.join(__dirname, '..'), dest).replace(/\\/g, '/') + ' --cap ' + cap);
   console.log('然后：  node tools/build-levelpacks.js');

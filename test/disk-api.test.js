@@ -5,6 +5,7 @@
  *       非法布局拒绝 / 重名拒绝 / 路径穿越 / 自动重建 levelpacks.js / 并发写串行。
  */
 const fs = require('fs');
+const LIO = require('../tools/levelio.js');   // 解法是压缩串，读盘要 hydrate
 const path = require('path');
 const os = require('os');
 const http = require('http');
@@ -24,7 +25,7 @@ const SET_DIR = LV;
 function putLevel(file, name) {
   const src = fs.readdirSync(path.join(PROJECT, 'levels'))
     .filter(f => f.endsWith('.json') && f[0] !== '_').sort()[0];
-  const rec = JSON.parse(fs.readFileSync(path.join(PROJECT, 'levels', src), 'utf8'));
+  const rec = LIO.read(path.join(PROJECT, 'levels', src));
   rec.set = SET; rec.id = SET + '-' + file.slice(0, 2);
   rec.name = name; rec.lvKey = null; rec.level.name = name;
   rec.solution = { solver: 'test', optimal: true, steps: 3, hands: 2, moves: [] };
@@ -36,10 +37,10 @@ function putLevel(file, name) {
 function manifest(set) {
   const dir = !set || set === SET ? SET_DIR : path.join(LV, set);
   return fs.readdirSync(dir).filter(f => /^\d.*\.json$/.test(f)).sort()
-    .map(f => ({ file: f, name: JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).name }));
+    .map(f => ({ file: f, name: LIO.read(path.join(dir, f)).name }));
 }
 function packsJs() { return fs.readFileSync(path.join(ROOT, 'levelpacks.js'), 'utf8'); }
-function rec(file) { return JSON.parse(fs.readFileSync(path.join(SET_DIR, file), 'utf8')); }
+function rec(file) { return LIO.read(path.join(SET_DIR, file)); }
 function exists(p) { return fs.existsSync(path.join(SET_DIR, p)); }
 
 let BASE, srv;

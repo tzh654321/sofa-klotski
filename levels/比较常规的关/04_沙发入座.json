@@ -1,0 +1,164 @@
+{
+ "set": "待分类",
+ "id": "待分类-04",
+ "name": "沙发入座",
+ "origin": "",
+ "lvKey": "sofaSeat",
+ "note": "5×4 · 9 块 · 最短 21 步",
+ "source": "builtin",
+ "tip": "5×4 · 把沙发搬到底行右端",
+ "level": {
+  "name": "沙发入座",
+  "w": 5,
+  "h": 4,
+  "pieces": [
+   {
+    "id": "sofa",
+    "x": 0,
+    "y": 0,
+    "ori": 0,
+    "shape": "sofa",
+    "color": "#22b14c",
+    "name": "沙发",
+    "hero": true
+   },
+   {
+    "id": "wall",
+    "x": 4,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x2",
+    "color": "#6b6480",
+    "name": "承重墙",
+    "lock": true
+   },
+   {
+    "id": "f3",
+    "x": 3,
+    "y": 2,
+    "ori": 0,
+    "shape": "2x1",
+    "color": "#00a2e8",
+    "name": "茶几"
+   },
+   {
+    "id": "f4",
+    "x": 2,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x2",
+    "color": "#b97a57",
+    "name": "木箱"
+   },
+   {
+    "id": "f5",
+    "x": 0,
+    "y": 3,
+    "ori": 0,
+    "shape": "2x1",
+    "color": "#ffaec9",
+    "name": "石墩"
+   },
+   {
+    "id": "f6",
+    "x": 2,
+    "y": 3,
+    "ori": 0,
+    "shape": "2x1",
+    "color": "#3f48cc",
+    "name": "坐垫"
+   },
+   {
+    "id": "f7",
+    "x": 4,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#fff200",
+    "name": "台灯"
+   },
+   {
+    "id": "f8",
+    "x": 3,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x2",
+    "color": "#a349a4",
+    "name": "花架"
+   },
+   {
+    "id": "f9",
+    "x": 1,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#8ab72a",
+    "name": "鞋柜"
+   }
+  ],
+  "goals": [
+   {
+    "piece": "sofa",
+    "label": "底行右端横放",
+    "cells": [
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ]
+    ]
+   }
+  ],
+  "solvers": [
+   "bfs"
+  ],
+  "note": "5×4 · 9 块 · 最短 21 步"
+ },
+ "meta": {
+  "score": 35,
+  "grade": "简单",
+  "depth": 21,
+  "hands": 17,
+  "states": 64061,
+  "paths": 348,
+  "waste": 5.48,
+  "same": 1.48,
+  "estimated": false,
+  "scoringVersion": 3,
+  "estimate": null,
+  "parts": {
+   "depth": 11.1,
+   "planning": 11.1,
+   "endurance": 0,
+   "choice": 12.7,
+   "trap": 12.7,
+   "unique": 0,
+   "space": 0
+  },
+  "version": 3,
+  "unsolved": false,
+  "confidence": "结构估计",
+  "cognition": {
+   "active": 8,
+   "switches": 16,
+   "revisits": 9,
+   "retreats": 0,
+   "maxSetup": 8,
+   "temptation": 34.69
+  }
+ },
+ "solution": {
+  "solver": "bfs-optimal",
+  "optimal": true,
+  "steps": 21,
+  "hands": 17,
+  "code": "!22!63!40!01!62!72!53!400!31!71!8000!23!0#103_________________________________________________________________3_________________________________________________________________6!52!62!43!000"
+ }
+}

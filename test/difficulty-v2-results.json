@@ -1,8 +1,8 @@
 [
   {
     "name": "classic",
-    "old": 67,
-    "score": 86,
+    "old": 70,
+    "score": 70,
     "depth": 76,
     "hands": 63,
     "states": 25955,
@@ -16,13 +16,21 @@
       "maxSetup": 28,
       "decisions": 69,
       "temptation": 134.88044787374955,
-      "measured": true
+      "measured": true,
+      "junctions": 8,
+      "pushes": 0,
+      "pushChanges": 0,
+      "turns": 63,
+      "sequenceNovelty": 1,
+      "actionRuns": 66,
+      "navigation": false,
+      "boxPuzzle": false
     }
   },
   {
     "name": "yinQingYuanQue",
-    "old": 41,
-    "score": 65,
+    "old": 52,
+    "score": 52,
     "depth": 40,
     "hands": 35,
     "states": 10988,
@@ -36,13 +44,21 @@
       "maxSetup": 11,
       "decisions": 30,
       "temptation": 38.341478103541235,
-      "measured": true
+      "measured": true,
+      "junctions": 12.92481250360578,
+      "pushes": 0,
+      "pushChanges": 0,
+      "turns": 34,
+      "sequenceNovelty": 1,
+      "actionRuns": 35,
+      "navigation": false,
+      "boxPuzzle": false
     }
   },
   {
     "name": "lockedGate",
-    "old": 47,
-    "score": 68,
+    "old": 54,
+    "score": 54,
     "depth": 39,
     "hands": 34,
     "states": 26745,
@@ -56,13 +72,21 @@
       "maxSetup": 13,
       "decisions": 38,
       "temptation": 62.99911762592831,
-      "measured": true
+      "measured": true,
+      "junctions": 8,
+      "pushes": 0,
+      "pushChanges": 0,
+      "turns": 32,
+      "sequenceNovelty": 1,
+      "actionRuns": 35,
+      "navigation": false,
+      "boxPuzzle": false
     }
   },
   {
     "name": "ambush",
-    "old": 84,
-    "score": 92,
+    "old": 75,
+    "score": 75,
     "depth": 114,
     "hands": 100,
     "states": 81340,
@@ -76,7 +100,15 @@
       "maxSetup": 10,
       "decisions": 110,
       "temptation": 185.34269835553576,
-      "measured": true
+      "measured": true,
+      "junctions": 23,
+      "pushes": 0,
+      "pushChanges": 0,
+      "turns": 97,
+      "sequenceNovelty": 1,
+      "actionRuns": 101,
+      "navigation": false,
+      "boxPuzzle": false
     }
   }
 ]

@@ -8,6 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 const F = require('./bubble-forge.js');
+const LIO = require('./levelio.js');
 
 const argv = process.argv.slice(2);
 const argOf = k => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : null; };
@@ -41,7 +42,7 @@ lv.pieces.forEach((p, i) => {
 lv.goals.forEach(g => { g.piece = 'b' + spec.goal.piece; });
 rec.level = lv;
 
-fs.writeFileSync(file, JSON.stringify(rec, null, 1) + '\n', 'utf8');
+fs.writeFileSync(file, LIO.recText(rec), 'utf8');
 console.log('写入 ' + file);
 console.log(F.ascii(lv));
 console.log(`块 ${lv.pieces.length} 格 ${lv.pieces.reduce((a, p) => a + p.cells.length, 0)} 盘 ${lv.w}×${lv.h}`);

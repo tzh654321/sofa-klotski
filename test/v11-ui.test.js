@@ -129,8 +129,10 @@ const HELPERS = [
   ok(custom.cells.some(q => q.arc && q.arc.length === 2), '四分之一圆格带 arc 圆心', custom.cells);
   const comps = await ev('K.components(raw.pieces[raw.pieces.length-1].cells.map(q=>[q.c,q.r])).length');
   ok(comps === 3, '三块互不相邻（3 个连通分量）', comps);
-  const links = await ev('document.querySelectorAll(\'#board [data-part="link"]\').length');
-  ok(links >= 3, '棋盘上画出了滑块色的重心连线与端点', links);
+  // 连线画法：每段只认一个锚点（格角），整条折线首尾相接（共角时退化成一个小圆点）
+  const linkPaths = await ev('document.querySelectorAll(\'#board path[data-part="link"]\').length');
+  const linkDots = await ev('document.querySelectorAll(\'#board circle[data-part="link"]\').length');
+  ok(linkPaths + linkDots >= 1, '棋盘上画出了多分量块的连线标记', { linkPaths, linkDots });
   await b.shot(path.join(__dirname, '..', 'shots', 'v11-custom.png'));
 
   console.log('\n[5] 锁定：试玩/求解都不许动，且有视觉表现');
@@ -173,6 +175,8 @@ const HELPERS = [
     '给出分项构成（操作长度/调度/选择干扰）', df.msg);
 
   console.log('\n[7] 关卡库：设计关与分数');
+  // 关卡按子文件夹分组、默认折叠 —— 先把文件夹全展开，否则列表里只有顶层条目
+  await ev('expandDirs(true)');
   const lvs = JSON.parse(await ev('JSON.stringify([...document.querySelectorAll("#lvList button")].map(b=>b.textContent.trim()))'));
   console.log('     ' + JSON.stringify(lvs));
   for (const nm of ['阴晴圆缺', '锁门', '重门叠锁', '家具城', '沙发入座', '横刀弯马', '上下交汇'])

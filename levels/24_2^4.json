@@ -4,7 +4,7 @@
  "name": "2^4",
  "origin": "",
  "lvKey": null,
- "note": "编辑器里新建的关",
+ "note": "4×4 上 4 个 2×2，只有 2 个朝向",
  "tip": "编辑器里新建的关",
  "source": "editor",
  "level": {
@@ -1048,7 +1048,10 @@
     "rot": false
    }
   ],
-  "note": "编辑器里新建的关"
+  "note": "4×4 上 4 个 2×2，只有 2 个朝向",
+  "solvers": [
+   "bfs"
+  ]
  },
  "meta": {
   "score": 48,
@@ -1083,8 +1086,7 @@
    "retreats": 0,
    "maxSetup": 1,
    "temptation": 127.7
-  },
-  "ms": 136
+  }
  },
  "solution": null
 }

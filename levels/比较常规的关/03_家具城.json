@@ -1,0 +1,199 @@
+{
+ "set": "待分类",
+ "id": "待分类-03",
+ "name": "家具城",
+ "origin": "",
+ "lvKey": "furnitureMall",
+ "note": "沙发要绕开家具",
+ "source": "builtin",
+ "tip": "5×5 · 两块各自归位",
+ "level": {
+  "name": "家具城",
+  "w": 5,
+  "h": 5,
+  "pieces": [
+   {
+    "id": "hero",
+    "x": 0,
+    "y": 3,
+    "ori": 0,
+    "shape": "2x2",
+    "color": "#ff7f27",
+    "name": "大柜",
+    "hero": true
+   },
+   {
+    "id": "bar",
+    "x": 3,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x2",
+    "color": "#00a2e8",
+    "name": "立柜"
+   },
+   {
+    "id": "f3",
+    "x": 1,
+    "y": 1,
+    "ori": 0,
+    "shape": "2x2",
+    "color": "#8ab72a",
+    "name": "方几"
+   },
+   {
+    "id": "f4",
+    "x": 2,
+    "y": 3,
+    "ori": 0,
+    "shape": "2x1",
+    "color": "#b97a57",
+    "name": "木箱"
+   },
+   {
+    "id": "f5",
+    "x": 1,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#ffaec9",
+    "name": "石墩"
+   },
+   {
+    "id": "f6",
+    "x": 3,
+    "y": 0,
+    "ori": 0,
+    "shape": "2x1",
+    "color": "#3f48cc",
+    "name": "坐垫"
+   },
+   {
+    "id": "f7",
+    "x": 4,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x2",
+    "color": "#22b14c",
+    "name": "台灯"
+   },
+   {
+    "id": "f8",
+    "x": 2,
+    "y": 4,
+    "ori": 0,
+    "shape": "2x1",
+    "color": "#a349a4",
+    "name": "花架"
+   },
+   {
+    "id": "f9",
+    "x": 0,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x2",
+    "color": "#7ddc9a",
+    "name": "鞋柜"
+   },
+   {
+    "id": "f10",
+    "x": 4,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#fff200",
+    "name": "书柜"
+   },
+   {
+    "id": "f11",
+    "x": 4,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#ed1c24",
+    "name": "凳子"
+   }
+  ],
+  "goals": [
+   {
+    "piece": "hero",
+    "label": "左上角",
+    "cells": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "piece": "bar",
+    "label": "右下角",
+    "cells": [
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ]
+    ]
+   }
+  ],
+  "solvers": [
+   "bfs"
+  ],
+  "note": "沙发要绕开家具"
+ },
+ "meta": {
+  "score": 75,
+  "grade": "极难",
+  "depth": 109,
+  "hands": 96,
+  "states": 8932,
+  "paths": 3840,
+  "waste": 4.11,
+  "same": 1.12,
+  "estimated": false,
+  "scoringVersion": 3,
+  "estimate": null,
+  "parts": {
+   "depth": 29.1,
+   "planning": 28.9,
+   "endurance": 1.1,
+   "choice": 16,
+   "trap": 16,
+   "unique": 0,
+   "space": 0
+  },
+  "version": 3,
+  "unsolved": false,
+  "confidence": "结构估计",
+  "cognition": {
+   "active": 11,
+   "switches": 96,
+   "revisits": 86,
+   "retreats": 9,
+   "maxSetup": 11,
+   "temptation": 174.63
+  }
+ },
+ "solution": {
+  "solver": "bfs-optimal",
+  "optimal": true,
+  "steps": 109,
+  "hands": 96,
+  "code": "!522!13!92!A1!50!93!A2!11!50!23!A2!91!12!633!00!41!81!92!A3!92!21!40!83!A0!83!32!61!72!61!80!91!A2!03!722!41!90!73!322!41!12!633!20!81!901!522!23!300!A1!12!A0!93!A0!73!422!11!61!90!43!A0!43!22!91!A0!13!A1!92!A1!50!43!92!81!50!03!92!41!A2!11!50!83!12!633!20!A1!90!41!90!33!A2!41!22!611!70!93!70!43!62!111"
+ }
+}

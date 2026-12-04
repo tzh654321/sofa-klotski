@@ -5,6 +5,7 @@
  * 同时验证 file:// 打开时仍走旧的 localStorage 模式（零回归）。
  */
 const fs = require('fs');
+const LIO = require('../tools/levelio.js');   // 解法是压缩串，读盘要 hydrate
 const path = require('path');
 const os = require('os');
 const { createServer } = require('../tools/serve.js');
@@ -25,14 +26,14 @@ const SHOTS = path.join(PROJECT, 'shots');
 function fixture(file, name) {
   const src = fs.readdirSync(path.join(PROJECT, 'levels'))
     .filter(f => f.endsWith('.json') && f[0] !== '_').sort()[0];
-  const rec = JSON.parse(fs.readFileSync(path.join(PROJECT, 'levels', src), 'utf8'));
+  const rec = LIO.read(path.join(PROJECT, 'levels', src));
   rec.set = SET; rec.id = SET + '-' + file.slice(0, 2);
   rec.name = name; rec.lvKey = null; rec.level.name = name;
   rec.solution = { solver: 'test', optimal: true, steps: 3, hands: 2, moves: [] };
   rec.meta = { score: 41, grade: '中等', depth: 3, hands: 2, states: 10, paths: 2 };
   fs.writeFileSync(path.join(DIR, file), JSON.stringify(rec, null, 1) + '\n', 'utf8');
 }
-function readJSON(p) { return JSON.parse(fs.readFileSync(p, 'utf8')); }
+function readJSON(p) { return LIO.read(p); }
 function waitDisk(fn, ms) {
   const t0 = Date.now();
   return new Promise(resolve => {

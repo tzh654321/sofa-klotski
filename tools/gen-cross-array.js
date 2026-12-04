@@ -45,6 +45,7 @@ const path = require('path');
 const K = require('../sofa-klotski.js');
 const SH = require('../shapes.js');
 const E = require('./cross-engine.js');
+const LIO = require('./levelio.js');
 
 const { W, H, CELLS } = E;
 const SRC = path.join(__dirname, '..', '..', '待处理', '十字阵.txt');
@@ -189,7 +190,7 @@ function build(src, del, sol) {
     meta: null,
     solution: { solver: 'beam', optimal: false, steps: sol.moves.length, hands: 0, moves: sol.moves }
   };
-  fs.writeFileSync(OUT, JSON.stringify(rec, null, 1) + '\n', 'utf8');
+  fs.writeFileSync(OUT, LIO.recText(rec), 'utf8');
   return rec;
 }
 
@@ -198,7 +199,7 @@ function scoreFile() {
   const { execFileSync } = require('child_process');
   execFileSync(process.execPath, [path.join(__dirname, 'score-solution.js'), OUT], { stdio: 'inherit' });
   const rec = JSON.parse(fs.readFileSync(OUT, 'utf8'));
-  fs.writeFileSync(OUT, JSON.stringify(rec, null, 1) + '\n', 'utf8');
+  fs.writeFileSync(OUT, LIO.recText(rec), 'utf8');
   return rec;
 }
 

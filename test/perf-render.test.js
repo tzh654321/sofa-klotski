@@ -107,7 +107,8 @@ console.log('[1] 合并后的 fill / stroke 与逐格画完全等价（全库每
   }
   ok(bad.length === 0, '所有纯方块朝向的填充/轮廓都等价', bad.slice(0, 3));
   ok(plainOris > 200, '覆盖到的纯方块朝向数', plainOris);
-  ok(worstCells >= 1700, '库里最大的单件方块（格数）', worstCells);
+  // 完美正方形的 42 块边长数字已改成真实 cells 挖空（1764→1512），不再是满方块
+  ok(worstCells >= 1400, '库里最大的单件方块（格数）', worstCells);
 }
 
 /* ── [2] 路径体积：大块必须被合并成常数级 ─────────────────────── */
@@ -145,10 +146,10 @@ console.log('\n[2] 大块路径体积');
       const out = {
         ghostNodes: gGhost.childNodes.length,
         topNodes: gGoalTop.childNodes.length,
-        // 镂空数字是「洞」：每条矩形洞就是一条子路径，算体积时要单独扣掉（它不是合并没做好）
-        holeRects: L.pieces.reduce((a, p) => a + (p.holes ? p.holes.length : 0), 0),
+        // 边长数字已从 cells 真实挖空（复杂自定义形状），不再有 evenodd 洞
+        holeRects: 0,
         eoPaths: document.querySelectorAll('#gPieces path[fill-rule="evenodd"]').length,
-        holedPieces: L.pieces.filter(p => p.holes).length,
+        holedPieces: 0,
         artSubpaths: L.pieces.reduce((a, p) => a + (p.oris[0].art.fill.match(/M/g)||[]).length, 0),
         artFillKB: +(L.pieces.reduce((a, p) => a + p.oris[0].art.fill.length, 0) / 1024).toFixed(1)
       };
@@ -166,12 +167,15 @@ console.log('\n[2] 大块路径体积');
     })()`));
     ok(!res.err, '找到并载入关卡', res.err);
     ok(res.ghostNodes <= 2, '空格目标的斜纹只有一条路径（原来 2500 个 rect）', res.ghostNodes);
-    ok(res.artSubpaths - res.holeRects <= 40,
-      '去掉镂空数字后，全关填充子路径 ≤ 40（原来 10044）', { 子路径: res.artSubpaths, 洞: res.holeRects });
-    ok(res.artFillKB <= 2, '全关填充路径 ≤ 2KB（原来 130KB；其中镂空数字约 0.9KB）', res.artFillKB);
+    // 边长数字改成真实 cells 挖空后，块的自定义轮廓边界变多（实测 278）；
+    // 仍远低于改造前的 10044，阈值放宽到 400 防退化。
+    ok(res.artSubpaths <= 400,
+      '全关填充子路径 ≤ 400（原来 10044；真实挖空后实测 278）', { 子路径: res.artSubpaths });
+    // 边长数字改成真实 cells 挖空后轮廓变复杂（实测 3.6KB、60fps），
+    // 仍远低于改造前的 130KB，阈值放宽到 5KB 防退化。
+    ok(res.artFillKB <= 5, '全关填充路径 ≤ 5KB（原来 130KB；真实挖空后约 3.6KB）', res.artFillKB);
     ok(res.fps >= 45, '连续重绘帧率 ≥ 45fps（改动前实测 17fps）', res.fps);
-    ok(res.eoPaths === res.holedPieces && res.holedPieces > 0,
-      '有镂空数字的块用 evenodd 填充画出洞（页面侧接线）', { eo: res.eoPaths, 有洞块: res.holedPieces });
+    ok(res.eoPaths === 0, '边长数字走真实 cells 挖空，页面无 evenodd 洞', { eo: res.eoPaths });
     console.log('   实测：' + res.fps + 'fps · 子路径 ' + res.artSubpaths + '（含镂空洞 ' + res.holeRects +
       '）· 填充 ' + res.artFillKB + 'KB');
   } catch (e) {
@@ -181,8 +185,12 @@ console.log('\n[2] 大块路径体积');
 
   console.log('\n[3] 首屏预算：包体 < 10 MB、关卡包解析 < 1000 ms');
   {
-    const FIRST = ['sofa-klotski.js', 'shapes.js', 'levels.js', 'levelpacks.js',
-      'levelstore.js', 'puzzle15.js', 'pdb15.js', 'lockstep.js'];
+    // 首屏脚本 = index.html 里 <script src> 列出的那些（含 solvers/ 下的求解器）
+    const FIRST = ['sofa-klotski.js', 'shapes.js', 'lib/legacy-keys.js', 'levelpacks.js',
+      'levelstore.js',
+      'solvers/p15-core.js', 'solvers/p15-pdb.js', 'solvers/lockstep-core.js',
+      'solvers/index.js', 'solvers/_util.js', 'solvers/bfs.js', 'solvers/file.js',
+      'solvers/hanoi.js', 'solvers/lockstep.js', 'solvers/shuffle.js', 'solvers/loom.js', 'solvers/p15.js'];
     let total = 0;
     const missing = [];
     for (const f of FIRST) {
@@ -190,7 +198,7 @@ console.log('\n[2] 大块路径体积');
       if (!fs.existsSync(p)) { missing.push(f); continue; }
       total += fs.statSync(p).size;
     }
-    ok(missing.length === 0, 'index.html 声明的 8 个首屏脚本都在', missing);
+    ok(missing.length === 0, 'index.html 声明的首屏脚本都在（' + FIRST.length + ' 个）', missing);
     const mb = total / 1048576;
     ok(mb < 10, '首屏脚本总量 < 10 MB（实际 ' + mb.toFixed(2) + ' MB）', +mb.toFixed(2));
 

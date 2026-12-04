@@ -185,7 +185,9 @@ const ok = (c, m, x) => {
   console.log('     ' + rows.join(' | '));
   ok(rows.length >= 6, '列出全部关卡', rows.length);
   ok(rows.filter(s => /\d+ 分/.test(s)).length >= 4, '设计关都带难度分', rows);
-  ok(rows.some(s => s.indexOf('锁门') === 0), '包含锁定关');
+  // 关卡库被重新归过类（关会挪进子文件夹，列表里折成「▸ 文件夹」），所以按**内容**认：
+  // 库里至少要有一关带 lock 块
+  ok(await ev('lib.some(e=>((e.level||{}).pieces||[]).some(p=>p.lock))'), '包含锁定关');
 
   console.log('\n[7] 无异常');
   ok(b.errors.length === 0, '没有未捕获异常', b.errors.slice(0, 3));

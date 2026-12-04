@@ -4,7 +4,7 @@
  "name": "镜在眼前",
  "origin": "近在眼前",
  "lvKey": null,
- "note": "用户存档「近在眼前」",
+ "note": "4×4 · 5 块 · 最短 3 步",
  "source": "inbox",
  "level": {
   "name": "镜在眼前",
@@ -107,7 +107,11 @@
     "color": "#80d8d0ff",
     "name": "凹透镜"
    }
-  ]
+  ],
+  "solvers": [
+   "bfs"
+  ],
+  "note": "4×4 · 5 块 · 最短 3 步"
  },
  "meta": {
   "score": 0,
@@ -140,37 +144,13 @@
    "retreats": 0,
    "maxSetup": 0,
    "temptation": 0
-  },
-  "ms": 121
+  }
  },
  "solution": {
   "solver": "bfs-optimal",
   "optimal": true,
   "steps": 3,
   "hands": 2,
-  "moves": [
-   {
-    "i": 0,
-    "t": "m",
-    "dx": 0,
-    "dy": 1
-   },
-   {
-    "i": 0,
-    "t": "p",
-    "dx": 1,
-    "dy": 0,
-    "chain": [
-     0,
-     2
-    ]
-   },
-   {
-    "i": 2,
-    "t": "m",
-    "dx": 0,
-    "dy": 1
-   }
-  ]
+  "code": "!010!21"
  }
 }

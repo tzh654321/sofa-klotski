@@ -1,0 +1,188 @@
+{
+ "set": "待分类",
+ "id": "待分类-30",
+ "lvKey": "待分类-30",
+ "name": "借大力（临时名称）",
+ "origin": "4×5 小盘，只用普通块与被动块；被动块自己动不了，只能被普通块顶动",
+ "tip": "4×5 · 11 块（2 块被动）· 把蓝色 2×1 推到左下角 · 最优 184 步",
+ "note": "4×5 · 11 块 · 最短 184 步",
+ "source": null,
+ "level": {
+  "name": "借大力（临时名称）",
+  "w": 4,
+  "h": 5,
+  "note": "4×5 · 11 块 · 最短 184 步",
+  "goals": [
+   {
+    "piece": "p5",
+    "cells": [
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      4
+     ]
+    ]
+   }
+  ],
+  "pieces": [
+   {
+    "id": "p0",
+    "x": 1,
+    "y": 2,
+    "ori": 0,
+    "shape": "2x2",
+    "color": "#d9a441",
+    "name": "",
+    "hero": false
+   },
+   {
+    "id": "p1",
+    "x": 0,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#d9a441",
+    "name": "",
+    "hero": false
+   },
+   {
+    "id": "p2",
+    "x": 1,
+    "y": 0,
+    "ori": 0,
+    "shape": "2x1",
+    "color": "#d9a441",
+    "name": "",
+    "hero": false
+   },
+   {
+    "id": "p3",
+    "x": 1,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#d9a441",
+    "name": "",
+    "hero": false
+   },
+   {
+    "id": "p4",
+    "x": 0,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x2",
+    "color": "#d9a441",
+    "name": "",
+    "hero": false
+   },
+   {
+    "id": "p5",
+    "x": 2,
+    "y": 1,
+    "ori": 0,
+    "shape": "2x1",
+    "color": "#2f80ed",
+    "name": "目标",
+    "hero": true
+   },
+   {
+    "id": "p6",
+    "x": 2,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#8a7fd0",
+    "name": "",
+    "hero": false,
+    "chainOnly": true
+   },
+   {
+    "id": "p7",
+    "x": 3,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x2",
+    "color": "#d9a441",
+    "name": "",
+    "hero": false
+   },
+   {
+    "id": "p8",
+    "x": 0,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#8a7fd0",
+    "name": "",
+    "hero": false,
+    "chainOnly": true
+   },
+   {
+    "id": "p9",
+    "x": 3,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#d9a441",
+    "name": "",
+    "hero": false
+   },
+   {
+    "id": "p10",
+    "x": 1,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#d9a441",
+    "name": "",
+    "hero": false
+   }
+  ],
+  "solvers": [
+   "bfs"
+  ]
+ },
+ "meta": {
+  "score": 82,
+  "grade": "极难",
+  "depth": 184,
+  "hands": 149,
+  "states": 67380,
+  "paths": 618098688,
+  "waste": 5.53,
+  "same": 1.18,
+  "estimated": false,
+  "scoringVersion": 3,
+  "estimate": null,
+  "parts": {
+   "depth": 31.2,
+   "planning": 30,
+   "endurance": 4.5,
+   "choice": 16,
+   "trap": 16,
+   "unique": 0,
+   "space": 0
+  },
+  "version": 3,
+  "unsolved": false,
+  "confidence": "结构估计",
+  "cognition": {
+   "active": 9,
+   "switches": 148,
+   "revisits": 140,
+   "retreats": 8,
+   "maxSetup": 19,
+   "temptation": 276.5
+  }
+ },
+ "solution": {
+  "solver": "bfs-optimal",
+  "optimal": true,
+  "steps": 184,
+  "hands": 149,
+  "code": "!22!53!300!A3!920!A0!01!32!93!10!213!322!13!92!71!A2!71!30!21!522!A3!30!13!72!91!10!31!10!73!A3!402!A11!12!01!500!43!73!32!A2!11!32!51!200!13!A0!41!32!71!222!03!10!A30!711!30!21!73!32!73!A2!71!30!43!92!51!200!73!32!73!40!311!72!433!02!13!A0!93!A022!01!300!41!22!71!22!13!70!A33!02!411!A0!21!52!33!12!33!70!433!92!41!20!71!20!51!322!73!930!411!50!A0!031!A22!31!10!30!11!222!33!10!73!A03!522!43!71!30!43!92!11!32!73!40!311!72!433!50!31!50!03!92!112!32!41!71!200!03!522!330!90!13!90!01"
+ }
+}

@@ -5,6 +5,8 @@
  * 给出的解能被引擎逐条接受、真的把 5 个箱子推到 5 个亮点，且一次只推一个。
  */
 const fs = require('fs');
+const FIND = require('./_find.js');      // 关卡文件可以随便搬/改名，按名字找
+const LIO = require('../tools/levelio.js');   // 解法是压缩串，读盘要 hydrate
 const os = require('os');
 const path = require('path');
 const K = require('../sofa-klotski.js');
@@ -17,7 +19,9 @@ const ok = (c, m, x) => {
     : (fail++, console.log('  FAIL  ' + m + (x !== undefined ? ' -> ' + JSON.stringify(x) : '')));
 };
 
-const src = path.join(__dirname, '..', 'levels', '推箱子', '06_仓库番6.json');
+const SRC0 = FIND.byName('仓库番 6');
+if (!SRC0) { console.log('跳过：找不到「仓库番 6」'); process.exit(0); }
+const src = SRC0.file;
 const tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'sofa-soko-')), 'room6.json');
 fs.copyFileSync(src, tmp);
 
@@ -28,7 +32,7 @@ ok(r.steps > 0 && r.pushes > 0, '有步数也有推箱次数', r);
 ok(r.visited < 20000, '状态数远小于通用 BFS 的百万级', r.visited);
 
 console.log('\n[2] 写回的解法能被引擎逐条接受并达成目标');
-const rec = JSON.parse(fs.readFileSync(tmp, 'utf8'));
+const rec = LIO.read(tmp);
 ok(rec.solution.solver === 'sokoban-push-astar' && rec.solution.optimal === false,
   '标了求解器与「非最优」', rec.solution.solver);
 ok(rec.solution.steps === rec.solution.moves.length, 'steps 与 moves 长度一致',

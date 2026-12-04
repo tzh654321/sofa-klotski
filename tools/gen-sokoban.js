@@ -19,6 +19,7 @@ const fs = require('fs');
 const path = require('path');
 const K = require('../sofa-klotski.js');
 const PK = require('./build-levelpacks.js');
+const LIO = require('./levelio.js');
 const SO = require('./solve-sokoban.js');
 
 const ROOT = path.join(__dirname, '..');
@@ -175,11 +176,10 @@ function main() {
     const meta = diff ? {
       score: diff.score, grade: diff.grade,
       depth: ana.depth, hands, states: ana.states, paths: ana.paths,
-      estimated: !!diff.estimated || !!ana.truncated,
-      ms: Date.now() - t0
+      estimated: !!diff.estimated || !!ana.truncated
     } : {
       score: null, grade: '不计分', depth: ana.depth, hands,
-      states: ana.states, paths: ana.paths, estimated: true, ms: Date.now() - t0
+      states: ana.states, paths: ana.paths, estimated: true
     };
     const rec = {
       set: SET, id: '仓库番-' + num, name: lv.name,
@@ -192,7 +192,7 @@ function main() {
         hands, moves: sol.moves
       }
     };
-    fs.writeFileSync(path.join(DIR, file), JSON.stringify(rec, null, 1) + '\n', 'utf8');
+    fs.writeFileSync(path.join(DIR, file), LIO.recText(rec), 'utf8');
     console.log('ROOM ' + spec.room + '  ' + lv.w + '×' + lv.h +
       '  墙/箱/人 ' + L.pieces.length + ' 块  ' + sol.moves.length + ' 步 / ' + hands + ' 手  ' +
       ana.states + ' 态  ' + (diff ? diff.score + ' 分 ' + diff.grade : '不计分') +

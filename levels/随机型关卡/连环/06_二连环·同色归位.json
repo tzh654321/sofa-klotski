@@ -1,0 +1,778 @@
+{
+ "set": "随机型关卡",
+ "id": "随机型关卡-06",
+ "lvKey": "随机型关卡-06",
+ "name": "二连环·同色归位",
+ "origin": "7×7 两环错位穿插，5 块黑墙",
+ "note": "7×7 · 单空位连环 34 块",
+ "tip": "7×7 两环 · 29 块 · 只要求颜色归位",
+ "source": null,
+ "level": {
+  "name": "二连环·同色归位",
+  "w": 7,
+  "h": 7,
+  "goals": [
+   {
+    "pieces": [
+     "u23",
+     "u35",
+     "u36",
+     "u37",
+     "u38",
+     "u43",
+     "u46",
+     "u48",
+     "u49",
+     "u50",
+     "u51",
+     "u52",
+     "u54",
+     "u55",
+     "u56"
+    ],
+    "spots": [
+     [
+      [
+       0,
+       0
+      ]
+     ],
+     [
+      [
+       4,
+       0
+      ]
+     ],
+     [
+      [
+       3,
+       0
+      ]
+     ],
+     [
+      [
+       2,
+       0
+      ]
+     ],
+     [
+      [
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ]
+     ],
+     [
+      [
+       0,
+       1
+      ]
+     ],
+     [
+      [
+       0,
+       3
+      ]
+     ],
+     [
+      [
+       0,
+       4
+      ]
+     ],
+     [
+      [
+       1,
+       4
+      ]
+     ],
+     [
+      [
+       4,
+       4
+      ]
+     ],
+     [
+      [
+       3,
+       4
+      ]
+     ],
+     [
+      [
+       4,
+       3
+      ]
+     ],
+     [
+      [
+       4,
+       2
+      ]
+     ],
+     [
+      [
+       4,
+       1
+      ]
+     ]
+    ],
+    "need": "all"
+   },
+   {
+    "pieces": [
+     "u39",
+     "u53",
+     "u57",
+     "u59",
+     "u60",
+     "u62",
+     "u63",
+     "u109",
+     "u111",
+     "u112",
+     "u113",
+     "u114",
+     "u115",
+     "u116"
+    ],
+    "spots": [
+     [
+      [
+       2,
+       2
+      ]
+     ],
+     [
+      [
+       6,
+       4
+      ]
+     ],
+     [
+      [
+       3,
+       2
+      ]
+     ],
+     [
+      [
+       5,
+       2
+      ]
+     ],
+     [
+      [
+       2,
+       3
+      ]
+     ],
+     [
+      [
+       2,
+       4
+      ]
+     ],
+     [
+      [
+       2,
+       5
+      ]
+     ],
+     [
+      [
+       6,
+       3
+      ]
+     ],
+     [
+      [
+       6,
+       5
+      ]
+     ],
+     [
+      [
+       4,
+       6
+      ]
+     ],
+     [
+      [
+       5,
+       6
+      ]
+     ],
+     [
+      [
+       2,
+       6
+      ]
+     ],
+     [
+      [
+       3,
+       6
+      ]
+     ],
+     [
+      [
+       6,
+       2
+      ]
+     ]
+    ],
+    "need": "all"
+   }
+  ],
+  "pieces": [
+   {
+    "id": "u23",
+    "x": 0,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u35",
+    "x": 4,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u36",
+    "x": 3,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u37",
+    "x": 2,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u38",
+    "x": 1,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u39",
+    "x": 2,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1ab4c8",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u43",
+    "x": 0,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u46",
+    "x": 0,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u48",
+    "x": 0,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u49",
+    "x": 0,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u50",
+    "x": 1,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u51",
+    "x": 4,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u52",
+    "x": 3,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u53",
+    "x": 6,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1ab4c8",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u54",
+    "x": 4,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u55",
+    "x": 4,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u56",
+    "x": 4,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u57",
+    "x": 3,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1ab4c8",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u59",
+    "x": 5,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1ab4c8",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u60",
+    "x": 2,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1ab4c8",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u62",
+    "x": 2,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1ab4c8",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u63",
+    "x": 2,
+    "y": 5,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1ab4c8",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u107",
+    "x": 3,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#000000",
+    "name": "",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u109",
+    "x": 6,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1ab4c8",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u111",
+    "x": 6,
+    "y": 5,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1ab4c8",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u112",
+    "x": 4,
+    "y": 6,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1ab4c8",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u113",
+    "x": 5,
+    "y": 6,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1ab4c8",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u114",
+    "x": 2,
+    "y": 6,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1ab4c8",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u115",
+    "x": 3,
+    "y": 6,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1ab4c8",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u116",
+    "x": 6,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1ab4c8",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "c117",
+    "x": 5,
+    "y": 0,
+    "ori": 0,
+    "shape": "custom",
+    "color": "#000000",
+    "name": "",
+    "hero": false,
+    "lock": true,
+    "cells": [
+     {
+      "c": 0,
+      "r": 0
+     },
+     {
+      "c": 0,
+      "r": 1
+     },
+     {
+      "c": 1,
+      "r": 1
+     }
+    ],
+    "rot": false
+   },
+   {
+    "id": "c118",
+    "x": 1,
+    "y": 1,
+    "ori": 0,
+    "shape": "custom",
+    "color": "#000000",
+    "name": "",
+    "hero": false,
+    "lock": true,
+    "cells": [
+     {
+      "c": 0,
+      "r": 0
+     },
+     {
+      "c": 1,
+      "r": 0
+     },
+     {
+      "c": 2,
+      "r": 0
+     },
+     {
+      "c": 0,
+      "r": 1
+     },
+     {
+      "c": 0,
+      "r": 2
+     }
+    ],
+    "rot": false
+   },
+   {
+    "id": "c119",
+    "x": 3,
+    "y": 3,
+    "ori": 0,
+    "shape": "custom",
+    "color": "#000000",
+    "name": "",
+    "hero": false,
+    "lock": true,
+    "cells": [
+     {
+      "c": 2,
+      "r": 0
+     },
+     {
+      "c": 2,
+      "r": 1
+     },
+     {
+      "c": 0,
+      "r": 2
+     },
+     {
+      "c": 1,
+      "r": 2
+     },
+     {
+      "c": 2,
+      "r": 2
+     }
+    ],
+    "rot": false
+   },
+   {
+    "id": "c120",
+    "x": 0,
+    "y": 5,
+    "ori": 0,
+    "shape": "custom",
+    "color": "#000000",
+    "name": "",
+    "hero": false,
+    "lock": true,
+    "cells": [
+     {
+      "c": 0,
+      "r": 0
+     },
+     {
+      "c": 1,
+      "r": 0
+     },
+     {
+      "c": 1,
+      "r": 1
+     }
+    ],
+    "rot": false
+   }
+  ],
+  "note": "7×7 · 单空位连环 34 块",
+  "shuffle": true,
+  "shuffleSteps": 4000,
+  "solvers": [
+   "lockstep",
+   "shuffle"
+  ]
+ },
+ "solution": null,
+ "meta": {
+  "score": 73,
+  "grade": "极难",
+  "scoringVersion": 3,
+  "version": 3,
+  "depth": null,
+  "hands": 793,
+  "states": null,
+  "paths": 0,
+  "waste": 0,
+  "same": 0,
+  "estimated": true,
+  "unsolved": false,
+  "confidence": "随机型关卡：4000 步打乱 × 6 轮抽样，去头尾平均（参考解=连环求解器给的真解，未证明最短）",
+  "shuffle": {
+   "steps": 4000,
+   "rounds": 6,
+   "seed": 7,
+   "trimmed": true
+  },
+  "sample": {
+   "rounds": 6,
+   "steps": 4000,
+   "scores": [
+    73,
+    73,
+    72,
+    71,
+    73,
+    74
+   ],
+   "avg": 72.8,
+   "min": 71,
+   "max": 74,
+   "trimmed": true,
+   "exact": 0,
+   "perRound": [
+    {
+     "score": 73,
+     "depth": 759,
+     "exact": false
+    },
+    {
+     "score": 73,
+     "depth": 1091,
+     "exact": false
+    },
+    {
+     "score": 72,
+     "depth": 613,
+     "exact": false
+    },
+    {
+     "score": 71,
+     "depth": 648,
+     "exact": false
+    },
+    {
+     "score": 73,
+     "depth": 742,
+     "exact": false
+    },
+    {
+     "score": 74,
+     "depth": 906,
+     "exact": false
+    }
+   ]
+  },
+  "cognition": {
+   "retreats": 252.8,
+   "revisits": 764.2,
+   "temptation": 0
+  },
+  "parts": {
+   "depth": 32,
+   "planning": 28.1,
+   "endurance": 12.6,
+   "choice": 0,
+   "trap": 0,
+   "unique": 0,
+   "space": 0
+  }
+ }
+}

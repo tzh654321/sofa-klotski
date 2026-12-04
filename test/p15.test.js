@@ -1,4 +1,4 @@
-const P = require('../puzzle15.js');
+const P = require('../solvers/p15-core.js');
 let pass=0,fail=0;
 const ok=(c,m,x)=>{c?(pass++,console.log('  ok  '+m)):(fail++,console.log('  FAIL '+m+(x!==undefined?' -> '+JSON.stringify(x):'')));};
 
@@ -98,7 +98,7 @@ console.log('[6] 转置表：不改变最短步数，但大幅少展开');
 
 console.log('');
 console.log('[7] 模式数据库（PDB）');
-const D = require('../pdb15.js');
+const D = require('../solvers/p15-pdb.js');
 const GROUPS = [[1,2,3,4],[5,9,13],[6,7,8,10,14],[11,12,15]];
 const tPdb = Date.now();
 const PDBS = GROUPS.map(g => D.build(g));

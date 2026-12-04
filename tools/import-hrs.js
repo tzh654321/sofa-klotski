@@ -11,8 +11,9 @@ const path = require('path');
 const K = require('../sofa-klotski.js');
 const SH = require('../shapes.js');
 const { parseFile, readText } = require('./hrs-parse.js');
+const LIO = require('./levelio.js');
 const { buildLevel, verify } = require('./hrs2level.js');
-const LV = require('../levels.js');
+const LV = require('../lib/legacy-keys.js');
 
 const SRC = 'D:/Download/华容道ex';
 const ROOT = path.join(__dirname, '..', 'levels');
@@ -250,8 +251,7 @@ function analyze(lv) {
       states: res.states, paths: res.paths,
       waste: res.interference ? res.interference.waste : null,
       same: res.interference ? res.interference.same : null,
-      estimated: !!(res.truncated || (d && d.estimated)),
-      ms: Date.now() - t0
+      estimated: !!(res.truncated || (d && d.estimated))
     };
     if (out.solution && res.depth > 0 && res.depth < out.solution.steps) out.solution.steps = res.depth;
   }
@@ -344,7 +344,7 @@ function main() {
       level: lv, meta: an.meta, solution: an.solution
     };
     keep.push(file);
-    fs.writeFileSync(full, JSON.stringify(rec, null, 1) + '\n', 'utf8');
+    fs.writeFileSync(full, LIO.recText(rec), 'utf8');
     manifest.push({ file, name: e.name, origin: e.origin, meta: an.meta, ok: !!an.solution });
     console.log(String(idx).padStart(2) + ' ' + e.name.padEnd(6) + ' ← ' + e.origin.padEnd(16) +
       (an.meta ? ' 分' + an.meta.score + ' 深' + an.meta.depth + ' 态' + an.meta.states +

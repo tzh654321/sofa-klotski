@@ -1,3 +1,4 @@
+const LIO = require('./levelio.js');
 /* 把社区「推箱子文本关卡」转成我们的关卡 json（LURD 解法一并复现）
  *
  *   node tools/import-wall-text.js --in 关卡.txt --style sokoban --set 推箱子 --no 09 \
@@ -256,7 +257,7 @@ function main() {
     }
   };
   fs.mkdirSync(path.dirname(dest), { recursive: true });
-  fs.writeFileSync(dest, JSON.stringify(rec, null, 1) + '\n', 'utf8');
+  fs.writeFileSync(dest, LIO.recText(rec), 'utf8');
   console.log('已写入 ' + path.relative(path.join(__dirname, '..'), dest).replace(/\\/g, '/') +
     '；接着跑 node tools/solve-sokoban.js <file> 与 node tools/recompute.js --file <file>');
 }

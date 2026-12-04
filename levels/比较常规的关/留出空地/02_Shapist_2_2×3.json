@@ -1,0 +1,257 @@
+{
+ "set": "看上去比较常规的关/留出空地",
+ "id": "umx6d3042",
+ "name": "留出2×3",
+ "origin": "",
+ "lvKey": null,
+ "note": "4×6 · 7 块 · 最短 35 步",
+ "source": "import",
+ "tip": "4×6 · 7 块（1 块锁死）· 留出 2×3 空地",
+ "level": {
+  "name": "留出2×3",
+  "w": 4,
+  "h": 6,
+  "goals": [
+   {
+    "empty": [
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   }
+  ],
+  "pieces": [
+   {
+    "id": "u2",
+    "x": 3,
+    "y": 5,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#110d1c",
+    "name": "1×1",
+    "hero": false,
+    "lock": true
+   },
+   {
+    "id": "u8",
+    "x": 2,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#fdd537",
+    "name": "1×1",
+    "hero": false
+   },
+   {
+    "id": "c11",
+    "x": 2,
+    "y": 0,
+    "ori": 0,
+    "shape": "custom",
+    "color": "#4cbeb4",
+    "name": "自绘1",
+    "hero": false,
+    "cells": [
+     {
+      "c": 0,
+      "r": 0
+     },
+     {
+      "c": 1,
+      "r": 0
+     },
+     {
+      "c": 1,
+      "r": 1
+     }
+    ],
+    "rot": false
+   },
+   {
+    "id": "c12",
+    "x": 0,
+    "y": 2,
+    "ori": 0,
+    "shape": "custom",
+    "color": "#fc9c62",
+    "name": "自绘2",
+    "hero": false,
+    "cells": [
+     {
+      "c": 0,
+      "r": 0
+     },
+     {
+      "c": 0,
+      "r": 1
+     },
+     {
+      "c": 1,
+      "r": 1
+     }
+    ],
+    "rot": false
+   },
+   {
+    "id": "c13",
+    "x": 0,
+    "y": 0,
+    "ori": 0,
+    "shape": "custom",
+    "color": "#aebf61",
+    "name": "自绘3",
+    "hero": false,
+    "cells": [
+     {
+      "c": 1,
+      "r": 0
+     },
+     {
+      "c": 0,
+      "r": 1
+     },
+     {
+      "c": 1,
+      "r": 1
+     }
+    ],
+    "rot": false
+   },
+   {
+    "id": "c14",
+    "x": 2,
+    "y": 2,
+    "ori": 0,
+    "shape": "custom",
+    "color": "#fea7d2",
+    "name": "自绘4",
+    "hero": false,
+    "cells": [
+     {
+      "c": 0,
+      "r": 0
+     },
+     {
+      "c": 1,
+      "r": 0
+     },
+     {
+      "c": 0,
+      "r": 1
+     }
+    ],
+    "rot": false
+   },
+   {
+    "id": "u15",
+    "x": 0,
+    "y": 4,
+    "ori": 0,
+    "shape": "2x2",
+    "color": "#fc6088",
+    "name": "2×2",
+    "hero": false
+   }
+  ],
+  "meta": {
+   "score": 47,
+   "grade": "中等",
+   "scoringVersion": 3,
+   "depth": 35,
+   "hands": 23,
+   "states": 4494,
+   "paths": 6552,
+   "waste": 5.31,
+   "same": 1.26,
+   "estimated": false,
+   "truncated": false,
+   "stopped": false,
+   "estimate": null,
+   "parts": {
+    "depth": 14,
+    "planning": 16.9,
+    "endurance": 0.6,
+    "choice": 15.1,
+    "trap": 15.1,
+    "unique": 0,
+    "space": 0
+   },
+   "version": 3,
+   "unsolved": false,
+   "confidence": "结构估计",
+   "cognition": {
+    "active": 6,
+    "switches": 22,
+    "revisits": 17,
+    "retreats": 0,
+    "maxSetup": 23,
+    "temptation": 63.99
+   },
+   "ms": 159
+  },
+  "note": "4×6 · 7 块 · 最短 35 步",
+  "solvers": [
+   "bfs"
+  ]
+ },
+ "meta": {
+  "score": 47,
+  "grade": "中等",
+  "depth": 35,
+  "hands": 23,
+  "states": 4494,
+  "paths": 6552,
+  "waste": 5.31,
+  "same": 1.26,
+  "estimated": false,
+  "version": 3,
+  "scoringVersion": 3,
+  "unsolved": false,
+  "confidence": "结构估计",
+  "parts": {
+   "depth": 14,
+   "planning": 16.9,
+   "endurance": 0.6,
+   "choice": 15.1,
+   "trap": 15.1,
+   "unique": 0,
+   "space": 0
+  },
+  "cognition": {
+   "active": 6,
+   "switches": 22,
+   "revisits": 17,
+   "retreats": 0,
+   "maxSetup": 23,
+   "temptation": 63.99
+  }
+ },
+ "solution": {
+  "solver": "bfs-optimal",
+  "optimal": true,
+  "steps": 35,
+  "hands": 23,
+  "code": "!511!300!411!122!21!633!522!21!100!533!32!11!31!22!32!412!60!1111!60!53!42!23!121"
+ }
+}

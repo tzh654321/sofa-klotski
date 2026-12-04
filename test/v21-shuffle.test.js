@@ -9,6 +9,7 @@
  *   5 编辑模式才出现「存为当前关 / 另存新关 / 清空棋盘」；写盘模式不显示「恢复内置」
  */
 const fs = require('fs');
+const LIO = require('../tools/levelio.js');   // 解法是压缩串，读盘要 hydrate
 const os = require('os');
 const path = require('path');
 const { launch, sleep } = require('./cdp.js');
@@ -21,7 +22,7 @@ const ok = (c, m, x) => {
   c ? (pass++, console.log('  ok  ' + m))
     : (fail++, console.log('  FAIL  ' + m + (x !== undefined ? ' -> ' + JSON.stringify(x) : '')));
 };
-const readJSON = p => JSON.parse(fs.readFileSync(p, 'utf8'));
+const readJSON = p => LIO.read(p);
 
 console.log('[1] 文件布局：待分类 = levels 根目录，特殊 → 随机型关卡');
 {
@@ -213,21 +214,19 @@ console.log('\n[2] 织布机的改造点');
   {
     const b4 = await launch(path.join(PROJECT, 'index.html'));
     await sleep(900);
-    ok(await b4.evalJs(`getComputedStyle(document.getElementById('loomCard')).display`) === 'none',
-      '普通关卡不显示织布机面板');
+    const loomLabel = () => b4.evalJs(`document.getElementById('svSolver').textContent`);
+    ok((await loomLabel()).indexOf('织布机') < 0, '普通关卡的求解器不是织布机');
     await b4.evalJs(`(function(){const e=lib.find(x=>x.name==='织布机');loadLibEntry(lib.indexOf(e));})()`);
     await sleep(700);
     await b4.evalJs(`document.querySelector('#tabs [data-mode="solve"]').click()`);
     await sleep(400);
-    ok(await b4.evalJs(`getComputedStyle(document.getElementById('loomCard')).display`) !== 'none',
-      '织布机关卡显示专用求解面板');
-    ok(await b4.evalJs(`getComputedStyle(document.getElementById('btnSolve')).display`) === 'none',
-      '通用「求解」按钮在织布机关掉（BFS 跑不动）');
-    ok(await b4.evalJs(`!!document.getElementById('btnLoomFast')`), '有「快速解」按钮');
+    ok((await loomLabel()).indexOf('织布机') >= 0, '织布机关卡的求解面板标出「织布机」');
+    ok(await b4.evalJs(`document.getElementById('btnSolve').style.display`) !== 'none',
+      '求解按钮统一在求解面板里');
     // 真跑一次：期望十几秒出一条能回放的解
-    await b4.evalJs(`document.getElementById('btnLoomFast').click()`);
+    await b4.evalJs(`document.getElementById('btnSolve').click()`);
     const done = await b4.waitFor(
-      `/^\\d+ 手$/.test(document.getElementById('svSteps').textContent) || document.getElementById('svSteps').textContent === '封顶'`,
+      `/^\\d+ 手$/.test(document.getElementById('svSteps').textContent) || document.getElementById('svSteps').textContent === '超限'`,
       180000, 500);
     const hands = await b4.evalJs(`document.getElementById('svSteps').textContent`);
     console.log('     织布机求解：' + hands);

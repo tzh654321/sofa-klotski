@@ -1,3 +1,4 @@
+const LIO = require('./levelio.js');
 /* 生成「阡陌交通」关卡：13×13 的石墩点阵（偶数行列交叉点是锁定块），往 1 格宽的走廊里塞
  * 1×n / n×1 的长条普通块；目标取「某根长条最深可达的那份脚印」（全枚举 BFS，depth 就是最短步数）。
  *
@@ -162,7 +163,7 @@ function main() {
   };
   const dir = set === '待分类' ? path.join(__dirname, '..', 'levels') : path.join(__dirname, '..', 'levels', set);
   const dest = path.join(dir, file);
-  fs.writeFileSync(dest, JSON.stringify(rec, null, 1) + '\n', 'utf8');
+  fs.writeFileSync(dest, LIO.recText(rec), 'utf8');
   console.log('\n写入 ' + dest);
   console.log('下一步：node tools/recompute.js --file ' + path.relative(path.join(__dirname, '..'), dest).replace(/\\/g, '/'));
   console.log('然后：  node tools/build-levelpacks.js');

@@ -5,6 +5,7 @@
  * 2^5-1 = 31 次搬动，展开 906 个引擎单格走法。这里每步都验证合法，并回放到达目标。
  */
 const fs = require('fs');
+const LIO = require('../tools/levelio.js');   // 解法是压缩串，读盘要 hydrate
 const path = require('path');
 const K = require('../sofa-klotski.js');
 const { solveHanoi } = require('../tools/solve-hanoi.js');
@@ -18,7 +19,7 @@ const ok = (c, m, x) => {
 console.log('[1] 关卡文件与滑块命名');
 const file = path.join(__dirname, '..', 'levels', '合移位', '11_汉诺塔.json');
 ok(fs.existsSync(file), '合移位/11_汉诺塔.json 存在（2026-11-22 由 05 改名）');
-const rec = JSON.parse(fs.readFileSync(file, 'utf8'));
+const rec = LIO.read(file);
 const lv = rec.level;
 ok(rec.name === '汉诺塔' && lv.name === '汉诺塔', '关卡名是汉诺塔');
 ok(lv.solver === 'hanoi', '标记了专用求解器 hanoi');

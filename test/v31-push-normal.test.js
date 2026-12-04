@@ -7,6 +7,7 @@
  * 这条测试把「普通块可推」钉死，顺便盯住十字阵那 83 个开局推法。
  */
 const fs = require('fs');
+const LIO = require('../tools/levelio.js');   // 解法是压缩串，读盘要 hydrate
 const path = require('path');
 const K = require('../sofa-klotski.js');
 const SH = require('../shapes.js');
@@ -17,16 +18,32 @@ const ok = (c, m, x) => {
     : (fail++, console.log('  FAIL  ' + m + (x !== undefined ? ' -> ' + JSON.stringify(x) : '')));
 };
 const load = f => {
-  const rec = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const rec = LIO.read(f);
   const raw = SH.resolve(JSON.parse(JSON.stringify(rec.level)));
   const L = K.parse(raw);
   return { rec, raw, L, st: K.initialState(raw) };
 };
+/* 关卡可能被挪进子文件夹（待分类 → 看上去比较常规的关），按文件名递归找，别写死路径 */
+const LEVELS_DIR = path.join(__dirname, '..', 'levels');
+function findLevel(fileName) {
+  const walk = dir => {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (ent.name[0] === '_') continue;
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) { const hit = walk(p); if (hit) return hit; continue; }
+      if (ent.name === fileName) return p;
+    }
+    return null;
+  };
+  const hit = walk(LEVELS_DIR);
+  if (!hit) throw new Error('找不到关卡文件：' + fileName);
+  return hit;
+}
 
 console.log('[1] hasPush 的判据');
 {
   // 只有普通块的盘面：必须有 hasPush（否则永远没有推法）
-  const { L } = load(path.join(__dirname, '..', 'levels', '01_阴晴圆缺.json'));
+  const { L } = load(findLevel('01_阴晴圆缺.json'));
   ok(L.pieces.every(p => !p.chainOnly && !p.onceOnly), '01 关全是普通块（没有被动/一次被动）');
   ok(L.hasPush === true, '全普通块的盘面 hasPush 必须为真', L.hasPush);
 
@@ -45,7 +62,7 @@ console.log('[1] hasPush 的判据');
 
 console.log('\n[2] 普通块的推法真的会生成');
 {
-  const { rec, raw, L, st } = load(path.join(__dirname, '..', 'levels', '01_阴晴圆缺.json'));
+  const { rec, raw, L, st } = load(findLevel('01_阴晴圆缺.json'));
   const pushes = rec.solution.moves.filter(m => m.t === 'p');
   ok(pushes.length > 0, '存档解里含推法（本关 7 次）', pushes.length);
 
@@ -70,7 +87,7 @@ console.log('\n[2] 普通块的推法真的会生成');
 
 console.log('\n[3] 十字阵：开局就有大量推法');
 {
-  const { L, st } = load(path.join(__dirname, '..', 'levels', '36_十字阵.json'));
+  const { L, st } = load(findLevel('36_十字阵.json'));
   const mv = K.moves(L, st);
   ok(L.hasPush === true, 'hasPush 为真', L.hasPush);
   ok(mv.filter(m => m.t === 'p').length > 0, '开局存在推法', mv.filter(m => m.t === 'p').length);

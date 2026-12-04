@@ -5,7 +5,7 @@
 const path = require('path');
 const K = require('../sofa-klotski.js');
 const { resolve } = require('../shapes.js');
-const LEVELS = require('../levels.js');
+const LEVELS = require('../lib/legacy-keys.js');
 
 /** 检查布局本身是否合法（越界 / 重叠） */
 function validate(rawIn) {

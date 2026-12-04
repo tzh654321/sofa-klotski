@@ -122,6 +122,7 @@ async function launch(pageFile, port) {
   };
   const shot = async file => {
     const s = await send('Page.captureScreenshot', { format: 'png' });
+    fs.mkdirSync(path.dirname(file), { recursive: true });   // shots/ 可能被挪走或清理过
     fs.writeFileSync(file, Buffer.from(s.result.data, 'base64'));
   };
   /** 轮询等待页面里的条件成立（比定长 sleep 快、也更稳）

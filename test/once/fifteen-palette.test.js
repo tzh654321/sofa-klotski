@@ -1,5 +1,5 @@
 /* 4阶数字华容道：还原态配色（跟着目标格走的 15 个色值）
- *   node test/fifteen-palette.test.js
+ *   node test/once/fifteen-palette.test.js
  *
  * 关卡文件 / levels.js / levelpacks.js 三处必须同源；把盘面摆回目标格后，
  * 棋盘上每一格的实绘颜色要和用户给的还原态配色逐格一致。

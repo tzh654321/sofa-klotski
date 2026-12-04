@@ -4,7 +4,7 @@
  "lvKey": "lab-lockstep-color",
  "name": "三连环·同色归位",
  "origin": "11×11 三环，6 块黑墙（20 个空位的早期版本）",
- "note": "11×11 三环 × 6 块黑墙的早期版本。红 / 绿 / 蓝三色可互换，每色回到自己那一环即过关。",
+ "note": "11×11 · 单空位连环 71 块",
  "source": "editor",
  "tip": "11×11 三环 · 65 块 · 只要求颜色归位",
  "level": {
@@ -1434,9 +1434,13 @@
     "lock": true
    }
   ],
-  "note": "11×11 三环 × 6 块黑墙的早期版本。红 / 绿 / 蓝三色可互换，每色回到自己那一环即过关。",
+  "note": "11×11 · 单空位连环 71 块",
   "shuffle": true,
-  "shuffleSteps": 128000
+  "shuffleSteps": 128000,
+  "solvers": [
+   "lockstep",
+   "shuffle"
+  ]
  },
  "solution": null,
  "meta": {

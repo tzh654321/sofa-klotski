@@ -1,0 +1,250 @@
+{
+ "set": "推箱子",
+ "id": "仓库番-08",
+ "name": "仓库番 241",
+ "origin": "STAGE 25 ROOM 241",
+ "lvKey": null,
+ "note": "8×4 · 推箱子 7 箱 · 参考 94 步",
+ "tip": "推箱子改编 · 8×4",
+ "source": "sokoban-screenshot",
+ "level": {
+  "name": "仓库番 241",
+  "w": 8,
+  "h": 4,
+  "note": "8×4 · 推箱子 7 箱 · 参考 94 步",
+  "pieces": [
+   {
+    "id": "w6",
+    "x": 3,
+    "y": 0,
+    "shape": "custom",
+    "cells": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      4,
+      0
+     ]
+    ],
+    "rot": false,
+    "lock": true,
+    "color": "#9c3a2e",
+    "name": "砖墙"
+   },
+   {
+    "id": "w7",
+    "x": 0,
+    "y": 2,
+    "shape": "custom",
+    "cells": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "rot": false,
+    "lock": true,
+    "color": "#9c3a2e",
+    "name": "砖墙"
+   },
+   {
+    "id": "box0",
+    "x": 1,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x1",
+    "onceOnly": true,
+    "color": "#d9a441",
+    "name": "木箱"
+   },
+   {
+    "id": "box1",
+    "x": 6,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x1",
+    "onceOnly": true,
+    "color": "#d9a441",
+    "name": "木箱"
+   },
+   {
+    "id": "box2",
+    "x": 1,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "onceOnly": true,
+    "color": "#d9a441",
+    "name": "木箱"
+   },
+   {
+    "id": "box3",
+    "x": 5,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "onceOnly": true,
+    "color": "#d9a441",
+    "name": "木箱"
+   },
+   {
+    "id": "box4",
+    "x": 6,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "onceOnly": true,
+    "color": "#d9a441",
+    "name": "木箱"
+   },
+   {
+    "id": "player",
+    "x": 7,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#3f7fd6",
+    "name": "推箱人"
+   },
+   {
+    "id": "box5",
+    "x": 6,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "onceOnly": true,
+    "color": "#d9a441",
+    "name": "木箱"
+   }
+  ],
+  "goals": [
+   {
+    "pieces": [
+     "box0",
+     "box1",
+     "box2",
+     "box3",
+     "box4",
+     "box5"
+    ],
+    "spots": [
+     [
+      [
+       3,
+       1
+      ]
+     ],
+     [
+      [
+       4,
+       1
+      ]
+     ],
+     [
+      [
+       3,
+       2
+      ]
+     ],
+     [
+      [
+       4,
+       2
+      ]
+     ],
+     [
+      [
+       3,
+       3
+      ]
+     ],
+     [
+      [
+       4,
+       3
+      ]
+     ]
+    ],
+    "need": "all"
+   }
+  ],
+  "solvers": [
+   "bfs"
+  ]
+ },
+ "meta": {
+  "score": 45,
+  "grade": "中等",
+  "depth": null,
+  "hands": 1,
+  "states": 1200002,
+  "paths": 0,
+  "waste": 0,
+  "same": 0,
+  "estimated": true,
+  "scoringVersion": 3,
+  "estimate": {
+   "steps": 94,
+   "hands": 1,
+   "cognition": {
+    "active": 1,
+    "revisits": 0,
+    "retreats": 0,
+    "maxSetup": 1,
+    "switches": 1,
+    "temptation": 1,
+    "measured": false,
+    "proxy": true,
+    "maxPlateau": 1,
+    "junctions": 85.11428751370197,
+    "pushes": 27,
+    "pushChanges": 19,
+    "turns": 64,
+    "sequenceNovelty": 0.9682539682539683,
+    "actionRuns": 66,
+    "navigation": true,
+    "boxPuzzle": true
+   },
+   "optimal": false,
+   "source": "validated-candidate"
+  },
+  "parts": {
+   "depth": 29.1,
+   "planning": 0.6,
+   "endurance": 0,
+   "choice": 15.7,
+   "trap": 15.7,
+   "unique": 0,
+   "space": 0
+  },
+  "version": 3,
+  "unsolved": true,
+  "confidence": "参考解结构估算，未证明最短，分数不是上下界",
+  "cognition": null
+ },
+ "solution": {
+  "solver": "budget-estimate",
+  "optimal": false,
+  "steps": 94,
+  "hands": 1,
+  "code": "!73201122003321223221023322103010112231003323221010233010001003221120300122332223221000221103230"
+ }
+}

@@ -4,8 +4,8 @@
  "name": "4阶数字华容道",
  "origin": "",
  "lvKey": "fifteen",
- "note": "4×4 · 数字华容道（每次复位随机打乱 300 步）",
- "source": "levels.js",
+ "note": "4×4 · 数字华容道 15 块",
+ "source": "builtin",
  "tip": "4×4 · 数字华容道",
  "level": {
   "name": "4阶数字华容道",
@@ -271,7 +271,11 @@
    }
   ],
   "shuffle": true,
-  "shuffleSteps": 300
+  "shuffleSteps": 300,
+  "solvers": [
+   "p15"
+  ],
+  "note": "4×4 · 数字华容道 15 块"
  },
  "meta": {
   "score": 54,

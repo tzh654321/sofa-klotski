@@ -1,71 +1,92 @@
-/* 关卡 → 求解器 js 的通用解析
+/* 关卡 → 求解器的解析（node 侧）
  *
- * 关卡 JSON 里用 level.solverJs 显式声明「我这关用哪个 js 求解」，
- * 例："solverJs": "tools/solve-hanoi.js"。工具/测试据此动态 require，
- * 关卡文件改名（文件名或 name）都不影响 —— 不再硬编码关卡名/编号，
- * 也不靠 solver 这种策略别名去猜脚本路径。
+ * 求解器一个文件一个，放在 solvers/ 下，id 与文件名同名（bfs / p15 / loom / lockstep / shuffle / hanoi / file）。
+ * 关卡 JSON 用 `level.solvers: ["hanoi"]` 声明「我这关用哪一个（或哪几个）」——
+ * 页面和工具都只认这个声明，不再靠 solver 别名、文件名或块数去猜。
  *
- * 兼容：没写 solverJs 的旧关回退到 solver 别名映射（hanoi/loom/sokoban），
- * 这样老关卡不会突然失效，新关一律用 solverJs。
+ *   solversOf(level)            → ['hanoi']（没写就是 ['bfs']）
+ *   loadSolver(level, id)       → 载入 solvers/<id>.js 的求解器对象（含 run(ctx)）
+ *   runSolver(level, id, opts)  → 在 node 里真跑一次，返回 {moves, note, …}
+ *   findLevelBySolver(dir, id)  → 在某个关卡集里按声明找关卡（不依赖文件名/编号/name）
  */
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
+const DIR = path.join(ROOT, 'solvers');
 
-// 旧关的 solver 别名 → js（仅在没有 solverJs 时兜底）
-const LEGACY = {
-  hanoi: 'tools/solve-hanoi.js',
-  sokoban: 'tools/solve-sokoban.js'
-};
-
-/** 取关卡声明的求解器 js 路径（相对仓库根）；没有则 null */
-function solverJsOf(level) {
-  if (!level) return null;
-  if (typeof level.solverJs === 'string' && level.solverJs) return level.solverJs;
-  const alias = LEGACY[level.solver];
-  return alias || null;
+/** 关卡声明的求解器 id 列表；缺省 bfs */
+function solversOf(level) {
+  const ids = level && Array.isArray(level.solvers) ? level.solvers : null;
+  return ids && ids.length ? ids.slice() : ['bfs'];
 }
 
-/** 动态载入求解器，返回归一化后的 { solve, mod, js }
- *  solve(raw, opts) —— raw 是 level 对象
- *  不同脚本导出名不一（solveHanoi / solveFile / solve），这里统一包裹 */
-function loadSolver(level) {
-  const js = solverJsOf(level);
-  if (!js) throw new Error('关卡没有声明 solverJs，也没有可回退的 solver 别名');
-  const abs = path.isAbsolute(js) ? js : path.join(ROOT, js);
-  if (!fs.existsSync(abs)) throw new Error('求解器 js 不存在：' + abs);
+/** 求解器文件路径（相对仓库根），例如 solvers/hanoi.js */
+function solverFileOf(id) { return 'solvers/' + id + '.js'; }
+
+/** 载入求解器（缓存），返回其导出对象 */
+function loadSolver(level, id) {
+  const theId = id || solversOf(level)[0];
+  const abs = path.join(ROOT, solverFileOf(theId));
+  if (!fs.existsSync(abs)) throw new Error('求解器不存在：' + abs);
+  // 先保证注册表可用（每个求解器文件自己 SOLVERS.register）
+  if (!global.SOLVERS) {
+    global.window = global.window || global;
+    require(path.join(DIR, 'index.js'));
+    require(path.join(DIR, '_util.js'));
+  }
   delete require.cache[require.resolve(abs)];
   const mod = require(abs);
-  const fn = mod.solve || mod.solveHanoi || mod.solveFork || mod.solveLevel;
-  let solve = fn;
-  if (!solve && mod.solveFile) {
-    // solveFile 接受文件路径；包成接受 level 对象
-    solve = (raw, opts) => mod.solveFile(raw, opts);
-  }
-  if (typeof solve !== 'function') throw new Error('求解器 js 没有可调用的求解函数：' + js);
-  return { solve, mod, js };
+  if (!mod || typeof mod.run !== 'function') throw new Error('求解器没有 run(ctx)：' + abs);
+  return mod;
 }
 
-/** 在 levels/<dir>/ 下按 solverJs 属性找关卡文件（只读文件头，不载入整份大 json 也行）
- *  返回 { file（相对仓库根）, abs, rec }；找不到返回 null。
- *  注意：不依赖文件名、编号或 name —— 关卡随便改名都能找到。 */
-function findLevelBySolver(relDir, solverJs) {
+/** node 里跑一次求解器：自己拼一个最小 ctx（不碰 DOM） */
+async function runSolver(level, id, opts) {
+  opts = opts || {};
+  const K = require('../sofa-klotski.js');
+  const SH = require('../shapes.js');
+  const raw = SH.resolve(JSON.parse(JSON.stringify(level)));
+  const L = K.parse(raw), st = K.initialState(raw);
+  const s = loadSolver(level, id);
+  const msgs = [];
+  const ctx = {
+    K, SH, raw, L, st, goals: raw.goals, mode: opts.mode || null,
+    maxNodes: opts.maxNodes || 900000,
+    say(m) { msgs.push(String(m)); if (opts.onSay) opts.onSay(m); },
+    progress(p) { if (opts.onProgress) opts.onProgress(p); },
+    stopped() { return !!(opts.stopped && opts.stopped()); },
+    fileSolution() { return opts.solution || null; },
+    loadFileMoves: async () => opts.solution || null,
+    shuffle: opts.shuffle || {},
+    lockstep: require('../solvers/lockstep-core.js'),
+    p15: { Puzzle15: require('../solvers/p15-core.js'), Puzzle15PDB: require('../solvers/p15-pdb.js') }
+  };
+  const out = await s.run(ctx);
+  return Object.assign({ solver: s.id, messages: msgs }, out);
+}
+
+/** 在 levels/<relDir>/ 下按声明找关卡；返回 [{file, abs, rec}] 或 null */
+function findLevelBySolver(relDir, id) {
   const dir = path.join(ROOT, 'levels', relDir);
   if (!fs.existsSync(dir)) return null;
   const hits = [];
-  for (const f of fs.readdirSync(dir).sort()) {
-    if (!f.endsWith('.json') || f[0] === '_') continue;
-    const abs = path.join(dir, f);
-    if (!fs.statSync(abs).isFile()) continue;
-    let rec;
-    try { rec = JSON.parse(fs.readFileSync(abs, 'utf8')); } catch (e) { continue; }
-    const lv = rec.level || rec;
-    if (solverJsOf(lv) === solverJs) {
-      hits.push({ file: ('levels/' + relDir + '/' + f).split(path.sep).join('/'), abs, rec });
+  const walk = (d, rel) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      if (e.name[0] === '_') continue;
+      const q = path.join(d, e.name);
+      if (e.isDirectory()) { walk(q, rel + e.name + '/'); continue; }
+      if (!e.name.endsWith('.json')) continue;
+      let rec;
+      try { rec = require('./levelio.js').read(q); } catch (e2) { continue; }   // hydrate：解法按需解压
+      const lv = rec.level || rec;
+      if (solversOf(lv).indexOf(id) >= 0) {
+        hits.push({ file: ('levels/' + relDir + '/' + rel + e.name).split(path.sep).join('/'), abs: q, rec });
+      }
     }
-  }
+  };
+  walk(dir, '');
   return hits.length ? hits : null;
 }
 
-module.exports = { solverJsOf, loadSolver, findLevelBySolver, LEGACY, ROOT };
+module.exports = { solversOf, solverFileOf, loadSolver, runSolver, findLevelBySolver, ROOT, DIR };

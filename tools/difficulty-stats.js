@@ -1,7 +1,7 @@
 /* 难度指标实测：打印每关的深度/手数/岔路干扰/唯一性，用于标定公式常数 */
 const K = require('../sofa-klotski.js');
 const { resolve } = require('../shapes.js');
-const LEVELS = require('../levels.js');
+const LEVELS = require('../lib/legacy-keys.js');
 
 const only = process.argv[2];
 const rows = [];

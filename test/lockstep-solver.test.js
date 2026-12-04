@@ -1,7 +1,7 @@
 /* 单空位连环独立求解器回归：不依赖随机打乱日志。 */
 'use strict';
 const fs=require('fs'),path=require('path'),assert=require('assert/strict');
-const K=require('../sofa-klotski.js'),SH=require('../shapes.js'),Lock=require('../lockstep.js');
+const K=require('../sofa-klotski.js'),SH=require('../shapes.js'),Lock=require('../solvers/lockstep-core.js');
 const ROOT=path.join(__dirname,'..'),DIR=path.join(ROOT,'levels','随机型关卡');
 const files=fs.readdirSync(DIR).filter(f=>/^0[3-6]_.*\.json$/.test(f));
 for(const f of files){

@@ -1,6 +1,6 @@
 // 独立反向 BFS 校验最短性；固定种子基准比较优化前后。
 const assert = require('node:assert/strict');
-const P = require('../puzzle15.js');
+const P = require('../solvers/p15-core.js');
 const B = require('./puzzle15-baseline.cjs');
 const goal = P.goalBoard();
 function edges(s, chain=true) {

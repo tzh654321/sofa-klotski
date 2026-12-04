@@ -12,6 +12,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const LIO = require('./levelio.js');
 
 const ORDER = ['待分类', '华容之书', '合移位', '推箱子', '迷宫', '随机型关卡'];
 /* 实验关：`levels/_lab/` 要能被页面读到（单独一个关卡集），但页面那边不把它算进「全部」。
@@ -23,6 +24,7 @@ const SET_WHITELIST = [LAB_SET];
 const ROOT_SET = '待分类';
 const HEADER = '/* 自动生成：node tools/build-levelpacks.js —— 不要手改 */\n';
 /* 解法单独成文件：主包只留 steps/hands 这种小字段，首屏从 ~5 MB 降到 ~0.6 MB。
+ * 走法本身在文件里是一条压缩串（K.encodeMoves，全库 1.2 MB → 约 140 KB）。
  * 页面在真正要点「参考解法 / 汉诺塔求解 / 分析候选」时才用 <script> 注入对应关卡集的文件。
  * 一个关卡集一个文件，避免一关一个文件产生上百个小脚本。 */
 const SOL_DIR = 'solutions';
@@ -67,14 +69,15 @@ function readPack(root, set) {
   }
   return files.map(rel => {
     const abs = path.join(levelsDir(root), rel);
-    const r = JSON.parse(fs.readFileSync(abs, 'utf8'));
+    const r = LIO.read(abs);
     // 写盘测试可能把「裸关卡 JSON」丢进目录：没有 level 记录结构的直接跳过，别污染关卡包
     if (!r || !r.level || !Array.isArray(r.level.pieces)) {
       console.warn(' ！跳过不是关卡记录的文件：' + rel);
       return null;
     }
     const sol = r.solution || null;
-    const hasMoves = !!(sol && Array.isArray(sol.moves) && sol.moves.length);
+    const code = sol && sol.code ? sol.code : null;
+    const hasMoves = !!code;
     const declared = / (\d+)$/.exec(r.origin || '');
     const id = r.id || (set + '-' + path.basename(rel));
     const lv = {
@@ -98,9 +101,9 @@ function readPack(root, set) {
         file: hasMoves ? SOL_DIR + '/' + set + '.js' : null   // 走法在按需加载的文件里
       } : null
     };
-    /* 走法只在本次构建里用（writePacks 抽出来写 solutions/）；
-     * 不可枚举 → JSON.stringify / HTTP 响应都看不见，主包自然不带走法。 */
-    if (hasMoves) Object.defineProperty(lv, '__moves', { value: sol.moves, enumerable: false });
+    /* 解法串只在本次构建里用（writePacks 抽出来写 solutions/）；
+     * 不可枚举 → JSON.stringify / HTTP 响应都看不见，主包自然不带解法。 */
+    if (hasMoves) Object.defineProperty(lv, '__code', { value: code, enumerable: false });
     return lv;
   }).filter(Boolean);                      // 上面「不是关卡记录」的守卫会返回 null
 }
@@ -110,8 +113,21 @@ function scanSets(root) {
   if (!fs.existsSync(dir)) return ORDER.slice();
   const extra = fs.readdirSync(dir)
     .filter(d => (d[0] !== '_' || SET_WHITELIST.indexOf(d) >= 0) && fs.statSync(path.join(dir, d)).isDirectory())
-    .filter(d => ORDER.indexOf(d) < 0);
+    .filter(d => ORDER.indexOf(d) < 0)
+    .filter(d => hasLevelFiles(path.join(dir, d)));   // 空文件夹不算关卡集（避免页面出现空分组）
   return ORDER.concat(extra);
+}
+
+/** 目录（含子目录）里是否至少有一个关卡 json */
+function hasLevelFiles(dir) {
+  try {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.name[0] === '_') continue;
+      if (e.isFile() && e.name.endsWith('.json')) return true;
+      if (e.isDirectory() && hasLevelFiles(path.join(dir, e.name))) return true;
+    }
+  } catch (e) { /* 读不了就当空 */ }
+  return false;
 }
 
 function readPacks(root) {
@@ -140,11 +156,11 @@ function readPacks(root) {
 function writePacks(root, out) {
   const dst = out || path.join(root, 'levelpacks.js');
   const packs = readPacks(root);
-  // 把不可枚举的 __moves 收集成「关卡集 → { key: moves }」
+  // 把不可枚举的 __code 收集成「关卡集 → { key: 解法串 }」
   const sols = {};
   for (const p of packs) for (const lv of p.levels) {
-    if (lv.__moves && lv.solution && lv.solution.file) {
-      (sols[p.set] || (sols[p.set] = {}))[lv.key] = lv.__moves;
+    if (lv.__code && lv.solution && lv.solution.file) {
+      (sols[p.set] || (sols[p.set] = {}))[lv.key] = lv.__code;
     }
   }
   // 紧凑输出：构建产物不需要缩进，4.98 MB → ~1.7 MB

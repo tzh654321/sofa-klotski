@@ -1,4 +1,5 @@
-/* 把 levels.js 里的内置关卡导出成「一关一文件」，按关卡集分文件夹。
+const LIO = require('./levelio.js');
+/* 把内置关卡（lib/legacy-keys.js 里那 12 个历史 key 对应的关）导出成「一关一文件」。
  *   用法：node tools/export-builtin.js
  * 华容之书那套由 tools/import-hrs.js 生成，这里只处理其余三套。
  */
@@ -6,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const K = require('../sofa-klotski.js');
 const SH = require('../shapes.js');
-const LV = require('../levels.js');
+const LV = require('../lib/legacy-keys.js');
 
 const ROOT = path.join(__dirname, '..', 'levels');
 const ROOT_SET = '待分类';                       // 这个"关卡集"= levels 根目录
@@ -84,11 +85,11 @@ for (const set of Object.keys(PLAN)) {
     const num = String(i + 1).padStart(2, '0');
     const name = lv.name;
     // 4阶数字华容道走专用 PDB 求解，通用 analyze 只会给个没意义的"参考解"：
-    // meta 用 levels.js 里的抽样估算分，文件里已有的 meta/解法原样保留
+    // meta 用关卡包里的抽样估算分，文件里已有的 meta/解法原样保留
     const an = key === 'fifteen' ? { meta: null, solution: null } : analyze(lv);
     const rec = {
       set, id: set + '-' + num, name, origin: '', lvKey: key, note: TIP[key] || '',
-      source: 'levels.js', tip: TIP[key] || '',
+      source: 'builtin', tip: TIP[key] || '',
       level: JSON.parse(JSON.stringify(lv)),
       meta: an.meta, solution: an.solution
     };
@@ -120,11 +121,11 @@ for (const set of Object.keys(PLAN)) {
       } catch (e) { /* 旧文件坏了就算了 */ }
     }
     keep.push(fn2);
-    fs.writeFileSync(path.join(dir, fn2), JSON.stringify(rec, null, 1) + '\n', 'utf8');
+    fs.writeFileSync(path.join(dir, fn2), LIO.recText(rec), 'utf8');
     manifest.push({ file: fn2, name, origin: key, meta: an.meta, ok: !!an.solution });
     total++;
   });
-  // 手工关（source 不是 levels.js，比如 tools/add-levels.js 写进来的）不能被清掉：
+  // 手工关（source 不是 builtin，比如 tools/add-levels.js 写进来的）不能被清掉：
   // 原样保号接在后面，并一起写进清单（打包以清单为准）
   for (const f of fs.readdirSync(dir)) {
     if (!/\.json$/.test(f) || f[0] === '_') continue;

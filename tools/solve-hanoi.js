@@ -1,3 +1,4 @@
+const LIO = require('./levelio.js');
 /* 汉诺塔关卡专用求解：把「整盘搬动」当宏动作，绕开单格 BFS 的组合爆炸
  *
  *   node tools/solve-hanoi.js <关卡json> [--write]
@@ -126,7 +127,7 @@ if (require.main === module) {
       rec.solution = {
         solver: 'hanoi', optimal: false, steps: r.steps, hands: r.hands, moves: r.moves
       };
-      fs.writeFileSync(file, JSON.stringify(rec, null, 1) + '\n', 'utf8');
+      fs.writeFileSync(file, LIO.recText(rec), 'utf8');
       console.log('已写入 solution 到', path.basename(file));
     }
   } catch (e) {

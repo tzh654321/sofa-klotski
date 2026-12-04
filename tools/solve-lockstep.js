@@ -2,9 +2,9 @@
  *
  *   node tools/solve-lockstep.js --file <关>
  *
- * 只做结构体检，不解题 —— 求解请用 `lockstep.js`（闭环生成三循环 + 共轭 BFS 完备性
+ * 只做结构体检，不解题 —— 求解请用 `solvers/lockstep-core.js`（闭环生成三循环 + 共轭 BFS 完备性
  * 证书 + 三循环分解，见 test/lockstep-solver.test.js）。
- * 这个工具的价值在于：新盘面能不能交给 lockstep.js，看这里的度数分布就知道。
+ * 这个工具的价值在于：新盘面能不能交给 solvers/lockstep-core.js，看这里的度数分布就知道。
  *   - 度数 0 的格 = 被墙彻底封死，等于不存在；
  *   - 交汇点（度数 ≥3）数量决定闭环怎么取：2 个交界点就是 θ 图（走廊两两成环）；
  *     其它形状走生成树的基本闭环；
@@ -45,5 +45,5 @@ console.log('  空位 ' + free.length + ' 个' + (free.length ? '：' + free.map
 const mv = K.moves(L, base);
 console.log('  基准态走法 ' + mv.length + '（推链 ' + mv.filter(m => m.t === 'p').length + '）');
 console.log('');
-console.log('  交给 lockstep.js：' + (L.plainScramble ? '可以（全是单格单朝向块 + 锁定墙）' : '不行（有异形/可转/推链块）'));
+console.log('  交给 solvers/lockstep-core.js：' + (L.plainScramble ? '可以（全是单格单朝向块 + 锁定墙）' : '不行（有异形/可转/推链块）'));
 console.log('  闭环来源：' + (jun.length === 2 ? 'θ 图，走廊两两成环' : '生成树的基本闭环'));

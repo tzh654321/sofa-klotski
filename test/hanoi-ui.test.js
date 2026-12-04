@@ -18,27 +18,28 @@ const { launch, sleep } = require('./cdp.js');
   await sleep(400);
   const s = JSON.parse(await ev(`JSON.stringify({
     name: raw.name, solver: raw.solver,
-    hanoi: isHanoiLevel(),
-    card: document.getElementById('hanoiCard').style.display,
+    solvers: (SOLVERS.declared(raw) || []).map(s => s.id),
+    solverLabel: document.getElementById('svSolver').textContent,
     gen: document.getElementById('btnSolve').style.display,
     names: raw.pieces.map(p=>p.name)
   })`));
   ok(s.name === '汉诺塔' && s.solver === 'hanoi', '载入的是带 hanoi 标记的关', [s.name, s.solver]);
-  ok(s.hanoi === true && s.card === 'block', '汉诺塔专用求解卡可见', [s.hanoi, s.card]);
-  ok(s.gen === 'none', '通用求解按钮被隐藏（避免跑 BFS）', s.gen);
+  ok(s.solvers.length === 1 && s.solvers[0] === 'hanoi', '关卡声明只吃 hanoi 求解器', s.solvers);
+  ok(s.solverLabel.indexOf('汉诺塔') >= 0, '求解面板标明用的是汉诺塔求解器', s.solverLabel);
+  ok(s.gen !== 'none', '求解按钮统一在求解面板里', s.gen);
   ok(s.names.indexOf('火环') >= 0 && s.names.indexOf('金环') >= 0 &&
     s.names.indexOf('门柱') >= 0, '滑块名显示在数据里（火·木·土·水·金 + 门柱）', s.names);
   await b.shot(path.join(__dirname, '..', 'shots', 'hanoi.png'));
 
   console.log('\n[2] 点「载入最优解」');
   const t0 = Date.now();
-  await ev(`document.getElementById('btnHanoiFast').click()`);
+  await ev(`document.getElementById('btnSolve').click()`);
   await sleep(300);
   const r = JSON.parse(await ev(`JSON.stringify({
     steps: document.getElementById('svSteps').textContent,
     states: document.getElementById('svStates').textContent,
     msg: document.getElementById('svMsg').textContent,
-    hmsg: document.getElementById('hanoiMsg').textContent,
+    hmsg: document.getElementById('svNote').textContent,
     hands: solution ? solution.hands.length : -1,
     moves: solution ? solution.moves.length : -1,
     rowCount: document.querySelectorAll('#steps > *').length

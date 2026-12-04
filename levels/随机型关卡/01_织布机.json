@@ -4,7 +4,7 @@
  "name": "织布机",
  "origin": "编辑器草稿",
  "lvKey": null,
- "note": "织布机 · 8×8 · 24 个线梭各归各位（每次复位随机打乱）",
+ "note": "8×8 · 织布机 36 块",
  "tip": "8×8 · 24 个线梭各归各位",
  "source": "import",
  "level": {
@@ -683,10 +683,14 @@
     "hero": false
    }
   ],
-  "note": "织布机 · 8×8 · 24 个线梭各归各位（每次复位随机打乱）",
+  "note": "8×8 · 织布机 36 块",
   "shuffle": true,
   "shuffleSteps": 3000,
-  "solver": "loom"
+  "solver": "loom",
+  "solvers": [
+   "loom",
+   "shuffle"
+  ]
  },
  "meta": {
   "score": 64,

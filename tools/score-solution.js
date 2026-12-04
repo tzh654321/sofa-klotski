@@ -1,3 +1,4 @@
+const LIO = require('./levelio.js');
 /* 用**关卡里已经存好的解法**重新打分（不跑搜索）
  *
  *   node tools/score-solution.js levels/合移位/11_汉诺塔·塞块29.json
@@ -70,11 +71,10 @@ for (const file of listFiles()) {
     cognition: {
       active: c.active, switches: c.switches, revisits: c.revisits, retreats: c.retreats,
       maxSetup: c.maxSetup, temptation: +(+c.temptation || 0).toFixed(2)
-    },
-    ms: Date.now() - t0
+    }
   };
   rec.solution = { ...rec.solution, steps: mv.length, hands: est.hands };
-  fs.writeFileSync(file, JSON.stringify(rec, null, 1) + '\n', 'utf8');
+  fs.writeFileSync(file, LIO.recText(rec), 'utf8');
   done++;
   console.log(path.relative(path.join(__dirname, '..'), file).padEnd(36) +
     String(rec.meta.score).padStart(4) + ' 分 ' + String(rec.meta.grade || '').padEnd(3) +

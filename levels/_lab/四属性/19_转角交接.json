@@ -1,1 +1,229 @@
-{"set":"_lab","id":"待分类-19","lvKey":"freedom-playable-19","name":"转角交接","origin":"四属性设计","note":"木箱要停在领班的起点，推车留在它上方。三个标记必须同时到位。","source":"designed","level":{"name":"转角交接","note":"木箱要停在领班的起点，推车留在它上方。三个标记必须同时到位。","w":5,"h":4,"pieces":[{"id":"p0","x":4,"y":3,"ori":0,"shape":"1x1","name":"领班","color":"#ffb03a","hero":true},{"id":"p1","x":1,"y":2,"ori":0,"shape":"1x1","name":"木箱","color":"#d9a441","onceOnly":true},{"id":"p2","x":1,"y":1,"ori":0,"shape":"1x1","name":"推车","color":"#8a7fd0","chainOnly":true},{"id":"p3","x":0,"y":2,"ori":0,"shape":"1x1","name":"挡桩","color":"#3f4756","lock":true}],"goals":[{"piece":"p0","cells":[[0,0]],"label":"领班到位"},{"piece":"p1","cells":[[4,3]],"label":"木箱到位"},{"piece":"p2","cells":[[4,2]],"label":"推车到位"}]},"freedom":{"base":39,"attrs":[3,1,2,0],"pushes":9,"chains":1,"reverseBlocked":true,"table":[{"i":0,"from":3,"to":0,"steps":null,"visited":1,"meets":true},{"i":0,"from":3,"to":1,"steps":null,"visited":1,"meets":true},{"i":0,"from":3,"to":2,"steps":null,"visited":1,"meets":true},{"i":1,"from":1,"to":0,"steps":null,"visited":303,"meets":true},{"i":1,"from":1,"to":2,"steps":37,"visited":5474,"meets":true},{"i":1,"from":1,"to":3,"steps":19,"visited":5798,"meets":true},{"i":2,"from":2,"to":0,"steps":null,"visited":17,"meets":true},{"i":2,"from":2,"to":1,"steps":41,"visited":5756,"meets":false},{"i":2,"from":2,"to":3,"steps":15,"visited":5655,"meets":true},{"i":3,"from":0,"to":1,"steps":29,"visited":22596,"meets":true},{"i":3,"from":0,"to":2,"steps":29,"visited":22601,"meets":true},{"i":3,"from":0,"to":3,"steps":18,"visited":114196,"meets":true}]},"solution":{"solver":"bfs","optimal":true,"steps":39,"hands":1,"moves":[{"i":0,"t":"m","dx":-1,"dy":0},{"i":0,"t":"m","dx":-1,"dy":0},{"i":0,"t":"m","dx":0,"dy":-1},{"i":0,"t":"m","dx":0,"dy":-1},{"i":0,"t":"m","dx":0,"dy":-1},{"i":0,"t":"m","dx":-1,"dy":0},{"i":0,"t":"m","dx":-1,"dy":0},{"i":0,"t":"m","dx":0,"dy":1},{"i":0,"t":"p","dx":1,"dy":0,"chain":[0,2]},{"i":0,"t":"p","dx":1,"dy":0,"chain":[0,2]},{"i":0,"t":"m","dx":0,"dy":1},{"i":0,"t":"m","dx":0,"dy":1},{"i":0,"t":"m","dx":-1,"dy":0},{"i":0,"t":"p","dx":0,"dy":-1,"chain":[0,1]},{"i":0,"t":"m","dx":1,"dy":0},{"i":0,"t":"m","dx":0,"dy":-1},{"i":0,"t":"m","dx":0,"dy":-1},{"i":0,"t":"m","dx":-1,"dy":0},{"i":0,"t":"m","dx":-1,"dy":0},{"i":0,"t":"m","dx":0,"dy":1},{"i":0,"t":"p","dx":1,"dy":0,"chain":[0,1]},{"i":0,"t":"p","dx":1,"dy":0,"chain":[0,1,2]},{"i":0,"t":"m","dx":0,"dy":-1},{"i":0,"t":"m","dx":1,"dy":0},{"i":0,"t":"m","dx":1,"dy":0},{"i":0,"t":"p","dx":0,"dy":1,"chain":[0,2]},{"i":0,"t":"m","dx":0,"dy":-1},{"i":0,"t":"m","dx":-1,"dy":0},{"i":0,"t":"p","dx":0,"dy":1,"chain":[0,1]},{"i":0,"t":"p","dx":0,"dy":1,"chain":[0,1]},{"i":0,"t":"m","dx":-1,"dy":0},{"i":0,"t":"m","dx":0,"dy":1},{"i":0,"t":"p","dx":1,"dy":0,"chain":[0,1]},{"i":0,"t":"m","dx":-1,"dy":0},{"i":0,"t":"m","dx":-1,"dy":0},{"i":0,"t":"m","dx":0,"dy":-1},{"i":0,"t":"m","dx":0,"dy":-1},{"i":0,"t":"m","dx":-1,"dy":0},{"i":0,"t":"m","dx":0,"dy":-1}]},"meta":{"score":34,"grade":"简单","version":3,"estimated":true,"confidence":"参考解结构估算，未证明最短，分数不是上下界","unsolved":true,"parts":{"depth":20.2,"planning":0,"endurance":0,"choice":13.3,"trap":13.3,"unique":0,"space":0},"hands":1,"depth":39,"scoringVersion":3}}
+{
+ "set": "_lab",
+ "id": "待分类-19",
+ "lvKey": "freedom-playable-19",
+ "name": "转角交接",
+ "origin": "四属性设计",
+ "note": "5×4 · 4 块 · 最短 39 步",
+ "source": "designed",
+ "level": {
+  "name": "转角交接",
+  "note": "5×4 · 4 块 · 最短 39 步",
+  "w": 5,
+  "h": 4,
+  "pieces": [
+   {
+    "id": "p0",
+    "x": 4,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "name": "领班",
+    "color": "#ffb03a",
+    "hero": true
+   },
+   {
+    "id": "p1",
+    "x": 1,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "name": "木箱",
+    "color": "#d9a441",
+    "onceOnly": true
+   },
+   {
+    "id": "p2",
+    "x": 1,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x1",
+    "name": "推车",
+    "color": "#8a7fd0",
+    "chainOnly": true
+   },
+   {
+    "id": "p3",
+    "x": 0,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "name": "挡桩",
+    "color": "#3f4756",
+    "lock": true
+   }
+  ],
+  "goals": [
+   {
+    "piece": "p0",
+    "cells": [
+     [
+      0,
+      0
+     ]
+    ],
+    "label": "领班到位"
+   },
+   {
+    "piece": "p1",
+    "cells": [
+     [
+      4,
+      3
+     ]
+    ],
+    "label": "木箱到位"
+   },
+   {
+    "piece": "p2",
+    "cells": [
+     [
+      4,
+      2
+     ]
+    ],
+    "label": "推车到位"
+   }
+  ],
+  "solvers": [
+   "bfs"
+  ]
+ },
+ "freedom": {
+  "base": 39,
+  "attrs": [
+   3,
+   1,
+   2,
+   0
+  ],
+  "pushes": 9,
+  "chains": 1,
+  "reverseBlocked": true,
+  "table": [
+   {
+    "i": 0,
+    "from": 3,
+    "to": 0,
+    "steps": null,
+    "visited": 1,
+    "meets": true
+   },
+   {
+    "i": 0,
+    "from": 3,
+    "to": 1,
+    "steps": null,
+    "visited": 1,
+    "meets": true
+   },
+   {
+    "i": 0,
+    "from": 3,
+    "to": 2,
+    "steps": null,
+    "visited": 1,
+    "meets": true
+   },
+   {
+    "i": 1,
+    "from": 1,
+    "to": 0,
+    "steps": null,
+    "visited": 303,
+    "meets": true
+   },
+   {
+    "i": 1,
+    "from": 1,
+    "to": 2,
+    "steps": 37,
+    "visited": 5474,
+    "meets": true
+   },
+   {
+    "i": 1,
+    "from": 1,
+    "to": 3,
+    "steps": 19,
+    "visited": 5798,
+    "meets": true
+   },
+   {
+    "i": 2,
+    "from": 2,
+    "to": 0,
+    "steps": null,
+    "visited": 17,
+    "meets": true
+   },
+   {
+    "i": 2,
+    "from": 2,
+    "to": 1,
+    "steps": 41,
+    "visited": 5756,
+    "meets": false
+   },
+   {
+    "i": 2,
+    "from": 2,
+    "to": 3,
+    "steps": 15,
+    "visited": 5655,
+    "meets": true
+   },
+   {
+    "i": 3,
+    "from": 0,
+    "to": 1,
+    "steps": 29,
+    "visited": 22596,
+    "meets": true
+   },
+   {
+    "i": 3,
+    "from": 0,
+    "to": 2,
+    "steps": 29,
+    "visited": 22601,
+    "meets": true
+   },
+   {
+    "i": 3,
+    "from": 0,
+    "to": 3,
+    "steps": 18,
+    "visited": 114196,
+    "meets": true
+   }
+  ]
+ },
+ "solution": {
+  "solver": "bfs",
+  "optimal": true,
+  "steps": 39,
+  "hands": 1,
+  "code": "!0223332210011230332210030013211210223323"
+ },
+ "meta": {
+  "score": 34,
+  "grade": "简单",
+  "version": 3,
+  "estimated": true,
+  "confidence": "参考解结构估算，未证明最短，分数不是上下界",
+  "unsolved": true,
+  "parts": {
+   "depth": 20.2,
+   "planning": 0,
+   "endurance": 0,
+   "choice": 13.3,
+   "trap": 13.3,
+   "unique": 0,
+   "space": 0
+  },
+  "hands": 1,
+  "depth": 39,
+  "scoringVersion": 3
+ }
+}

@@ -1,0 +1,219 @@
+{
+ "set": "待分类",
+ "id": "待分类-27",
+ "name": "借小力（临时名称）",
+ "origin": "",
+ "lvKey": null,
+ "note": "4×5 · 14 块 · 最短 18 步",
+ "tip": "4×5 · 12 块（8 块被动）· 单目标",
+ "source": null,
+ "level": {
+  "name": "借小力（临时名称）",
+  "w": 4,
+  "h": 5,
+  "goals": [
+   {
+    "piece": "p11",
+    "cells": [
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  ],
+  "pieces": [
+   {
+    "id": "p0",
+    "x": 1,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x2",
+    "color": "#f9cd7b",
+    "name": "",
+    "hero": false
+   },
+   {
+    "id": "p1",
+    "x": 0,
+    "y": 2,
+    "ori": 0,
+    "shape": "2x1",
+    "color": "#6858d5",
+    "name": "",
+    "hero": false,
+    "chainOnly": true
+   },
+   {
+    "id": "p2",
+    "x": 2,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#8a7fd0",
+    "name": "",
+    "hero": false,
+    "chainOnly": true
+   },
+   {
+    "id": "p3",
+    "x": 3,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#8a7fd0",
+    "name": "",
+    "hero": false,
+    "chainOnly": true
+   },
+   {
+    "id": "p4",
+    "x": 0,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#8a7fd0",
+    "name": "",
+    "hero": false,
+    "chainOnly": true
+   },
+   {
+    "id": "p5",
+    "x": 2,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#d9a441",
+    "name": "",
+    "hero": false
+   },
+   {
+    "id": "p6",
+    "x": 0,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#8a7fd0",
+    "name": "",
+    "hero": false,
+    "chainOnly": true
+   },
+   {
+    "id": "p7",
+    "x": 1,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#d9a441",
+    "name": "",
+    "hero": false
+   },
+   {
+    "id": "p8",
+    "x": 2,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x2",
+    "color": "#f9cd7b",
+    "name": "",
+    "hero": false
+   },
+   {
+    "id": "p9",
+    "x": 3,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#d9a441",
+    "name": "",
+    "hero": false
+   },
+   {
+    "id": "p10",
+    "x": 3,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#8a7fd0",
+    "name": "",
+    "hero": false,
+    "chainOnly": true
+   },
+   {
+    "id": "p11",
+    "x": 2,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#c030b4",
+    "name": "行",
+    "hero": true
+   },
+   {
+    "id": "p12",
+    "x": 0,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#d9a441",
+    "name": "",
+    "hero": false
+   },
+   {
+    "id": "p13",
+    "x": 3,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#8a7fd0",
+    "name": "",
+    "hero": false,
+    "chainOnly": true
+   }
+  ],
+  "note": "4×5 · 14 块 · 最短 18 步",
+  "solvers": [
+   "bfs"
+  ]
+ },
+ "meta": {
+  "score": 31,
+  "grade": "简单",
+  "depth": 18,
+  "hands": 14,
+  "states": 138294,
+  "paths": 24,
+  "waste": 9,
+  "same": 1.22,
+  "estimated": false,
+  "scoringVersion": 3,
+  "estimate": null,
+  "parts": {
+   "depth": 9.4,
+   "planning": 9.7,
+   "endurance": 0,
+   "choice": 11.7,
+   "trap": 11.7,
+   "unique": 0,
+   "space": 0
+  },
+  "version": 3,
+  "unsolved": false,
+  "confidence": "结构估计",
+  "cognition": {
+   "active": 7,
+   "switches": 13,
+   "revisits": 7,
+   "retreats": 1,
+   "maxSetup": 3,
+   "temptation": 28.8
+  }
+ },
+ "solution": {
+  "solver": "bfs-optimal",
+  "optimal": true,
+  "steps": 18,
+  "hands": 14,
+  "code": "!52!81!931!C0!B3!50!013!72!53!B2!811!00!B33!02"
+ }
+}

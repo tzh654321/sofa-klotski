@@ -14,6 +14,7 @@ const SH = require('../shapes.js');
 
 const ROOT = path.join(__dirname, '..', 'levels');
 const LIST = require('./inbox/new-levels.js');
+const LIO = require('./levelio.js');
 const DRY = process.argv.indexOf('--dry') >= 0;
 
 /* ══════════ 命名 / 配色（同一关一套词汇；用户存档的原名进 note） ══════════ */
@@ -186,8 +187,7 @@ function analyze(lv) {
       states: res.states, paths: res.paths,
       waste: res.interference ? res.interference.waste : null,
       same: res.interference ? res.interference.same : null,
-      estimated: !!(res.truncated || (d && d.estimated)),
-      ms: Date.now() - t0
+      estimated: !!(res.truncated || (d && d.estimated))
     };
     if (out.solution && res.depth > 0 && res.depth < out.solution.steps) {
       out.solution.steps = res.depth;
@@ -269,7 +269,7 @@ for (const e of LIST) {
     level: lv, meta: an.meta, solution: an.solution
   };
   if (e.hrs) rec.hrsFrom = e.hrs.name;
-  fs.writeFileSync(path.join(ROOT, e.set, file), JSON.stringify(rec, null, 1) + '\n', 'utf8');
+  fs.writeFileSync(path.join(ROOT, e.set, file), LIO.recText(rec), 'utf8');
   dirty.add(e.set);
   added++;
 }

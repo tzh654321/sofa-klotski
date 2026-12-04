@@ -1,3 +1,4 @@
+const LIO = require('./levelio.js');
 /* 把一个「裸关卡 JSON」（编辑器里导出的那份：只有 name/w/h/goals/pieces）导入成关卡记录
  *
  *   node tools/import-json.js <文件.json> --set 待分类 --name 一心二用 [--note "说明"] [--dry]
@@ -131,8 +132,7 @@ const meta = d ? {
     active: res.cognition.active, switches: res.cognition.switches,
     revisits: res.cognition.revisits, retreats: res.cognition.retreats,
     maxSetup: res.cognition.maxSetup, temptation: +(+res.cognition.temptation).toFixed(2)
-  } : null,
-  ms: Date.now() - t0
+  } : null
 } : null;
 
 console.log((d ? d.score + ' 分 · ' + d.grade : '无分') +
@@ -168,6 +168,6 @@ const rec = {
 };
 const out = num + '_' + name + '.json';
 fs.mkdirSync(dirOf(set), { recursive: true });
-fs.writeFileSync(path.join(dirOf(set), out), JSON.stringify(rec, null, 1) + '\n', 'utf8');
+fs.writeFileSync(path.join(dirOf(set), out), LIO.recText(rec), 'utf8');
 console.log('已写入 levels/' + (set === SET_ROOT ? '' : set + '/') + out);
 console.log('记得跑 node tools/build-levelpacks.js');

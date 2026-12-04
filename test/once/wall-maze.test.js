@@ -1,5 +1,5 @@
 /* 「狼烟四起2-1」回归：社区 LURD 文本关 → 推箱子记关法（社区关配色 + 去外墙）
- *   node test/wall-maze.test.js
+ *   node test/once/wall-maze.test.js
  *
  * 来源：社区文本关「狼烟四起 2-1」（作者 Zou Yongzhong 20603）。字符表按社区通行写法：
  *   @ 人 / + 人在目标点 / $ 箱子 / * 箱子在目标点 / # 墙 / . 目标点 / - _ 空格 空地
@@ -21,7 +21,8 @@ const ok = (c, m, x) => {
 };
 
 const FILE = path.join(__dirname, '..', '..', 'levels', '推箱子', '09_狼烟四起2-1.json');
-const rec = JSON.parse(fs.readFileSync(FILE, 'utf8'));
+// 解法在文件里是**压缩串**（solution.code），要 levelio 解回 moves 才能逐步回放
+const rec = require('../../tools/levelio.js').read(FILE);
 const lv = rec.level;
 const raw = resolve(JSON.parse(JSON.stringify(lv)));
 const L = K.parse(raw), st = K.initialState(raw);

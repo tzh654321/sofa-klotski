@@ -19,7 +19,8 @@ const ok = (c, m, x) => {
     : (fail++, console.log('  FAIL  ' + m + (x !== undefined ? ' -> ' + JSON.stringify(x) : '')));
 };
 
-const rec = JSON.parse(fs.readFileSync(FILE, 'utf8'));
+// 解法在文件里是**压缩串**（solution.code），要 levelio 解回 moves 才能逐步回放
+const rec = require('../../tools/levelio.js').read(FILE);
 const lv = rec.level;
 const raw = resolve(JSON.parse(JSON.stringify(lv)));
 const L = K.parse(raw);

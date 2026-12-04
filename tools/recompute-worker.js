@@ -1,3 +1,4 @@
+const LIO = require('./levelio.js');
 /* 重算一关的难度与解法，写回 json（由 tools/recompute.js 派活；一次只接一个任务）
  *   IPC：{ file, cap } → { ok, file, name, meta }
  */
@@ -8,7 +9,7 @@ const SH = require('../shapes.js');
 process.on('message', job => {
   const t0 = Date.now();
   try {
-    const rec = JSON.parse(fs.readFileSync(job.file, 'utf8'));
+    const rec = LIO.read(job.file);      // hydrate：solution.code → 惰性 moves
     const lv = rec.level || {};
     const goals = lv.goals || [];
     if (!goals.length || !lv.pieces || !lv.pieces.length) {
@@ -44,8 +45,7 @@ process.on('message', job => {
           revisits: res.cognition.revisits, retreats: res.cognition.retreats,
           maxSetup: res.cognition.maxSetup,
           temptation: +(+res.cognition.temptation).toFixed(2)
-        } : null,
-        ms: Date.now() - t0
+        } : null
       };
       if (res.estimate) sol = {solver:'budget-estimate',optimal:false,steps:res.estimate.steps,
         hands:res.estimate.hands,moves:res.estimate.moves};
@@ -73,7 +73,7 @@ process.on('message', job => {
     // keepSolution：关卡自带的参考解（如刻意绕路的长解）要保留，重算只更新 meta。
     // 避免通用 BFS 的最短解把它覆盖掉 —— 这类关的"手数"就体现在自带解里。
     if (!rec.keepSolution) rec.solution = sol;
-    fs.writeFileSync(job.file, JSON.stringify(rec, null, 1) + '\n', 'utf8');
+    fs.writeFileSync(job.file, LIO.recText(rec), 'utf8');
     process.send({ ok: true, file: job.file, name: rec.name, meta, sol: !!sol, ms: Date.now() - t0 });
   } catch (e) {
     process.send({ ok: false, file: job.file, err: String((e && e.message) || e), ms: Date.now() - t0 });

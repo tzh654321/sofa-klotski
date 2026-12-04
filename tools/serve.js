@@ -223,7 +223,7 @@ function createServer(opts) {
       source: 'editor', level,
       meta: body.meta || null, solution: body.solution || null
     };
-    PK.atomicWrite(dst, JSON.stringify(rec, null, 1) + '\n');
+    PK.atomicWrite(dst, require('./levelio.js').recText(rec));
     return finish({ key: rec.lvKey || rec.id, file: PK.relFile(set, file) });
   }
 
@@ -263,7 +263,7 @@ function createServer(opts) {
     const moved = path.resolve(dst) !== path.resolve(f.abs);
     if (moved && fs.existsSync(dst))
       throw new HttpError(409, '目标文件名已被占用：' + newSet + '/' + newFile);
-    PK.atomicWrite(dst, JSON.stringify(rec, null, 1) + '\n');
+    PK.atomicWrite(dst, require('./levelio.js').recText(rec));
     if (moved) trashFile(oldSet, oldFile);
     return finish({ key: rec.lvKey || rec.id, file: PK.relFile(newSet, newFile) });
   }

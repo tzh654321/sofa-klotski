@@ -17,8 +17,8 @@ const ok = (c, m, x) => { c ? (pass++, console.log('  ok  ' + m)) : (fail++, con
   const txt = s => ev('document.querySelector("' + s + '").textContent.trim()');
 
   console.log('\n[1] http 下 Worker 可用、PDB 脚本已加载');
-  ok(await ev('typeof Puzzle15PDB === "object"'), 'pdb15.js 已加载');
-  ok(await ev('p15WorkerOK()') === true, 'Worker 可用');
+  ok(await ev('typeof Puzzle15PDB === "object"'), 'solvers/p15-pdb.js 已加载');
+  ok(await ev('(function(){try{const w=new Worker("solvers/p15-worker.js");w.terminate();return true}catch(e){return false}})()') === true, 'Worker 可用');
 
   console.log('\n[2] 载入十五子并跑最短解（首次会造 4 张模式库）');
   await ev('document.getElementById("btnN15").click()'); await sleep(300);
@@ -29,9 +29,9 @@ const ok = (c, m, x) => { c ? (pass++, console.log('  ok  ' + m)) : (fail++, con
   await ev('st = K.scramble(L, K.initialState(raw), 12); render(); updateUI();');
   await sleep(150);
   const t0 = Date.now();
-  await ev('document.getElementById("btnOpt").click()');
+  await ev('(function(){const p=document.getElementById("svPick");p.value="p15:opt";p.onchange({target:p});document.getElementById("btnSolve").click();})()');
   await sleep(1200);
-  const mid = await txt('#p15Msg');
+  const mid = await txt('#svMsg');
   console.log('     1.2s 时面板：' + mid);
   ok(/模式库|搜索中/.test(mid), '期间有进度提示（主线程没被卡死）', mid);
   // 等出结果
@@ -45,7 +45,7 @@ const ok = (c, m, x) => { c ? (pass++, console.log('  ok  ' + m)) : (fail++, con
   ok(/^\d+ 手$/.test(steps), '给出最短手数', steps);
   const msg = await txt('#svMsg');
   ok(/已证明最短/.test(msg), '明确说明已证明最短', msg.slice(0, 60));
-  const pdbs = await ev('JSON.stringify(p15Pdbs && p15Pdbs.map(p=>[p.k,p.size,p.maxD]))');
+  const pdbs = await ev('JSON.stringify((SOLVERS.get("p15")||{}).pdbs)');
   console.log('     模式库 ' + pdbs);
   ok(pdbs.indexOf('5,5765760') > 0 || pdbs.indexOf('5765760') > 0, '含 5 数字那张表(5,765,760)', pdbs);
 
@@ -55,7 +55,7 @@ const ok = (c, m, x) => { c ? (pass++, console.log('  ok  ' + m)) : (fail++, con
 
   console.log('\n[4] 打乱成深局面后最短解仍可用（这次模式库已有缓存）');
   await ev('reset()'); await sleep(300);           // 复位 = 随机打乱 300 步
-  await ev('document.getElementById("btnOpt").click()');
+  await ev('(function(){const p=document.getElementById("svPick");p.value="p15:opt";p.onchange({target:p});document.getElementById("btnSolve").click();})()');
   let steps2 = '', w2 = 0;
   while (w2 < 60000) {
     steps2 = await txt('#svSteps');

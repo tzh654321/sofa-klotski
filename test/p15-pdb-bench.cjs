@@ -1,4 +1,4 @@
-const P=require('../puzzle15.js'),B=require('./puzzle15-baseline.cjs'),D=require('../pdb15.js'),assert=require('node:assert/strict');
+const P=require('../solvers/p15-core.js'),B=require('./puzzle15-baseline.cjs'),D=require('../solvers/p15-pdb.js'),assert=require('node:assert/strict');
 const cases=require('./p15-benchmark.json');
 const pdbs=[[1,2,3,4],[5,9,13],[6,7,8,10,14],[11,12,15]].map(t=>D.build(t));
 const rows=[];

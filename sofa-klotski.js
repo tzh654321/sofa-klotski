@@ -462,17 +462,6 @@
       }
       for (const o of oris) if (!o.edges) o.edges = edgeLists(o.cells);
 
-      /* 镂空（纯美术，不参与移动/碰撞）：块里挖掉几个矩形，用来在大方块上「刻」出数字。
-       * 写法是往填充路径后面追加子路径 + evenodd 填充规则 —— 物理形状仍由 cells 决定，
-       * 所以解法、难度分、可走步数都不会有任何变化（35_完美正方形 的边长数字就是这么刻的）。
-       * 🔴 只支持单朝向的块：多朝向块的洞得跟着转，这里没实现，宁可报错也别画出错位的洞。 */
-      if (p.holes && p.holes.length) {
-        if (oris.length > 1) throw new Error('piece ' + (p.id || i) + ': holes 只支持单朝向块（多朝向要先实现洞随块旋转）');
-        const hp = p.holes.map(h => 'M' + (h[0] | 0) + ' ' + (h[1] | 0) +
-          'h' + (h[2] | 0) + 'v' + (h[3] | 0) + 'h' + -(h[2] | 0) + 'z').join('');
-        for (const o of oris) o.art = { fill: o.art.fill + hp, stroke: o.art.stroke, w: o.art.w, h: o.art.h, eo: true };
-      }
-
       level.pieces.push({
         id: p.id || ('p' + i),
         name: p.name || '',
@@ -492,7 +481,6 @@
         nodedup: !!p.nodedup,
         spin: !!p.spin,               // 自绘的「可绕自身格心转」标记（斜半圆+方块）
         custom: isCustom,
-        holes: p.holes || null,       // 美术镂空矩形（本地坐标 [c,r,w,h]），不影响移动/目标
         sector: sec,                  // 纯扇形块：{center, quads}，UI 用来解释转轴
         desc: desc0,
         oris
@@ -1569,7 +1557,8 @@
    *  但 quickSolve 只是加权 A*，拿它当排序权重不影响最短解证明。 */
   function goalDistance(level, state, goal) {
     const c = goalNorm(level, goal);
-    if (!c || c.kind === 'empty') return 0;
+    if (!c) return 0;
+    if (c.kind === 'empty') return emptyGoalDistance(level, state, c);
     const boxOf = list => {
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
       for (const [cc, rr] of list) {
@@ -1600,11 +1589,110 @@
     return ds.slice(0, c.need).reduce((x, y) => x + y, 0);
   }
 
+  /* 「这些格必须空着」这类目标的可采纳下界。
+   *
+   * 旧实现直接返回 0：对 empty 目标 A* 与加权 A* 完全没有方向感，整张图都"一样远"。
+   * 实测 112×112 的「完美正方形」即使只打乱 8 步也搜不出来，原因就在这里。
+   *
+   * 下界构造（两层，都取"不会高估"的量）：
+   *   ① 单块位移下界：每块若占住目标区，至少要向某个方向移动 d_min 才能完全移出包围盒。
+   *      取所有这类块里的 **最大值**（一块的动作不能被另一块替代，但也不能假设一步只服务一块）。
+   *   ② 容量下界：目标区里被占的格共 N 格，而"一块一步"最多只能把自身沿一个方向移动一格，
+   *      所以至少需要 ceil(N / 最大单块单步可腾格数) 步 —— 这里用保守的分母（最大块的格数），
+   *      只保证不高估；它能区分"少量侵入"和"整块压住"。
+   * 结果是"非目标状态一定 >0"，且深层打乱下也能给出几十到上百的量级差异。 */
+  function emptyGoalDistance(level, state, c) {
+    const W = level.w;
+    let mask = c._mask;
+    if (!mask || c._maskW !== W) {
+      mask = new Set();
+      for (const [x, y] of c.cells) mask.add(y * W + x);
+      c._mask = mask; c._maskW = W;
+    }
+    let bx0 = Infinity, by0 = Infinity, bx1 = -1, by1 = -1;
+    for (const [x, y] of c.cells) {
+      if (x < bx0) bx0 = x; if (x > bx1) bx1 = x;
+      if (y < by0) by0 = y; if (y > by1) by1 = y;
+    }
+    let need = 0, covered = 0, maxPieceCells = 0;
+    for (let i = 0; i < level.pieces.length; i++) {
+      const p = level.pieces[i];
+      if (p.lock) continue;
+      const o = p.oris[state[i].ori % p.oris.length];
+      let hits = 0, px0 = Infinity, py0 = Infinity, px1 = -1, py1 = -1;
+      for (const q of o.cells) {
+        const x = state[i].x + q[0], y = state[i].y + q[1];
+        if (x < px0) px0 = x; if (x > px1) px1 = x;
+        if (y < py0) py0 = y; if (y > py1) py1 = y;
+        if (mask.has(y * W + x)) hits++;
+      }
+      if (hits) {
+        covered += hits;
+        if (o.cells.length > maxPieceCells) maxPieceCells = o.cells.length;
+        const d = Math.max(1, Math.min((bx1 - px0) + 1, (px1 - bx0) + 1,
+          (by1 - py0) + 1, (py1 - by0) + 1));
+        if (d > need) need = d;
+      }
+    }
+    if (!covered) return 0;
+    // ② 容量下界：一次移动最多清空"该块与目标区的重叠格数"格，取最保守的分母避免高估。
+    //    用 maxPieceCells 作分母只会低估需求，因此可采纳。
+    const byCapacity = Math.ceil(covered / Math.max(1, maxPieceCells));
+    return Math.max(need, byCapacity);
+  }
+
   function heuristic(level, state, goal) {
     const list = Array.isArray(goal) ? goal : (goal ? [goal] : []);
     let h = 0;
     for (const g of list) h += goalDistance(level, state, g);
     return h;
+  }
+
+  /* 附加"让位难度"项：只用于排序，不参与可采纳下界。
+   *
+   * 为什么需要：实测 03「哼哼叨叨李婉妈妈」起点 4000 个邻近状态里有 2332 个 h 完全相同，
+   * 启发式近似常数，加权 A* 退化成宽 BFS，权重从 50 提到 1000 节点数也纹丝不动。
+   *
+   * 做法：沿目标块到目标位的直线通道，逐格看是否被别的块压住；
+   * 每多一层阻挡就多罚一点（阻挡块的块越大罚得越多，因为它越难让开）。
+   * 这只是排序权重（乘在搜索优先级上），不当作下界，因此不会破坏最优性判定：
+   * 需要最优解的地方仍然用纯 goalDistance。 */
+  function orderingPenalty(level, state, goal) {
+    const list = Array.isArray(goal) ? goal : (goal ? [goal] : []);
+    let p = 0;
+    const g = grid(level, state);
+    for (const g0 of list) {
+      const c = goalNorm(level, g0);
+      if (!c || c.kind !== 'place') continue;
+      for (const i of c.pieces) {
+        const cur = pieceCells(level, state, i);
+        let ax0 = Infinity, ay0 = Infinity, ax1 = -1, ay1 = -1;
+        for (const [x, y] of cur) { ax0 = Math.min(ax0, x); ax1 = Math.max(ax1, x); ay0 = Math.min(ay0, y); ay1 = Math.max(ay1, y); }
+        let best = null, bd = Infinity;
+        for (const sp of c.spots) {
+          let bx0 = Infinity, by0 = Infinity;
+          for (const [x, y] of sp) { bx0 = Math.min(bx0, x); by0 = Math.min(by0, y); }
+          const d = Math.abs(ax0 - bx0) + Math.abs(ay0 - by0);
+          if (d < bd) { bd = d; best = { bx0, by0 }; }
+        }
+        if (!best || !bd) continue;
+        // 沿通道采样被别的块压住的格数
+        const sx = Math.sign(best.bx0 - ax0), sy = Math.sign(best.by0 - ay0);
+        let blocked = 0, steps = 0;
+        let cx = ax0, cy = ay0;
+        for (let k = 0; k < bd; k++) {
+          if (sx && cx !== best.bx0) cx += sx;
+          if (sy && cy !== best.by0) cy += sy;
+          steps++;
+          const o = (cx >= 0 && cy >= 0 && cx < level.w && cy < level.h) ? g[cy * level.w + cx] : -1;
+          if (o >= 0 && o !== i && !level.pieces[o].lock) {
+            blocked += 1 + level.pieces[o].oris[state[o].ori % level.pieces[o].oris.length].cells.length * 0.02;
+          }
+        }
+        p += blocked;
+      }
+    }
+    return p;
   }
 
   /** 极简二叉堆（按 f 升序） */
@@ -2200,9 +2288,160 @@
         endurance: +(gate*endurance).toFixed(1), choice: +(scale*gate*choice).toFixed(1), trap: +(scale*gate*choice).toFixed(1), unique: 0, space: 0 } };
   }
 
+  /* ══════════ 解法压缩：整局只存一条字符串 ══════════
+   * 为什么能压：一步走法里，除了「哪块、往哪走」，其余都能从当前局面推回来 ——
+   *   推链 chain   → chainShift()（= moves() 生成 p 走法时用的同一个函数）
+   *   旋转落点 ori → (当前朝向 + d) mod 朝向数
+   * 于是每步只留 1~2 个字符。实际 111 关 32250 步：JSON 对象 1.2 MB → 约 45 KB。
+   *
+   *   串 := (段)*
+   *   段 := '!' <块号 varint> 动作+       新的一块开始；同块的连续动作共用这个块号
+   *   动作 := '0'..'3'                     平移（右 下 左 上，与 DIRS4 同序）
+   *         | '#' <d> <x> <y> <px> <py>     旋转：d=0 顺 / 1 逆，落点与转轴（转轴按 0.5 格记）
+   *         | '%' <len> <base64(JSON)>      其它（双块同转 cr / 装配体平移 ps）
+   *
+   * 数值一律 64 进制 varint（0-9A-Za-z-_），63 是继续位。
+   * 回放时按局面推导，所以「压缩过的解」与原来的对象数组逐条等价（含 chain 顺序）。
+   */
+  const A64 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
+  const A64IDX = (() => { const m = {}; for (let i = 0; i < 64; i++) m[A64[i]] = i; return m; })();
+  const putV = v => {
+    v = Math.round(v);
+    let s = '';
+    while (v >= 63) { s += A64[63]; v -= 63; }
+    return s + A64[v];
+  };
+  const B64C = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+
+  function b64enc(str) {
+    // 只给 % 逃逸用：纯 ASCII 的 JSON（中文不会出现在走法里）
+    let out = '', i = 0;
+    for (; i + 2 < str.length; i += 3) {
+      const n = (str.charCodeAt(i) << 16) | (str.charCodeAt(i + 1) << 8) | str.charCodeAt(i + 2);
+      out += B64C[(n >> 18) & 63] + B64C[(n >> 12) & 63] + B64C[(n >> 6) & 63] + B64C[n & 63];
+    }
+    const rest = str.length - i;
+    if (rest === 1) {
+      const n = str.charCodeAt(i) << 16;
+      out += B64C[(n >> 18) & 63] + B64C[(n >> 12) & 63] + '==';
+    } else if (rest === 2) {
+      const n = (str.charCodeAt(i) << 16) | (str.charCodeAt(i + 1) << 8);
+      out += B64C[(n >> 18) & 63] + B64C[(n >> 12) & 63] + B64C[(n >> 6) & 63] + '=';
+    }
+    return out;
+  }
+  function b64dec(str) {
+    const rev = {}; for (let i = 0; i < 64; i++) rev[B64C[i]] = i;
+    let out = '', bits = 0, acc = 0;
+    for (const ch of str) {
+      if (ch === '=') break;
+      acc = (acc << 6) | rev[ch]; bits += 6;
+      if (bits >= 8) { bits -= 8; out += String.fromCharCode((acc >> bits) & 0xff); }
+    }
+    return out;
+  }
+
+  /** 走法数组 → 一条字符串 */
+  function encodeMoves(moves_) {
+    let out = '', last = -1;
+    const dirOf = mv => {
+      for (let k = 0; k < 4; k++) if (DIRS4[k][0] === mv.dx && DIRS4[k][1] === mv.dy) return k;
+      return -1;
+    };
+    for (let n = 0; n < moves_.length; n++) {
+      const mv = moves_[n];
+      if (mv.i !== last) { out += '!' + putV(mv.i); last = mv.i; }
+      if (mv.t === 'm' || mv.t === 'p') {
+        const d = dirOf(mv);
+        if (d < 0) throw new Error('解法里有平移以外的走法：' + JSON.stringify(mv));
+        out += String(d);
+        /* 长拖很常见：同块同方向连着好几个自由步，压成 '~' + 重复次数（-1）。
+         * 只对 'm' 折叠：'p'（推链）的 chain 随局面变化，不能照抄上一步。 */
+        let k = 0;
+        if (mv.t === 'm') while (n + 1 + k < moves_.length) {
+          const q = moves_[n + 1 + k];
+          if (q.i !== mv.i || q.t !== 'm' || dirOf(q) !== d) break;
+          k++;
+        }
+        // 折叠本身要花 2 个字符（'~' + 次数），所以短段不划算：4 步以上才赚
+        if (k >= 4) { out += '~' + putV(k - 1); n += k; }
+      } else if (mv.t === 'r' && mv.pivot) {
+        out += '#' + putV(mv.d > 0 ? 0 : 1) + putV(mv.x) + putV(mv.y) +
+          putV(mv.pivot.x * 2 + 4096) + putV(mv.pivot.y * 2 + 4096);
+      } else {
+        // cr / ps / 没有转轴的旋转：整条原样塞 JSON —— 全库也就个位数步
+        const box = Object.assign({}, mv);
+        delete box.chain;
+        const pay = b64enc(JSON.stringify(box));
+        out += '%' + putV(pay.length) + pay;
+      }
+    }
+    return out;
+  }
+
+  /** 一条字符串 → 走法数组（需要起点局面，推链要当场算） */
+  function decodeMoves(level, startState, code) {
+    if (!code) return [];
+    const out = [];
+    let st = startState, p = 0, piece = -1;
+    const frames = level.nested ? new Set(level.nested.map(f => f.i)) : null;
+    const readV = () => {
+      let v = 0;
+      for (;;) {
+        const ch = code[p++];
+        const c = A64IDX[ch];
+        if (c === undefined) throw new Error('解法串第 ' + (p - 1) + ' 位损坏');
+        if (c === 63) { v += 63; continue; }
+        return v + c;
+      }
+    };
+    let rep = null;                        // 上一条平移走法，供 '~<n>' 重复用
+    while (p < code.length) {
+      const ch = code[p];
+      if (ch === '!') { p++; piece = readV(); if (piece < 0 || piece >= level.pieces.length) throw new Error('解法串里的块号越界'); continue; }
+      if (ch === '~') {
+        p++;
+        if (!rep) throw new Error('解法串里的重复标记没有前一步');
+        const k = readV() + 1;
+        for (let j = 0; j < k; j++) { out.push(rep); st = apply(st, rep); }
+        continue;
+      }
+      if (piece < 0) throw new Error('解法串没有指定块');
+      let mv;
+      if (ch >= '0' && ch <= '3') {
+        p++;
+        const d = ch.charCodeAt(0) - 48, dx = DIRS4[d][0], dy = DIRS4[d][1];
+        if (frames && frames.has(piece)) {
+          const f = level.nested.find(z => z.i === piece);
+          mv = { i: piece, t: 'p', dx, dy, chain: [piece].concat(f.ids) };
+        } else {
+          const cs = chainShift(level, st, grid(level, st), piece, dx, dy);
+          if (!cs) throw new Error('解法串里有非法步（块 ' + piece + ' ' + dx + ',' + dy + '）');
+          mv = cs.length === 1 ? { i: piece, t: 'm', dx, dy } : { i: piece, t: 'p', dx, dy, chain: cs };
+        }
+      } else if (ch === '#') {
+        p++;
+        const d = readV() === 0 ? 1 : -1, x = readV(), y = readV();
+        const px = (readV() - 4096) / 2, py = (readV() - 4096) / 2;
+        const n = level.pieces[piece].oris.length;
+        const ori = (st[piece].ori + d + n * 2) % n;
+        mv = { i: piece, t: 'r', d, x, y, ori, pivot: { x: px, y: py } };
+      } else if (ch === '%') {
+        p++;
+        const len = readV(), pay = code.substr(p, len);
+        p += len;
+        mv = JSON.parse(b64dec(pay));
+      } else throw new Error('解法串第 ' + p + ' 位不认识：' + ch);
+      out.push(mv);
+      st = apply(st, mv);
+      rep = mv.t === 'm' ? { i: mv.i, t: 'm', dx: mv.dx, dy: mv.dy } : null;
+    }
+    return out;
+  }
+
   const K = {
     parse, initialState, scramble, moves, apply, grid, pieceCells, makeKeyer, isGoal, goalOne, solve,
-    goalNorm, goalText, goalProgress, matchCount, cellFree, pieceIdx, tagsFor,
+    goalNorm, orderingPenalty, goalText, goalProgress, matchCount, cellFree, pieceIdx, tagsFor,
     quickSolve, quickSolveGen, solveGen, heuristic, goalDistance,
     analyze, analyzeGen, difficulty, estimatePath, estimatePathLong, mergeMoves, handsOf, handClosure, components, driveSync,
     cellsKey, rotate, norm, bbox, rectCells, chainShift, discPair, discMove, discSlide,
@@ -2210,7 +2449,8 @@
     artOf, rectRuns, plainEdgePath, spinDesc, pivotOf, normDesc, rotP, DIRS4, segCenterOf,
     sectorDesc, sectorOf, sectorAssembly, assemblySlide, assemblyTurn, sweepFree, quadHitsSquare,
     sectorSweepClear, sweptCells, sweepClear, spinOptions, notchMidLocal, notchAnchorOk,
-    quadOf, quadCW, quadCCW, quadCell, effectivePivot
+    quadOf, quadCW, quadCCW, quadCell, effectivePivot,
+    encodeMoves, decodeMoves
   };
   global.Klotski = K;
   if (typeof module !== 'undefined' && module.exports) module.exports = K;

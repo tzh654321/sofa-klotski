@@ -10,7 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const K = require('../sofa-klotski.js');
 const { resolve, SEMI_CELLS } = require('../shapes.js');
-const LV = require('../levels.js');
+const LV = require('../lib/legacy-keys.js');
 
 const CAP = 220000;
 const clone = o => JSON.parse(JSON.stringify(o));

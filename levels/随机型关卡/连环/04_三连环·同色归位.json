@@ -1,0 +1,1580 @@
+{
+ "set": "随机型关卡",
+ "id": "随机型关卡-04",
+ "lvKey": "随机型关卡-04",
+ "name": "三连环·同色归位（七黑）",
+ "origin": "11×11 三环互相错位穿插，7 块黑墙",
+ "note": "11×11 · 单空位连环 72 块",
+ "source": "editor",
+ "tip": "11×11 三环 · 65 块 · 只要求颜色归位",
+ "level": {
+  "name": "三连环·同色归位（七黑）",
+  "w": 11,
+  "h": 11,
+  "goals": [
+   {
+    "pieces": [
+     "u23",
+     "u24",
+     "u25",
+     "u26",
+     "u27",
+     "u35",
+     "u36",
+     "u37",
+     "u38",
+     "u40",
+     "u43",
+     "u44",
+     "u45",
+     "u46",
+     "u48",
+     "u49",
+     "u50",
+     "u51",
+     "u52",
+     "u54",
+     "u55",
+     "u56"
+    ],
+    "spots": [
+     [
+      [
+       0,
+       0
+      ]
+     ],
+     [
+      [
+       0,
+       1
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ]
+     ],
+     [
+      [
+       0,
+       3
+      ]
+     ],
+     [
+      [
+       0,
+       4
+      ]
+     ],
+     [
+      [
+       4,
+       0
+      ]
+     ],
+     [
+      [
+       3,
+       0
+      ]
+     ],
+     [
+      [
+       2,
+       0
+      ]
+     ],
+     [
+      [
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       0,
+       5
+      ]
+     ],
+     [
+      [
+       0,
+       6
+      ]
+     ],
+     [
+      [
+       1,
+       6
+      ]
+     ],
+     [
+      [
+       2,
+       6
+      ]
+     ],
+     [
+      [
+       3,
+       6
+      ]
+     ],
+     [
+      [
+       5,
+       6
+      ]
+     ],
+     [
+      [
+       6,
+       6
+      ]
+     ],
+     [
+      [
+       6,
+       5
+      ]
+     ],
+     [
+      [
+       6,
+       4
+      ]
+     ],
+     [
+      [
+       6,
+       3
+      ]
+     ],
+     [
+      [
+       6,
+       1
+      ]
+     ],
+     [
+      [
+       6,
+       0
+      ]
+     ],
+     [
+      [
+       5,
+       0
+      ]
+     ]
+    ],
+    "need": 22
+   },
+   {
+    "pieces": [
+     "u39",
+     "u53",
+     "u57",
+     "u58",
+     "u59",
+     "u60",
+     "u62",
+     "u63",
+     "u64",
+     "u65",
+     "u66",
+     "u67",
+     "u68",
+     "u69",
+     "u70",
+     "u71",
+     "u72",
+     "u73",
+     "u74",
+     "u76",
+     "u77",
+     "u78"
+    ],
+    "spots": [
+     [
+      [
+       2,
+       2
+      ]
+     ],
+     [
+      [
+       6,
+       2
+      ]
+     ],
+     [
+      [
+       3,
+       2
+      ]
+     ],
+     [
+      [
+       4,
+       2
+      ]
+     ],
+     [
+      [
+       5,
+       2
+      ]
+     ],
+     [
+      [
+       2,
+       3
+      ]
+     ],
+     [
+      [
+       2,
+       4
+      ]
+     ],
+     [
+      [
+       2,
+       5
+      ]
+     ],
+     [
+      [
+       2,
+       7
+      ]
+     ],
+     [
+      [
+       2,
+       8
+      ]
+     ],
+     [
+      [
+       3,
+       8
+      ]
+     ],
+     [
+      [
+       4,
+       8
+      ]
+     ],
+     [
+      [
+       5,
+       8
+      ]
+     ],
+     [
+      [
+       6,
+       8
+      ]
+     ],
+     [
+      [
+       7,
+       8
+      ]
+     ],
+     [
+      [
+       8,
+       8
+      ]
+     ],
+     [
+      [
+       8,
+       7
+      ]
+     ],
+     [
+      [
+       8,
+       6
+      ]
+     ],
+     [
+      [
+       8,
+       5
+      ]
+     ],
+     [
+      [
+       8,
+       3
+      ]
+     ],
+     [
+      [
+       8,
+       2
+      ]
+     ],
+     [
+      [
+       7,
+       2
+      ]
+     ]
+    ],
+    "need": 22
+   },
+   {
+    "pieces": [
+     "u47",
+     "u75",
+     "u79",
+     "u80",
+     "u81",
+     "u82",
+     "u83",
+     "u84",
+     "u85",
+     "u86",
+     "u87",
+     "u88",
+     "u90",
+     "u91",
+     "u92",
+     "u93",
+     "u94",
+     "u95",
+     "u96",
+     "u97",
+     "u98"
+    ],
+    "spots": [
+     [
+      [
+       4,
+       6
+      ]
+     ],
+     [
+      [
+       8,
+       4
+      ]
+     ],
+     [
+      [
+       4,
+       4
+      ]
+     ],
+     [
+      [
+       4,
+       5
+      ]
+     ],
+     [
+      [
+       4,
+       7
+      ]
+     ],
+     [
+      [
+       4,
+       9
+      ]
+     ],
+     [
+      [
+       4,
+       10
+      ]
+     ],
+     [
+      [
+       5,
+       10
+      ]
+     ],
+     [
+      [
+       6,
+       10
+      ]
+     ],
+     [
+      [
+       7,
+       10
+      ]
+     ],
+     [
+      [
+       8,
+       10
+      ]
+     ],
+     [
+      [
+       9,
+       10
+      ]
+     ],
+     [
+      [
+       10,
+       9
+      ]
+     ],
+     [
+      [
+       10,
+       8
+      ]
+     ],
+     [
+      [
+       10,
+       7
+      ]
+     ],
+     [
+      [
+       10,
+       6
+      ]
+     ],
+     [
+      [
+       10,
+       5
+      ]
+     ],
+     [
+      [
+       10,
+       4
+      ]
+     ],
+     [
+      [
+       9,
+       4
+      ]
+     ],
+     [
+      [
+       7,
+       4
+      ]
+     ],
+     [
+      [
+       5,
+       4
+      ]
+     ]
+    ],
+    "need": 21
+   }
+  ],
+  "pieces": [
+   {
+    "id": "u23",
+    "x": 0,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u24",
+    "x": 0,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u25",
+    "x": 0,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u26",
+    "x": 0,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u27",
+    "x": 0,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u35",
+    "x": 4,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u36",
+    "x": 3,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u37",
+    "x": 2,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u38",
+    "x": 1,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u39",
+    "x": 2,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#52c41a",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u40",
+    "x": 0,
+    "y": 5,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u43",
+    "x": 0,
+    "y": 6,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u44",
+    "x": 1,
+    "y": 6,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u45",
+    "x": 2,
+    "y": 6,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u46",
+    "x": 3,
+    "y": 6,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u47",
+    "x": 4,
+    "y": 6,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1890ff",
+    "name": "",
+    "hero": false,
+    "ring": 2
+   },
+   {
+    "id": "u48",
+    "x": 5,
+    "y": 6,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u49",
+    "x": 6,
+    "y": 6,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u50",
+    "x": 6,
+    "y": 5,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u51",
+    "x": 6,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u52",
+    "x": 6,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u53",
+    "x": 6,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#52c41a",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u54",
+    "x": 6,
+    "y": 1,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u55",
+    "x": 6,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u56",
+    "x": 5,
+    "y": 0,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#f5222d",
+    "name": "",
+    "hero": false,
+    "ring": 0
+   },
+   {
+    "id": "u57",
+    "x": 3,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#52c41a",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u58",
+    "x": 4,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#52c41a",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u59",
+    "x": 5,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#52c41a",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u60",
+    "x": 2,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#52c41a",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u62",
+    "x": 2,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#52c41a",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u63",
+    "x": 2,
+    "y": 5,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#52c41a",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u64",
+    "x": 2,
+    "y": 7,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#52c41a",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u65",
+    "x": 2,
+    "y": 8,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#52c41a",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u66",
+    "x": 3,
+    "y": 8,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#52c41a",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u67",
+    "x": 4,
+    "y": 8,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#52c41a",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u68",
+    "x": 5,
+    "y": 8,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#52c41a",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u69",
+    "x": 6,
+    "y": 8,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#52c41a",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u70",
+    "x": 7,
+    "y": 8,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#52c41a",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u71",
+    "x": 8,
+    "y": 8,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#52c41a",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u72",
+    "x": 8,
+    "y": 7,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#52c41a",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u73",
+    "x": 8,
+    "y": 6,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#52c41a",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u74",
+    "x": 8,
+    "y": 5,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#52c41a",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u75",
+    "x": 8,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1890ff",
+    "name": "",
+    "hero": false,
+    "ring": 2
+   },
+   {
+    "id": "u76",
+    "x": 8,
+    "y": 3,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#52c41a",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u77",
+    "x": 8,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#52c41a",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u78",
+    "x": 7,
+    "y": 2,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#52c41a",
+    "name": "",
+    "hero": false,
+    "ring": 1
+   },
+   {
+    "id": "u79",
+    "x": 4,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1890ff",
+    "name": "",
+    "hero": false,
+    "ring": 2
+   },
+   {
+    "id": "u80",
+    "x": 4,
+    "y": 5,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1890ff",
+    "name": "",
+    "hero": false,
+    "ring": 2
+   },
+   {
+    "id": "u81",
+    "x": 4,
+    "y": 7,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1890ff",
+    "name": "",
+    "hero": false,
+    "ring": 2
+   },
+   {
+    "id": "u82",
+    "x": 4,
+    "y": 9,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1890ff",
+    "name": "",
+    "hero": false,
+    "ring": 2
+   },
+   {
+    "id": "u83",
+    "x": 4,
+    "y": 10,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1890ff",
+    "name": "",
+    "hero": false,
+    "ring": 2
+   },
+   {
+    "id": "u84",
+    "x": 5,
+    "y": 10,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1890ff",
+    "name": "",
+    "hero": false,
+    "ring": 2
+   },
+   {
+    "id": "u85",
+    "x": 6,
+    "y": 10,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1890ff",
+    "name": "",
+    "hero": false,
+    "ring": 2
+   },
+   {
+    "id": "u86",
+    "x": 7,
+    "y": 10,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1890ff",
+    "name": "",
+    "hero": false,
+    "ring": 2
+   },
+   {
+    "id": "u87",
+    "x": 8,
+    "y": 10,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1890ff",
+    "name": "",
+    "hero": false,
+    "ring": 2
+   },
+   {
+    "id": "u88",
+    "x": 9,
+    "y": 10,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1890ff",
+    "name": "",
+    "hero": false,
+    "ring": 2
+   },
+   {
+    "id": "u90",
+    "x": 10,
+    "y": 9,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1890ff",
+    "name": "",
+    "hero": false,
+    "ring": 2
+   },
+   {
+    "id": "u91",
+    "x": 10,
+    "y": 8,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1890ff",
+    "name": "",
+    "hero": false,
+    "ring": 2
+   },
+   {
+    "id": "u92",
+    "x": 10,
+    "y": 7,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1890ff",
+    "name": "",
+    "hero": false,
+    "ring": 2
+   },
+   {
+    "id": "u93",
+    "x": 10,
+    "y": 6,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1890ff",
+    "name": "",
+    "hero": false,
+    "ring": 2
+   },
+   {
+    "id": "u94",
+    "x": 10,
+    "y": 5,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1890ff",
+    "name": "",
+    "hero": false,
+    "ring": 2
+   },
+   {
+    "id": "u95",
+    "x": 10,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1890ff",
+    "name": "",
+    "hero": false,
+    "ring": 2
+   },
+   {
+    "id": "u96",
+    "x": 9,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1890ff",
+    "name": "",
+    "hero": false,
+    "ring": 2
+   },
+   {
+    "id": "u97",
+    "x": 7,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1890ff",
+    "name": "",
+    "hero": false,
+    "ring": 2
+   },
+   {
+    "id": "u98",
+    "x": 5,
+    "y": 4,
+    "ori": 0,
+    "shape": "1x1",
+    "color": "#1890ff",
+    "name": "",
+    "hero": false,
+    "ring": 2
+   },
+   {
+    "id": "c99",
+    "x": 1,
+    "y": 1,
+    "ori": 0,
+    "shape": "custom",
+    "color": "#000000",
+    "name": "",
+    "hero": false,
+    "cells": [
+     {
+      "c": 0,
+      "r": 0
+     },
+     {
+      "c": 1,
+      "r": 0
+     },
+     {
+      "c": 2,
+      "r": 0
+     },
+     {
+      "c": 3,
+      "r": 0
+     },
+     {
+      "c": 4,
+      "r": 0
+     },
+     {
+      "c": 0,
+      "r": 1
+     },
+     {
+      "c": 0,
+      "r": 2
+     },
+     {
+      "c": 0,
+      "r": 3
+     },
+     {
+      "c": 0,
+      "r": 4
+     }
+    ],
+    "rot": false,
+    "lock": true
+   },
+   {
+    "id": "c100",
+    "x": 3,
+    "y": 3,
+    "ori": 0,
+    "shape": "custom",
+    "color": "#000000",
+    "name": "",
+    "hero": false,
+    "cells": [
+     {
+      "c": 0,
+      "r": 0
+     },
+     {
+      "c": 1,
+      "r": 0
+     },
+     {
+      "c": 2,
+      "r": 0
+     },
+     {
+      "c": 0,
+      "r": 1
+     },
+     {
+      "c": 0,
+      "r": 2
+     }
+    ],
+    "rot": false,
+    "lock": true
+   },
+   {
+    "id": "c101",
+    "x": 5,
+    "y": 5,
+    "ori": 0,
+    "shape": "custom",
+    "color": "#000000",
+    "name": "",
+    "hero": false,
+    "cells": [
+     {
+      "c": 2,
+      "r": 0
+     },
+     {
+      "c": 2,
+      "r": 1
+     },
+     {
+      "c": 0,
+      "r": 2
+     },
+     {
+      "c": 1,
+      "r": 2
+     },
+     {
+      "c": 2,
+      "r": 2
+     }
+    ],
+    "rot": false,
+    "lock": true
+   },
+   {
+    "id": "c102",
+    "x": 3,
+    "y": 3,
+    "ori": 0,
+    "shape": "custom",
+    "color": "#000000",
+    "name": "",
+    "hero": false,
+    "cells": [
+     {
+      "c": 4,
+      "r": 0
+     },
+     {
+      "c": 2,
+      "r": 2
+     },
+     {
+      "c": 0,
+      "r": 4
+     }
+    ],
+    "rot": false,
+    "lock": true
+   },
+   {
+    "id": "c103",
+    "x": 7,
+    "y": 0,
+    "ori": 0,
+    "shape": "custom",
+    "color": "#000000",
+    "name": "",
+    "hero": false,
+    "cells": [
+     {
+      "c": 0,
+      "r": 0
+     },
+     {
+      "c": 0,
+      "r": 1
+     },
+     {
+      "c": 1,
+      "r": 1
+     },
+     {
+      "c": 2,
+      "r": 1
+     },
+     {
+      "c": 2,
+      "r": 2
+     },
+     {
+      "c": 2,
+      "r": 3
+     },
+     {
+      "c": 3,
+      "r": 3
+     }
+    ],
+    "rot": false,
+    "lock": true
+   },
+   {
+    "id": "c104",
+    "x": 0,
+    "y": 7,
+    "ori": 0,
+    "shape": "custom",
+    "color": "#000000",
+    "name": "",
+    "hero": false,
+    "cells": [
+     {
+      "c": 0,
+      "r": 0
+     },
+     {
+      "c": 1,
+      "r": 0
+     },
+     {
+      "c": 1,
+      "r": 1
+     },
+     {
+      "c": 1,
+      "r": 2
+     },
+     {
+      "c": 2,
+      "r": 2
+     },
+     {
+      "c": 3,
+      "r": 2
+     },
+     {
+      "c": 3,
+      "r": 3
+     }
+    ],
+    "rot": false,
+    "lock": true
+   },
+   {
+    "id": "c105",
+    "x": 5,
+    "y": 5,
+    "ori": 0,
+    "shape": "custom",
+    "color": "#000000",
+    "name": "",
+    "hero": false,
+    "cells": [
+     {
+      "c": 4,
+      "r": 0
+     },
+     {
+      "c": 4,
+      "r": 1
+     },
+     {
+      "c": 4,
+      "r": 2
+     },
+     {
+      "c": 4,
+      "r": 3
+     },
+     {
+      "c": 0,
+      "r": 4
+     },
+     {
+      "c": 1,
+      "r": 4
+     },
+     {
+      "c": 2,
+      "r": 4
+     },
+     {
+      "c": 3,
+      "r": 4
+     },
+     {
+      "c": 4,
+      "r": 4
+     }
+    ],
+    "rot": false,
+    "lock": true
+   }
+  ],
+  "note": "11×11 · 单空位连环 72 块",
+  "shuffle": true,
+  "shuffleSteps": 12000,
+  "solvers": [
+   "lockstep",
+   "shuffle"
+  ]
+ },
+ "solution": null,
+ "meta": {
+  "score": 75,
+  "grade": "极难",
+  "scoringVersion": 3,
+  "version": 3,
+  "depth": null,
+  "hands": 3299,
+  "states": null,
+  "paths": 0,
+  "waste": 0,
+  "same": 0,
+  "estimated": true,
+  "unsolved": false,
+  "confidence": "随机型关卡：12000 步打乱 × 6 轮抽样，去头尾平均（参考解=连环求解器给的真解，未证明最短）",
+  "shuffle": {
+   "steps": 12000,
+   "rounds": 6,
+   "seed": 7,
+   "trimmed": true
+  },
+  "sample": {
+   "rounds": 6,
+   "steps": 12000,
+   "scores": [
+    74,
+    75,
+    74,
+    75,
+    75,
+    73
+   ],
+   "avg": 74.5,
+   "min": 73,
+   "max": 75,
+   "trimmed": true,
+   "exact": 0,
+   "perRound": [
+    {
+     "score": 74,
+     "depth": 3395,
+     "exact": false
+    },
+    {
+     "score": 75,
+     "depth": 2924,
+     "exact": false
+    },
+    {
+     "score": 74,
+     "depth": 3611,
+     "exact": false
+    },
+    {
+     "score": 75,
+     "depth": 3237,
+     "exact": false
+    },
+    {
+     "score": 75,
+     "depth": 2938,
+     "exact": false
+    },
+    {
+     "score": 73,
+     "depth": 3686,
+     "exact": false
+    }
+   ]
+  },
+  "cognition": {
+   "retreats": 1147.7,
+   "revisits": 3233.5,
+   "temptation": 0
+  },
+  "parts": {
+   "depth": 32,
+   "planning": 27.8,
+   "endurance": 14.8,
+   "choice": 0,
+   "trap": 0,
+   "unique": 0,
+   "space": 0
+  }
+ }
+}

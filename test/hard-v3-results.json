@@ -1,41 +1,5 @@
 [
   {
-    "name": "祭",
-    "score": 47,
-    "parts": {
-      "depth": 21.9,
-      "planning": 22.6,
-      "endurance": 0,
-      "choice": 2.6,
-      "trap": 2.6,
-      "unique": 0,
-      "space": 0
-    },
-    "states": 20001,
-    "steps": 51,
-    "hands": 46,
-    "cognition": {
-      "active": 10,
-      "revisits": 35,
-      "retreats": 2,
-      "maxSetup": 9,
-      "switches": 45,
-      "temptation": 8.754887502163468,
-      "measured": false,
-      "proxy": true,
-      "maxPlateau": 15,
-      "junctions": 9.754887502163468,
-      "pushes": 0,
-      "pushChanges": 0,
-      "turns": 45,
-      "sequenceNovelty": 1,
-      "actionRuns": 47,
-      "navigation": false,
-      "boxPuzzle": false
-    },
-    "ms": 10904
-  },
-  {
     "name": "深度求索",
     "score": 31,
     "parts": {
@@ -69,7 +33,43 @@
       "navigation": false,
       "boxPuzzle": false
     },
-    "ms": 38797
+    "ms": 30665
+  },
+  {
+    "name": "祭",
+    "score": 47,
+    "parts": {
+      "depth": 21.9,
+      "planning": 22.6,
+      "endurance": 0,
+      "choice": 2.6,
+      "trap": 2.6,
+      "unique": 0,
+      "space": 0
+    },
+    "states": 20001,
+    "steps": 51,
+    "hands": 46,
+    "cognition": {
+      "active": 10,
+      "revisits": 35,
+      "retreats": 2,
+      "maxSetup": 9,
+      "switches": 45,
+      "temptation": 8.754887502163468,
+      "measured": false,
+      "proxy": true,
+      "maxPlateau": 15,
+      "junctions": 9.754887502163468,
+      "pushes": 0,
+      "pushChanges": 0,
+      "turns": 45,
+      "sequenceNovelty": 1,
+      "actionRuns": 47,
+      "navigation": false,
+      "boxPuzzle": false
+    },
+    "ms": 11765
   },
   {
     "name": "万里征途",
@@ -105,6 +105,6 @@
       "navigation": false,
       "boxPuzzle": false
     },
-    "ms": 38850
+    "ms": 38572
   }
 ]

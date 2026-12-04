@@ -1,3 +1,4 @@
+const LIO = require('./levelio.js');
 /* 织布机：把编辑器里做的原始关（tools/inbox/织布机.json）整理成「随机型关卡」
  *
  *   node tools/import-loom.js                 # 只打印统计
@@ -147,7 +148,7 @@ const rec = {
   meta: (old && old.meta) || null,
   solution: null
 };
-fs.writeFileSync(dst + '.tmp', JSON.stringify(rec, null, 1) + '\n');
+fs.writeFileSync(dst + '.tmp', LIO.recText(rec));
 fs.renameSync(dst + '.tmp', dst);
 console.log('\n已写入 levels/' + SET + '/' + file + '（打乱 ' + steps + ' 步）');
 console.log('下一步：node tools/build-levelpacks.js');

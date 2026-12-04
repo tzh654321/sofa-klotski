@@ -19,12 +19,17 @@ const { launch, sleep } = require('./cdp.js');
   ok(has === true, 'SET_ORDER 和关卡集栏都有推箱子');
   const n = await ev(`lib.filter(e=>e.set==='推箱子').length`);
   // 从磁盘动态取期望数（关卡数会随新增关变化，别写死）
+  // 推箱子集里可以再分子文件夹（仓库番/…），递归数一遍
   const dir = path.join(__dirname, '..', 'levels', '推箱子');
-  const want = fs.readdirSync(dir).filter(f => /^\d+_.*\.json$/.test(f)).length;
+  const countJson = d => fs.readdirSync(d, { withFileTypes: true }).reduce((a, e) =>
+    a + (e.isDirectory() ? (e.name[0] === '_' ? 0 : countJson(path.join(d, e.name)))
+      : (/^\d+_.*\.json$/.test(e.name) ? 1 : 0)), 0);
+  const want = countJson(dir);
   ok(n === want, '关卡库里推箱子关数与磁盘一致', { lib: n, disk: want });
 
   console.log('\n[2] 载入 仓库番 1');
-  await ev(`curSet='推箱子'; buildLevelList(); loadLibEntry(lib.findIndex(e=>e.set==='推箱子')); void 0`);
+  // 按名字找「仓库番 1」（关在推箱子集里还会分子文件夹，别取第一个）
+  await ev(`curSet='推箱子'; buildLevelList(); loadLibEntry(lib.findIndex(e=>e.name==='仓库番 1')); void 0`);
   await sleep(350);
   const s1 = JSON.parse(await ev(`JSON.stringify({
     name: raw.name, w: L.w, h: L.h,

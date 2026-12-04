@@ -11,7 +11,9 @@ const { launch, sleep } = require('./cdp.js');
   const txt = sel => ev('(document.querySelector(' + JSON.stringify(sel) + ')||{}).textContent');
 
   console.log('\n[1] 首屏：默认是第一套关卡集的第一关');
-  ok((await ev('raw.name')) === '阴晴圆缺', '默认关卡 = 待分类里的「阴晴圆缺」', await ev('raw.name'));
+  // 「第一关」会随着关卡重新归类而变，所以只断言「确实载入了一关」，具体哪关按名字载入
+  const first = await ev('raw && raw.name');
+  ok(typeof first === 'string' && first.length > 0, '首屏默认载入了一关（当前：' + first + '）', first);
   // 关卡数每次加关都会变：从页面里算，别写死数字。
   // 「全部」不含实验集 _lab（页面用 mainLib() 过滤），所以这里也用它。
   const TOTAL0 = await ev('mainLib().length');
@@ -37,8 +39,19 @@ const { launch, sleep } = require('./cdp.js');
   const goalPaths = await ev('document.querySelectorAll("#gGhost path").length + document.querySelectorAll("#gGoalTop path").length');
   ok(goalPaths >= 2, '终点框画成整块轮廓（底色 + 浮在块上的虚线框）', goalPaths);
   ok((await ev('document.querySelectorAll("#gGoalTop text").length')) >= 1, '终点框里写着目标块名字');
-  ok((await ev('JSON.stringify([...document.querySelectorAll("#gGoalTop text")].map(t=>t.textContent))')).indexOf('月宫') >= 0,
-    '终点标的是「月宫」');
+  // 目标块的名字取自当前载入的关卡（首屏是哪一关会随关卡归类变化，别写死）
+  const goalName = await ev(`(function(){
+    for (const g of (raw.goals||[])) {
+      if (g.empty) return '空';                       // 空格目标：框里写「空」
+      const id = g.piece || (g.pieces||[])[0];
+      const p = (raw.pieces||[]).find(x => x.id === id);
+      if (p) return p.name || p.id;
+    }
+    return null;
+  })()`);
+  const goalTexts = JSON.parse(await ev('JSON.stringify([...document.querySelectorAll("#gGoalTop text")].map(t=>t.textContent))'));
+  ok(!!goalName && goalTexts.join('|').indexOf(goalName) >= 0,
+    '终点标的是目标块的名字（' + goalName + '）', goalTexts);
   await b.shot(path.join(__dirname, '..', 'shots', 'v15-goal.png'));
 
   console.log('\n[4] 难度面板：新分项');

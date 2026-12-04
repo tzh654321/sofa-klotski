@@ -4,7 +4,7 @@
  "name": "六柱连城",
  "origin": "原版6竖 7",
  "lvKey": null,
- "note": "原版6竖",
+ "note": "4×5 · 9 块 · 最短 5 步",
  "source": "华容之书.txt",
  "tip": "",
  "level": {
@@ -118,7 +118,11 @@
      ]
     ]
    }
-  ]
+  ],
+  "solvers": [
+   "bfs"
+  ],
+  "note": "4×5 · 9 块 · 最短 5 步"
  },
  "meta": {
   "score": 3,
@@ -151,57 +155,13 @@
    "retreats": 0,
    "maxSetup": 4,
    "temptation": 4.58
-  },
-  "ms": 3
+  }
  },
  "solution": {
   "solver": "bfs-optimal",
   "optimal": true,
   "steps": 5,
   "hands": 4,
-  "moves": [
-   {
-    "i": 5,
-    "t": "p",
-    "dx": 0,
-    "dy": -1,
-    "chain": [
-     5,
-     2
-    ]
-   },
-   {
-    "i": 6,
-    "t": "p",
-    "dx": 0,
-    "dy": -1,
-    "chain": [
-     6,
-     3
-    ]
-   },
-   {
-    "i": 7,
-    "t": "m",
-    "dx": -1,
-    "dy": 0
-   },
-   {
-    "i": 8,
-    "t": "m",
-    "dx": 1,
-    "dy": 0
-   },
-   {
-    "i": 0,
-    "t": "p",
-    "dx": 0,
-    "dy": 1,
-    "chain": [
-     0,
-     4
-    ]
-   }
-  ]
+  "code": "!53!63!72!80!01"
  }
 }

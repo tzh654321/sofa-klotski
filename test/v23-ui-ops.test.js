@@ -80,6 +80,10 @@ const ok = (c, m, x) => {
 
   console.log('\n[4] 关卡列表排序');
   {
+    // 默认顺序 = 关卡包里的文件编号顺序；具体头几名会随关卡增删/归类变化，所以先记下来比对
+    await ev('expandDirs(true)');
+    const headNames = () => ev(`JSON.stringify([...document.querySelectorAll('#lvList .lvbtn')].slice(0,3).map(b=>(b.querySelector('.nm')||{}).textContent))`);
+    const def0 = JSON.parse(await headNames());
     const head = async v => {
       await ev(`(function(){const s=document.getElementById('lvSort');s.value='${v}';s.dispatchEvent(new Event('change'));})()`);
       await sleep(200);
@@ -99,7 +103,8 @@ const ok = (c, m, x) => {
       const e=lib.find(x=>x.name===${JSON.stringify(nm)}); const lv=levelOfEntry(e); return JSON.stringify(lv.w*lv.h);})()`));
     ok((await area(big[0])) >= (await area(big[1])), '「关卡大小」从大到小', [big[0], big[1]]);
     const def = await head('default');
-    ok(def[0] === '阴晴圆缺', '「默认」回到文件编号顺序', def);
+    ok(def.length === def0.length && def.every((x, k) => x === def0[k]),
+      '「默认」回到文件编号顺序（切走再切回来，顺序与初始一致）', { def, def0 });
   }
 
   console.log('\n[5] 嵌套文件夹条目');
@@ -165,6 +170,44 @@ const ok = (c, m, x) => {
     await ev(`document.getElementById('btnBoxDel').click()`); await sleep(300);
     ok(await ev('raw.pieces.length') === 2, '删掉后剩 2 块', await ev('raw.pieces.length'));
     ok(await ev('raw.goals.length') === 0, '引用被删块的目标一起删掉', await ev('raw.goals.length'));
+  }
+
+  console.log('\n[6.5] 框到一点就算 | 「追加选择」按钮（等价 Shift）');
+  {
+    const atCell = async (cx, cy) => JSON.parse(await ev(`(function(){
+      const r = svg.getBoundingClientRect(), k = r.width / L.w;
+      return JSON.stringify({ x: r.left + ${cx} * k, y: r.top + ${cy} * k });
+    })()`));
+    await ev(`loadLevel({name:'框选2',w:10,h:10,goals:[],pieces:[
+      {id:'a',x:1,y:1,shape:'1x1',name:'甲'},{id:'b',x:6,y:6,shape:'1x1',name:'乙'}]})`);
+    await ev(`document.querySelector('#tabs [data-mode="edit"]').click()`); await sleep(320);
+
+    // 从空格起手，只把甲的**右下角**扫进框里（格心 (1.5,1.5) 在框外）
+    const s0 = await atCell(0.2, 1.8), s1 = await atCell(2.6, 2.2);
+    await mouse('mousePressed', s0.x, s0.y);
+    for (let i = 1; i <= 6; i++) { await mouse('mouseMoved', s0.x + (s1.x - s0.x) * i / 6, s0.y + (s1.y - s0.y) * i / 6); await sleep(16); }
+    await mouse('mouseReleased', s1.x, s1.y); await sleep(250);
+    const selA = await ev('JSON.stringify([...selSet])');
+    ok(selA === '[0]', '框只压住块的一个角也算框到（不再要求格心在框内）', selA);
+
+    // 打开「追加选择」→ 点乙，甲不能被清掉
+    await ev(`document.getElementById('btnAppend').click()`); await sleep(120);
+    ok(await ev('appendSel') === true && /追加中/.test(await ev(`document.getElementById('btnAppend').textContent`)),
+      '「追加选择」按钮进入追加状态');
+    const pb = await atCell(6.5, 6.5);
+    await mouse('mousePressed', pb.x, pb.y); await mouse('mouseReleased', pb.x, pb.y); await sleep(220);
+    const both = await ev('JSON.stringify([...selSet].sort())');
+    ok(both === '[0,1]', '追加状态下点第二块：两块都在选中集里', both);
+
+    // 关掉按钮 → 点空处清空，再点甲就只剩甲（单选的语义没变）
+    await ev(`document.getElementById('btnAppend').click()`); await sleep(120);
+    ok(await ev('appendSel') === false, '再点一下关闭追加状态');
+    const blank = await atCell(0.4, 8.5);
+    await mouse('mousePressed', blank.x, blank.y); await mouse('mouseReleased', blank.x, blank.y); await sleep(200);
+    ok(await ev('selSet.size') === 0, '普通状态下点空处 = 取消选择', await ev('selSet.size'));
+    const pa = await atCell(1.5, 1.5);
+    await mouse('mousePressed', pa.x, pa.y); await mouse('mouseReleased', pa.x, pa.y); await sleep(200);
+    ok(await ev('JSON.stringify([...selSet])') === '[0]', '关掉「追加选择」后回到单选', await ev('JSON.stringify([...selSet])'));
   }
 
   console.log('\n[7] 自绘块落在"画的地方"');

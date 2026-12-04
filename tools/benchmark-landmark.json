@@ -1,0 +1,144 @@
+{
+ "timeoutSec": 40,
+ "rows": [
+  {
+   "file": "levels/推箱子/09_狼烟四起2-1.json",
+   "name": "狼烟四起2-1",
+   "ref": 203,
+   "ms": 40000,
+   "status": "timeout",
+   "visited": 43948
+  },
+  {
+   "file": "levels/23_五货换场.json",
+   "name": "五货换场",
+   "ref": 136,
+   "ms": 16444,
+   "status": "ok",
+   "steps": 166,
+   "hands": 1,
+   "visited": 81020,
+   "landmarks": 0,
+   "vsRef": 0.82,
+   "msPerStep": 99.06
+  },
+  {
+   "file": "levels/推箱子/仓库番/06_仓库番6.json",
+   "name": "仓库番 6",
+   "ref": 123,
+   "ms": 40000,
+   "status": "timeout",
+   "visited": 61295
+  },
+  {
+   "file": "levels/推箱子/仓库番/04_仓库番4.json",
+   "name": "仓库番 4",
+   "ref": 114,
+   "ms": 8773,
+   "status": "ok",
+   "steps": 168,
+   "hands": 1,
+   "visited": 26489,
+   "landmarks": 0,
+   "vsRef": 0.68,
+   "msPerStep": 52.22
+  },
+  {
+   "file": "levels/比较常规的关/03_家具城.json",
+   "name": "家具城",
+   "ref": 109,
+   "ms": 174,
+   "status": "ok",
+   "steps": 136,
+   "hands": 85,
+   "visited": 5141,
+   "landmarks": 0,
+   "vsRef": 0.8,
+   "msPerStep": 1.28
+  },
+  {
+   "file": "levels/推箱子/18_展览开幕.json",
+   "name": "展览开幕",
+   "ref": 95,
+   "ms": 2572,
+   "status": "ok",
+   "steps": 99,
+   "hands": 1,
+   "visited": 15023,
+   "landmarks": 0,
+   "vsRef": 0.96,
+   "msPerStep": 25.98
+  },
+  {
+   "file": "levels/推箱子/仓库番/08_仓库番241.json",
+   "name": "仓库番 241",
+   "ref": 94,
+   "ms": 40001,
+   "status": "timeout",
+   "visited": 106233
+  },
+  {
+   "file": "levels/合移位/13_格之调.json",
+   "name": "格之调",
+   "ref": 91,
+   "ms": 14879,
+   "status": "ok",
+   "steps": 162,
+   "hands": 33,
+   "visited": 46460,
+   "landmarks": 0,
+   "vsRef": 0.56,
+   "msPerStep": 91.85
+  },
+  {
+   "file": "levels/推箱子/仓库番/02_仓库番2.json",
+   "name": "仓库番 2",
+   "ref": 89,
+   "ms": 6552,
+   "status": "ok",
+   "steps": 107,
+   "hands": 1,
+   "visited": 2627,
+   "landmarks": 0,
+   "vsRef": 0.83,
+   "msPerStep": 61.23
+  },
+  {
+   "file": "levels/推箱子/仓库番/07_仓库番7.json",
+   "name": "仓库番 7",
+   "ref": 79,
+   "ms": 40000,
+   "status": "timeout",
+   "visited": 107218
+  },
+  {
+   "file": "levels/推箱子/17_杂物清理.json",
+   "name": "杂物清理",
+   "ref": 49,
+   "ms": 5,
+   "status": "ok",
+   "steps": 51,
+   "hands": 1,
+   "visited": 54,
+   "landmarks": 0,
+   "vsRef": 0.96,
+   "msPerStep": 0.1
+  },
+  {
+   "file": "levels/依旧横刀立马/03_哼哼叨叨李婉妈妈.json",
+   "name": "哼哼叨叨李婉妈妈",
+   "ref": null,
+   "ms": 40000,
+   "status": "timeout",
+   "visited": 116400
+  },
+  {
+   "file": "levels/依旧横刀立马/06_横！刀！立！马！.json",
+   "name": "横！刀！立！马！",
+   "ref": null,
+   "ms": 40000,
+   "status": "timeout",
+   "visited": 206342
+  }
+ ]
+}

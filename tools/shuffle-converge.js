@@ -1,3 +1,4 @@
+const LIO = require('./levelio.js');
 /* 随机型关卡：打乱多少步才算「乱透了」
  *
  *   node tools/shuffle-converge.js --file levels/随机型关卡/03_三连环·各归各位（七黑）.json
@@ -149,7 +150,7 @@ if (!rec0) {
 if (has('write') && rec0) {
   lv.shuffleSteps = rec0.at;
   rec.level = lv;
-  fs.writeFileSync(file + '.tmp', JSON.stringify(rec, null, 1) + '\n');
+  fs.writeFileSync(file + '.tmp', LIO.recText(rec));
   fs.renameSync(file + '.tmp', file);
   console.log('  已写入 ' + path.relative(ROOT, file) + '  shuffleSteps=' + rec0.at);
 }

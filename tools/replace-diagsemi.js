@@ -1,3 +1,4 @@
+const LIO = require('./levelio.js');
 /* 把关卡里的「斜半圆」换成「小圆 + 两弓形」
  *
  *   node tools/replace-diagsemi.js [--dry] [--only 关卡文件]
@@ -59,6 +60,6 @@ for (const file of walk(ROOT, [])) {
   pieces += n;
   const rel = path.relative(path.join(__dirname, '..'), file).replace(/\\/g, '/');
   console.log((DRY ? '[dry] ' : '') + rel + '：' + n + ' 块斜半圆 → 小圆+两弓形');
-  if (!DRY) fs.writeFileSync(file, JSON.stringify(rec, null, 1) + '\n', 'utf8');
+  if (!DRY) fs.writeFileSync(file, LIO.recText(rec), 'utf8');
 }
 console.log('\n共 ' + files + ' 个文件 / ' + pieces + ' 块' + (DRY ? '（未写盘）' : '已替换'));

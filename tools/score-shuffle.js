@@ -1,3 +1,4 @@
+const LIO = require('./levelio.js');
 /* 随机型关卡（level.shuffle）的难度分：**多轮随机关卡的"去头尾"平均**
  *
  *   node tools/score-shuffle.js --file levels/随机型关卡/01_织布机.json
@@ -55,8 +56,8 @@ let P = null, PDB = null, pdbs = null;
 const GROUPS = [[1, 2, 3, 4], [5, 9, 13], [6, 7, 8, 10, 14], [11, 12, 15]];
 function ensureP15() {
   if (pdbs) return;
-  P = require('../puzzle15.js');
-  PDB = require('../pdb15.js');
+  P = require('../solvers/p15-core.js');
+  PDB = require('../solvers/p15-pdb.js');
   const t0 = Date.now();
   pdbs = GROUPS.map(g => PDB.build(g));
   console.log('  模式库 4 组构建完成 ' + ((Date.now() - t0) / 1000).toFixed(1) + 's');
@@ -164,12 +165,12 @@ function roundInverse(L, start, goals, log) {
   };
 }
 
-/** 一轮连环（单孔密铺）棋：`lockstep.js` 用闭环三循环给出**真解**（不依赖打乱日志），
+/** 一轮连环（单孔密铺）棋：`solvers/lockstep-core.js` 用闭环三循环给出**真解**（不依赖打乱日志），
  *  再 estimatePath 量结构。解已回放校验过，但没证明最短。 */
 function roundLockstep(L, start, goals) {
   const t0 = Date.now();
   let r = null;
-  try { r = require('../lockstep.js').solve(L, start, goals); } catch (e) { r = null; }
+  try { r = require('../solvers/lockstep-core.js').solve(L, start, goals); } catch (e) { r = null; }
   if (!r || !r.ok || !r.moves || !r.moves.length) return null;
   let cur = start.map(s => ({ ...s }));
   for (const m of r.moves) cur = K.apply(cur, m);
@@ -229,7 +230,7 @@ if (has('one')) {
   const start = K.scramble(L, base, steps, { rng: rngOf(SEED * 1000 + r * 37 + 11), log });
   let got = null;
   try {
-    const is15 = !!require('../puzzle15.js').detect(L, base, raw.goals);
+    const is15 = !!require('../solvers/p15-core.js').detect(L, base, raw.goals);
     // 密铺滑块盘（plainScramble）别让 A* 上：每局面十几个走法、几万步深，几十万节点的
     // 开放表能把进程撑到 OOM，而它本来就打不进去。连环盘先让 lockstep 求解器真解，
     // 求解器不支持的形状才退到「打乱逆序」。
@@ -257,7 +258,7 @@ async function scoreFile(file) {
   const L = K.parse(raw);
   const base = K.initialState(raw);
   const steps = Math.max(1, lv.shuffleSteps | 0 || 200);
-  const is15 = (() => { try { return !!require('../puzzle15.js').detect(L, base, raw.goals); } catch (e) { return false; } })();
+  const is15 = (() => { try { return !!require('../solvers/p15-core.js').detect(L, base, raw.goals); } catch (e) { return false; } })();
 
   console.log('\n=== ' + rec.name + '（' + L.w + '×' + L.h + '，打乱 ' + steps + ' 步 × ' + ROUNDS + ' 轮，' +
     (is15 ? 'PDB 最优解' : REF === 'inv' ? '打乱逆序参考解' : REF === 'astar' ? '加权 A* 参考解' : '连环求解器／A* 参考解') + '，' + JOBS + ' 路并行）===');
@@ -314,7 +315,7 @@ async function scoreFile(file) {
   if (WRITE) {
     rec.meta = meta;
     rec.solution = null;                        // 每局都不一样，不存单一解法
-    fs.writeFileSync(file + '.tmp', JSON.stringify(rec, null, 1) + '\n');
+    fs.writeFileSync(file + '.tmp', LIO.recText(rec));
     fs.renameSync(file + '.tmp', file);
     console.log('  已写入 ' + path.relative(ROOT, file));
   }

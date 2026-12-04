@@ -2,6 +2,7 @@
  *   node test/import-json.test.js
  */
 const fs = require('fs');
+const LIO = require('../tools/levelio.js');   // 解法是压缩串，读盘要 hydrate
 const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
@@ -39,7 +40,7 @@ function run(args) {
   }
 }
 const files = set => fs.readdirSync(dirOf(set)).filter(f => /\.json$/.test(f) && f[0] !== '_').sort();
-const rec = (set, f) => JSON.parse(fs.readFileSync(path.join(dirOf(set), f), 'utf8'));
+const rec = (set, f) => LIO.read(path.join(dirOf(set), f));
 
 console.log('\n[1] 裸 JSON → 记录（补齐 level / meta / solution）');
 {

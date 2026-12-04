@@ -42,6 +42,8 @@
            font:inherit;font-size:12.5px;padding:6px 9px;border-radius:8px;cursor:pointer;transition:.15s}
   button.b:hover{background:#2f2450;border-color:#463a6b}
   button.b:active{transform:translateY(1px)}
+  /* 开关型按钮（如「追加选择」）打开时高亮 */
+  button.b.on{border-color:var(--acc);background:#33235a;box-shadow:0 0 0 2px rgba(168,85,247,.3);color:#fff}
   /* 「一起设为」那排四个按钮要挤在一行里，缩一缩内边距（默认 min-width:58px 会把它挤到第二行） */
   .kindrow button.b{min-width:0;padding:6px 4px;font-size:12px}
   /* 倍速 / 进度滑块：细轨道 + 紫色圆钮（原生控件在暗色里几乎是白的） */
@@ -205,14 +207,18 @@
 
     <!-- 求解 -->
     <div id="solvePane" style="display:none">
-      <h3>求解器</h3>
+      <h3>求解</h3>
       <div class="card">
+        <div class="kv"><span class="k">求解器</span><span id="svSolver">—</span></div>
         <div class="kv"><span class="k">目标</span><span id="goalText">—</span></div>
         <div class="kv"><span class="k">搜索状态</span><span id="svStates">—</span></div>
         <div class="kv"><span class="k">解法手数</span><span id="svSteps">—</span></div>
         <div class="row" style="margin-top:8px">
+          <select id="svPick" style="display:none;flex:1;background:#241a3c;color:var(--txt);
+                  border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px"></select>
           <button class="b acc" id="btnSolve">求解</button>
           <button class="b" id="btnPlay" title="开局时是「播放 / 参考解法 N 步」，动过之后就是「复位」">播放</button>
+          <button class="b" id="btnShuffleNew" style="display:none" title="随机型关卡：重新打乱出一局">再来一局</button>
         </div>
         <div class="row" id="playRow" style="margin-top:6px;align-items:center">
           <button class="b" id="btnPause" style="flex:0 0 auto" title="暂停 / 继续播放（空格）">暂停</button>
@@ -220,7 +226,8 @@
           <input type="range" id="playSpeed" class="rng" min="0.25" max="16" step="0.25" value="1">
           <span class="k" id="playSpeedVal" style="flex:0 0 44px;text-align:right">1×</span>
         </div>
-        <div class="hint" id="svMsg" style="margin-top:7px">先跑一次加权 A* 拿快速解当上界，再用 BFS 只展开比它短的分支 —— 既证明最短，又省掉大半状态。</div>
+        <div class="hint" id="svMsg" style="margin-top:7px">—</div>
+        <div class="hint" id="svNote" style="margin-top:5px">—</div>
       </div>
 
       <!-- 后台任务：进度条 + 终止（分析/求解都走这里，页面不会卡死） -->
@@ -250,53 +257,6 @@
         <div class="hint" id="dfMsg" style="margin-top:6px">
           难度（模型 v3）= 操作长度 32 + 调度结构 32（每次重建 / 撤退 / 最长铺垫的来回次数） + 选择干扰 16，
           按路口与推箱决策修正连续拖动手数，重复套路折算为执行负担，再计入长程调度 20 分。状态空间与路径总数<b>不计分</b>（局面大只是「看不过来」，不等于「想不明白」）。
-        </div>
-      </div>
-
-      <div class="card" id="p15Card" style="display:none">
-        <div class="kv"><span class="k">专用求解</span><span id="p15Mode">4阶数字华容道</span></div>
-        <div class="row" style="margin-top:7px">
-          <button class="b acc" id="btnFast">快速解</button>
-          <button class="b" id="btnOpt">最短解</button>
-          <button class="b" id="btnLayer">分层解</button>
-        </div>
-        <div class="hint" id="p15Msg" style="margin-top:6px">
-          快速解 = 加权 A*；最短解 = IDA*+PDB；分层解 = 分三层逐层摆好。<br>
-          这一关带「随机打乱」属性：每次载入 / 复位都会重新乱一次，难度分是抽样平均（见关卡文件）。
-        </div>
-      </div>
-
-      <div class="card" id="loomCard" style="display:none">
-        <div class="kv"><span class="k">专用求解</span><span id="loomMode">织布机</span></div>
-        <div class="row" style="margin-top:7px">
-          <button class="b acc" id="btnLoomFast">快速解</button>
-        </div>
-        <div class="hint" id="loomMsg" style="margin-top:6px">
-          24 个梭子各回各位。这关的局面实在太多，通用枚举跑不完，
-          这里用加权 A* 逐个权重试出一条**能走通的解**（十几秒到一分钟），<b>不证明最短</b>。
-        </div>
-      </div>
-
-      <!-- 单空位环盘：闭环三循环构造任意局面解；其余随机关仍支持打乱逆序参考解。 -->
-      <div class="card" id="shuffleCard" style="display:none">
-        <div class="kv"><span class="k">专用求解</span><span id="shuffleMode">随机型关卡</span></div>
-        <div class="row" style="margin-top:7px">
-          <button class="b acc" id="btnShuffleRef">求解当前局面</button>
-          <button class="b" id="btnShuffleNew">再来一局</button>
-        </div>
-        <div class="hint" id="shuffleMsg" style="margin-top:6px">
-          单空位连环关使用闭环构造法独立求解当前局面；其余随机关可回放这一局打乱序列的逆。
-        </div>
-      </div>
-
-      <div class="card" id="hanoiCard" style="display:none">
-        <div class="kv"><span class="k">专用求解</span><span>汉诺塔（整盘搬动）</span></div>
-        <div class="row" style="margin-top:7px">
-          <button class="b acc" id="btnHanoiFast">载入最优解</button>
-        </div>
-        <div class="hint" id="hanoiMsg" style="margin-top:6px">
-          五个嵌套盘搬到最右柱。单格 BFS 在这关会组合爆炸（200 万节点 / 153 秒仍无解）；
-          改成「整盘搬动」宏动作后只需 2⁵−1 = 31 次，递归瞬间出解。<b>整盘搬动最优，不保证单格最短</b>。
         </div>
       </div>
 
@@ -351,6 +311,9 @@
           <button class="b" id="btnBoxCopy" title="复制一份（Ctrl+D）；Ctrl+C 复制到剪贴板、Ctrl+V 粘到最后点过的那格">复制</button>
           <button class="b" id="btnBoxAll" title="全选（Ctrl+A）">全选</button>
           <button class="b" id="btnBoxClear">取消选择</button>
+        </div>
+        <div class="row" style="margin-top:6px">
+          <button class="b" id="btnAppend" title="等价于按住 Shift：点块 / 框选都是「追加」，不会清掉已选的块（移动端没有 Shift 也能多选）">追加选择</button>
         </div>
         <div class="hint" id="selInfo" style="margin-top:6px">未选中</div>
         <div class="hint" id="selBoxInfo" style="margin-top:4px">空白处拖动框选</div>
@@ -449,12 +412,23 @@
 
 <script src="sofa-klotski.js"></script>
 <script src="shapes.js"></script>
-<script src="levels.js"></script>
+<script src="lib/legacy-keys.js"></script>
 <script src="levelpacks.js"></script>
 <script src="levelstore.js"></script>
-<script src="puzzle15.js"></script>
-<script src="pdb15.js"></script>
-<script src="lockstep.js"></script>
+<script src="solvers/p15-core.js"></script>
+<script src="solvers/p15-pdb.js"></script>
+<script src="solvers/lockstep-core.js"></script>
+<script src="solvers/landmark-core.js"></script>
+<script src="solvers/index.js"></script>
+<script src="solvers/_util.js"></script>
+<script src="solvers/bfs.js"></script>
+<script src="solvers/file.js"></script>
+<script src="solvers/hanoi.js"></script>
+<script src="solvers/lockstep.js"></script>
+<script src="solvers/shuffle.js"></script>
+<script src="solvers/loom.js"></script>
+<script src="solvers/p15.js"></script>
+<script src="solvers/landmark.js"></script>
 <script>
 'use strict';
 const K = window.Klotski;
@@ -520,6 +494,8 @@ let roundStart = null;
 let lastBoardCell = null;
 /* 框选：selSet 是当前框住的块下标；boxSel 是正在拖的矩形（格子坐标） */
 let selSet = new Set();
+/** 「追加选择」开关（移动端没有 Shift，用按钮代替）：打开后点块/框选都只加不减 */
+let appendSel = false;
 let boxSel = null;
 let hands = 0, stepNow = 0, history = [];
 let solution = null, playTimer = null, anim = null;
@@ -548,7 +524,13 @@ async function ensureFileSolution() {
   try { await loadSolutionScript(fs0.file); }
   catch (e) { toast(e.message); return null; }
   const m = window.LEVELSOLUTIONS && window.LEVELSOLUTIONS[fs0.key];
-  if (m && m.length) { fs0.moves = m; return fs0; }
+  if (typeof m === 'string' && m.length) {
+    // 磁盘上只存一条压缩串：按本关起始局面解压（见 sofa-klotski.js encodeMoves/decodeMoves）
+    try { fs0.moves = K.decodeMoves(L, K.initialState(window.resolveShapes(raw)), m); }
+    catch (e) { toast('解法串解压失败：' + e.message); return null; }
+    return fs0;
+  }
+  if (Array.isArray(m) && m.length) { fs0.moves = m; return fs0; }   // 老格式兜底
   toast('解法文件里没有这一关：' + ((raw && raw.name) || fs0.key));
   return null;
 }
@@ -643,7 +625,9 @@ function loadLevel(r) {
   document.getElementById('svStates').textContent = '—';
   document.getElementById('steps').innerHTML = '';
   document.getElementById('stepCount').textContent = '0';
-  document.getElementById('svMsg').textContent = '先跑一次加权 A* 拿快速解当上界，再用 BFS 只展开比它短的分支。';
+  // 求解说明由 updateSolveUI() 按这一关**声明的求解器**写（以前这里写死 BFS 那句话，
+  // 换到汉诺塔/连环/打乱这些关就留下一段对不上的旧文案）
+  document.getElementById('svMsg').textContent = '—';
   ['dfStates', 'dfDepth', 'dfPaths', 'dfBranch', 'dfWaste', 'dfSame', 'dfScore'].forEach(id => { document.getElementById(id).textContent = '—'; });
   document.getElementById('dfBar').style.width = '0%';
   document.getElementById('lvName').textContent = raw.name || '未命名';
@@ -955,15 +939,69 @@ function ghostOf() {
  *  这两样都只跟形状有关、和块摆在哪无关，但都是 O(格数) 的重活
  *  （components 建 Map、labelSpot 建距离场）。112×112 的关一件 42×42 就是 1764 格，
  *  拖动时每帧给移动块重算一遍纯属浪费 —— 缓存到 ori 上，一次 parse 只算一次。 */
+/* 多分量块的「连线」：每段画一个**中心点**，段与段之间按最小生成树用直线相连。
+ * 唯一的例外是「斜角相连」——两段正好共用一个格角点（对角挨着），
+ * 这时优先把这两段连起来，而且线走那个**共用点**（中心 → 共角 → 中心），
+ * 线就落在它们真正相接的地方，不会从块中间横穿过去。
+ * 远距离、不相接的两段保持中心连中心。
+ *
+ * 返回 { comps, cents, segs }，segs 里每项是 [a,b]（直连）或 [a,via,b]（过共角）。 */
+function compLinks(cells) {
+  const comps = K.components(cells);
+  if (comps.length < 2) return null;
+  const cents = comps.map(comp => {
+    let sx = 0, sy = 0;
+    for (const [c, r] of comp) { sx += c + 0.5; sy += r + 0.5; }
+    return [sx / comp.length, sy / comp.length];
+  });
+  // 每段的格角（去重）；两块共享同一个角 = 斜角相连
+  const corners = comps.map(comp => {
+    const set = new Set();
+    for (const [c, r] of comp) {
+      set.add(c + ',' + r); set.add((c + 1) + ',' + r);
+      set.add(c + ',' + (r + 1)); set.add((c + 1) + ',' + (r + 1));
+    }
+    return set;
+  });
+  const n = comps.length, edges = [];
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+    // 共用角点里挑一个离两块中心连线中点最近的（多格块可能不只共一个角）
+    const mx = (cents[i][0] + cents[j][0]) / 2, my = (cents[i][1] + cents[j][1]) / 2;
+    let via = null, vd = Infinity;
+    for (const k of corners[i]) {
+      if (!corners[j].has(k)) continue;
+      const [x, y] = k.split(',').map(Number);
+      const d2 = (x - mx) * (x - mx) + (y - my) * (y - my);
+      if (d2 < vd - 1e-9) { vd = d2; via = [x, y]; }
+    }
+    const dx = cents[i][0] - cents[j][0], dy = cents[i][1] - cents[j][1];
+    edges.push({ i, j, d2: dx * dx + dy * dy, via });
+  }
+  /* Kruskal：**共角相连的先连**（它们本来就挨着），其余按中心距从近到远。
+   * 连成一棵树就停 —— 不会绕出互相交叉的线。 */
+  edges.sort((x, y) => (x.via ? 0 : 1) - (y.via ? 0 : 1) || x.d2 - y.d2 || x.i - y.i || x.j - y.j);
+  const par = Array.from({ length: n }, (_, k) => k);
+  const find = x => (par[x] === x ? x : (par[x] = find(par[x])));
+  const segs = [];
+  let joined = 0;
+  for (const e of edges) {
+    const ra = find(e.i), rb = find(e.j);
+    if (ra === rb) continue;
+    par[ra] = rb; joined++;
+    const a = cents[e.i], b = cents[e.j];
+    segs.push(e.via ? [a, e.via, b] : [a, b]);
+    if (joined === n - 1) break;
+  }
+  return { comps: n, cents, segs };
+}
+
 function shapeCache(o, p) {
   if (!o.__sc) {
-    const comps = K.components(o.cells);
-    const cents = comps.map(comp => {
-      let sx = 0, sy = 0;
-      for (const [c, r] of comp) { sx += c + 0.5; sy += r + 0.5; }
-      return [sx / comp.length, sy / comp.length];
-    });
-    o.__sc = { comps: comps.length, cents, spot: labelSpot(o.cells, o, p) };
+    const link = compLinks(o.cells);
+    o.__sc = {
+      comps: link ? link.comps : 1, cents: link ? link.cents : null,
+      segs: link ? link.segs : null, spot: labelSpot(o.cells, o, p)
+    };
   }
   return o.__sc;
 }
@@ -983,12 +1021,9 @@ function drawInto(host, i, box, deg, artDeg, e, t) {
     };
     const art = artFor(p, o, box, deg, artDeg, pvWorldOf(i, o, box, e, t));
 
-    /* art.eo = 这块有镂空洞（35_完美正方形 的边长数字）：洞是填充路径里额外的子路径，
-     * 靠 evenodd 掏空 —— 物理上还是原来的实心方块，只是画出来少了几个矩形。 */
     pushNode(el('path', {
       d: art.fill, fill: p.color, 'data-i': i, 'data-part': 'fill', transform: art.tf,
-      'stroke-linejoin': 'round',
-      ...(art.eo ? { 'fill-rule': 'evenodd' } : {})
+      'stroke-linejoin': 'round'
     }));
     if (art.stroke) {
       pushNode(el('path', {
@@ -1002,22 +1037,35 @@ function drawInto(host, i, box, deg, artDeg, e, t) {
       }));
     }
 
-    // 多分量：各段重心连线，表达"这是同一块"
+    /* 多分量：每段画一个中心点；段与段之间中心连中心（最小生成树），
+     * 只有「斜角相连」的两段例外 —— 线走它们共用的那个格角点。
+     * 线条画两层：先用与块色**对比**的颜色打底（浅块上深、深块上浅），再压一条本色的细线。
+     * 这样浅蓝的爪放在浅蓝块上、深色块放在深色背景上都看得见。
+     * 🔴 两条路径都必须 fill:'none'：三点折线（中心→共角→中心）默认填充是黑色，
+     *   画出来就是一个黑三角（2026-12-03 用户截图报的 bug）。 */
     const sh = shapeCache(o, p);
-    if (sh.comps > 1) {
-      const cents = sh.cents.map(([cx2, cy2]) => point(cx2 + st[i].x, cy2 + st[i].y));
+    if (sh.comps > 1 && sh.segs && sh.segs.length) {
       let d = '';
-      for (let k = 1; k < cents.length; k++) {
-        d += `M${cents[k - 1][0]} ${cents[k - 1][1]}L${cents[k][0]} ${cents[k][1]}`;
+      for (const seg of sh.segs) {
+        const P = seg.map(q => point(q[0] + st[i].x, q[1] + st[i].y));
+        d += 'M' + P[0][0] + ' ' + P[0][1];
+        for (let k = 1; k < P.length; k++) d += 'L' + P[k][0] + ' ' + P[k][1];
       }
+      const pin = inkFor(p.color, !!p.hero);
       pushNode(el('path', {
-        d, stroke: p.color, 'stroke-width': 0.075, 'stroke-linecap': 'round',
-        opacity: 0.85, 'data-i': i, 'data-part': 'link'
+        d, fill: 'none', stroke: pin, 'stroke-width': 0.115, 'stroke-linecap': 'round',
+        'stroke-linejoin': 'round', opacity: 0.55,
+        'pointer-events': 'none', 'data-i': i, 'data-part': 'link'
       }));
-      for (const c of cents) {
+      pushNode(el('path', {
+        d, fill: 'none', stroke: p.color, 'stroke-width': 0.062, 'stroke-linecap': 'round',
+        'stroke-linejoin': 'round', 'pointer-events': 'none', 'data-i': i, 'data-part': 'link'
+      }));
+      for (const c of sh.cents) {
+        const C = point(c[0] + st[i].x, c[1] + st[i].y);
         pushNode(el('circle', {
-          cx: c[0], cy: c[1], r: 0.055, fill: p.color, stroke: '#08060f',
-          'stroke-width': 0.016, 'data-i': i, 'data-part': 'link'
+          cx: C[0], cy: C[1], r: 0.055, fill: p.color, stroke: pin,
+          'stroke-width': 0.022, 'pointer-events': 'none', 'data-i': i, 'data-part': 'link'
         }));
       }
     }
@@ -1735,9 +1783,10 @@ svg.addEventListener('pointerdown', e => {
       // 空白处按下 = 框选（Shift 追加）；不拖动就是普通的"取消选择"
       sel = null;
       pickCycle = { key: '', k: 0 };
-      if (!e.shiftKey) selSet.clear();
+      const addMode0 = e.shiftKey || appendSel;
+      if (!addMode0) selSet.clear();
       svg.setPointerCapture(e.pointerId);
-      drag = { kind: 'box', sx: p.x, sy: p.y, add: !!e.shiftKey };
+      drag = { kind: 'box', sx: p.x, sy: p.y, add: addMode0 };
       boxSel = { x0: p.x, y0: p.y, x1: p.x, y1: p.y };
       render(); updateUI();
       return;
@@ -1746,7 +1795,7 @@ svg.addEventListener('pointerdown', e => {
     const hit = pickStacked(p.x, p.y, i);
     // Shift 点块 = 加进选择；点一块**没被选中**的 = 只留它（旧选择作废）。
     // 单选和多选现在是同一套：单选就是"只有一块的选择集"。
-    if (e.shiftKey) selSet.add(hit);
+    if (e.shiftKey || appendSel) selSet.add(hit);          // Shift 或「追加选择」：只加不减
     else if (!selSet.has(hit)) selSet = new Set([hit]);   // 点组内的一块 → 保住整组（好整组拖）
     sel = hit;
     svg.setPointerCapture(e.pointerId);
@@ -1970,8 +2019,9 @@ function endDrag() {
       const hit = [];
       for (let i = 0; i < L.pieces.length; i++) {
         const cs = K.pieceCells(L, st, i);
-        // 格子中心落在框里就算选中：比"包围盒相交"好挑，不会因为大块扫到边就全带上
-        if (cs.some(([c, rr]) => c + 0.5 >= x0 && c + 0.5 <= x1 && rr + 0.5 >= y0 && rr + 0.5 <= y1)) hit.push(i);
+        // 「被框到一点就算被框到」：格子与选框只要有面积相交（格心或一格的一角都行）。
+        // 以前要求**格心**落在框里，斜着拉一个小框常常一个块也选不中（用户 2026-12-03 提的）。
+        if (cs.some(([c, rr]) => c + 1 > x0 && c < x1 && rr + 1 > y0 && rr < y1)) hit.push(i);
       }
       if (d.add) hit.forEach(i => selSet.add(i));
       else selSet = new Set(hit);
@@ -2515,338 +2565,135 @@ function stopPlay() {
 }
 const mergeHands = mv => K.mergeMoves(mv);
 
-function p15info() {
-  if (!window.Puzzle15) return null;
-  try { return Puzzle15.detect(L, st, raw.goals); } catch (e) { return null; }
+function isShuffleLevel() { return !!(raw && raw.shuffle); }   // 关卡属性：载入/复位要重新出题
+
+/* ══════════ 求解：只用关卡 JSON 里声明的求解器 ══════════
+ * level.solvers 写的是 id 列表（solvers/ 下每个文件一个求解器）。
+ * 没写就退回 ["bfs"]；多求解器 / 多模式时用下拉框选，界面只留一个「求解」按钮。
+ */
+let svChoice = null;
+function declaredSolvers() {
+  if (!window.SOLVERS) return [];
+  return SOLVERS.declared(raw);
 }
-function slidesToEngine(slides) {
-  let cur = st.map(x => ({ ...x }));
-  const moves = [], states = [];
-  for (const sm of slides) {
-    const dx = sm.step === 1 ? -1 : sm.step === -1 ? 1 : 0;
-    const dy = sm.step === 4 ? -1 : sm.step === -4 ? 1 : 0;
-    const g = K.grid(L, cur);
-    const c = sm.to & 3, r = sm.to >> 2;
-    const i = g[r * L.w + c];
-    if (i < 0) return null;
-    const mv = K.moves(L, cur).find(m => m.i === i && (m.t === 'm' || m.t === 'p') && m.dx === dx && m.dy === dy);
-    if (!mv) return null;
-    cur = K.apply(cur, mv);
-    moves.push(mv); states.push(cur);
+function solverOptions() {
+  const out = [];
+  for (const s of declaredSolvers()) {
+    if (s.modes && s.modes.length) {
+      for (const m of s.modes) out.push({ key: s.id + ':' + m.id, solver: s, mode: m.id, modeLabel: m.label,
+        label: s.label.replace(/（.*?）/g, '') + ' · ' + m.label });
+    } else out.push({ key: s.id, solver: s, mode: null, modeLabel: '', label: s.label });
   }
-  return { moves, states };
+  return out;
 }
-function applyP15Result(res, mode2) {
-  const t = slidesToEngine(res.moves);
-  if (!t) { document.getElementById('p15Msg').innerHTML = '<span style="color:#ff8d92">动作翻译失败</span>'; return; }
-  const handsMv = mergeHands(t.moves);
-  solution = { moves: t.moves, hands: handsMv, states: [st.map(x => ({ ...x }))].concat(t.states) };
-  const km = res.optimal ? '（已证明最短）' : '';
-  const tag = mode2 === 'opt' ? '最短解' : (mode2 === 'layer' ? '分层解' : '快速解');
-  document.getElementById('p15Mode').textContent = tag + (res.fallback ? '（回退）' : '');
-  document.getElementById('svSteps').textContent = handsMv.length + ' 手';
-  document.getElementById('svStates').textContent = (res.expanded || 0).toLocaleString();
-  document.getElementById('svMsg').textContent =
-    tag + '：' + handsMv.length + ' 手（' + t.moves.length + ' 单位步），展开 ' +
-    (res.expanded || 0).toLocaleString() + ' 节点，' + Math.round(res.ms) + 'ms' + km + '。';
-  document.getElementById('p15Msg').textContent = tag + ' 完成：' + handsMv.length + ' 手 / ' + Math.round(res.ms) + 'ms' + km;
-  renderSteps(); updateUI();
+function currentSolver() {
+  const o = solverOptions();
+  return o.find(x => x.key === svChoice) || o[0] || null;
 }
-const P15_GROUPS = [[1, 2, 3, 4], [5, 9, 13], [6, 7, 8, 10, 14], [11, 12, 15]];
-let p15Pdbs = null, p15PoolState = 'unknown';
-function p15WorkerOK() {
-  if (p15PoolState !== 'unknown') return p15PoolState === 'ok';
-  try { const w = new Worker('p15-worker.js'); w.terminate(); p15PoolState = 'ok'; }
-  catch (e) { p15PoolState = 'no'; }
-  return p15PoolState === 'ok';
-}
-function p15BuildPDBs(msgEl, done) {
-  if (p15Pdbs) { done(p15Pdbs); return; }
-  const total = P15_GROUPS.length;
-  if (!p15WorkerOK()) {
-    const out = [];
-    let i = 0;
-    const step = () => {
-      if (i >= total) { p15Pdbs = out; done(out); return; }
-      msgEl.textContent = '构建模式库 ' + (i + 1) + '/' + total + '（无 worker，主线程）…';
-      setTimeout(() => { out.push(Puzzle15PDB.build(P15_GROUPS[i])); i++; step(); }, 30);
-    };
-    step();
+function updateSolveUI() {
+  const opts = solverOptions();
+  const pick = document.getElementById('svPick');
+  const nameEl = document.getElementById('svSolver');
+  const noteEl = document.getElementById('svNote');
+  if (!opts.length) {
+    if (nameEl) nameEl.textContent = '（关卡未声明）';
+    if (pick) pick.style.display = 'none';
+    if (noteEl) noteEl.textContent = '';
     return;
   }
-  const out = new Array(total);
-  let finished = 0;
-  msgEl.textContent = '构建模式库 0/' + total + '（后台线程并行）…';
-  for (let k = 0; k < total; k++) {
-    const w = new Worker('p15-worker.js');
-    w.onmessage = ev2 => {
-      const d = ev2.data;
-      if (d.cmd === 'pdb') {
-        out[k] = { dist: d.dist, tiles: d.tiles, k: d.k, size: d.size, maxD: d.maxD };
-        finished++;
-        msgEl.textContent = '构建模式库 ' + finished + '/' + total + '（后台线程并行）…';
-        w.terminate();
-        if (finished === total) { p15Pdbs = out; done(out); }
+  const cur = currentSolver();
+  if (nameEl) nameEl.textContent = cur.solver.label + (cur.modeLabel ? ' · ' + cur.modeLabel : '');
+  if (pick) {
+    if (opts.length > 1) {
+      pick.style.display = '';
+      const sig = opts.map(o => o.key).join('|');
+      if (pick.dataset.sig !== sig) {         // 选项没变就别重建，免得把用户展开的下拉框顶掉
+        pick.dataset.sig = sig;
+        pick.innerHTML = opts.map(o => '<option value="' + o.key + '">' + o.label + '</option>').join('');
       }
-    };
-    w.onerror = () => { p15PoolState = 'no'; w.terminate(); if (!p15Pdbs) p15BuildPDBs(msgEl, done); };
-    w.postMessage({ cmd: 'pdb', tiles: P15_GROUPS[k] });
+      if (pick.value !== cur.key) pick.value = cur.key;
+    } else { pick.style.display = 'none'; pick.dataset.sig = ''; }
   }
-}
-function runP15Opt(info) {
-  const msg = document.getElementById('p15Msg');
-  document.getElementById('svSteps').textContent = '—';
-  msg.textContent = '准备模式数据库…';
-  const go = pdbs => {
-    if (!p15WorkerOK()) {
-      msg.textContent = '搜索中（无 worker，界面会卡住）…';
-      setTimeout(() => {
-        const res = Puzzle15.solve15(info.start, info.goal, { weight: 1, timeLimitMs: 60000, pdbs: pdbs });
-        finishP15(res, 'opt');
-      }, 30);
-      return;
-    }
-    const w = new Worker('p15-worker.js');
-    w.onmessage = ev2 => {
-      const d = ev2.data;
-      if (d.cmd === 'iter') {
-        msg.textContent = '搜索中…当前阈值 ' + d.bound + ' 手，已展开 ' + d.expanded.toLocaleString() + ' 节点';
-      } else if (d.cmd === 'done') { w.terminate(); finishP15(d.r, 'opt'); }
-    };
-    w.onerror = () => {
-      w.terminate();
-      msg.innerHTML = '<span style="color:#ff8d92">后台线程出错，已退回主线程</span>';
-      finishP15(Puzzle15.solve15(info.start, info.goal, { weight: 1, timeLimitMs: 60000, pdbs: pdbs }), 'opt');
-    };
-    msg.textContent = '搜索中…（模式库就绪，已证明下界 ' + Puzzle15.rootHeuristic(info.start, info.goal, pdbs) + ' 手）';
-    w.postMessage({ cmd: 'solve', mode: 'opt', start: info.start, goal: info.goal, weight: 1, timeLimitMs: 60000, pdbs: pdbs, progress: true });
-  };
-  p15BuildPDBs(msg, go);
-}
-function finishP15(res, mode2) {
-  const msg = document.getElementById('p15Msg');
-  if (!res.ok) {
-    const why = res.reason === 'timeout' ? '超出时间预算'
-      : res.reason === 'unsolvable' ? '奇偶性判定无解（不可能是合法打乱）' : res.reason;
-    document.getElementById('svSteps').textContent = res.reason === 'unsolvable' ? '无解' : '超限';
-    document.getElementById('svMsg').textContent = '';
-    msg.innerHTML = '<span style="color:#ff8d92">' + (mode2 === 'opt' ? '最短解失败' : '求解失败') + '：' + why +
-      '</span>（展开 ' + (res.expanded || 0).toLocaleString() + ' 节点' +
-      (res.lowerBound ? '，已证明下界 ≥ ' + res.lowerBound + ' 手' : '') + '）' +
-      (mode2 === 'opt' ? '　这一局太深，换<a href="#" onclick="runP15(\'layer\');return false" style="color:#7ddc9a">分层解</a>' +
-        '或<a href="#" onclick="runP15(\'fast\');return false" style="color:#7ddc9a">快速解</a>。' : '');
-    solution = null; renderSteps(); updateUI(); return;
-  }
-  applyP15Result(res, mode2);
-}
-function runP15(mode2) {
-  const info = p15info();
-  if (!info) { toast('当前不是 4×4 数字华容道局面（4×4 / 15 块 / 单目标格）'); return; }
-  if (mode2 === 'opt') { runP15Opt(info); return; }
-  const msg = document.getElementById('p15Msg');
-  msg.textContent = '计算中…';
-  document.getElementById('svSteps').textContent = '—';
-  setTimeout(() => {
-    const res = mode2 === 'fast'
-      ? Puzzle15.solve15astar(info.start, info.goal, { weight: 4, timeLimitMs: 8000 })
-      : Puzzle15.solve15layered(info.start, info.goal, { weight: 3, timeLimitMs: 8000 });
-    finishP15(res, mode2);
-  }, 30);
-}
-function scramble15(steps) {
-  // 老的「打乱 60 / 300 步」按钮已经撤掉：随机打乱是关卡属性，复位就出题
-  reset();
-  document.getElementById('p15Msg').textContent = '已重新随机打乱';
+  if (noteEl) noteEl.innerHTML = cur.solver.note || '';
+  const nb = document.getElementById('btnShuffleNew');
+  if (nb) nb.style.display = raw && raw.shuffle ? '' : 'none';
 }
 
-function showSolveResult(d, ms) {
-  document.getElementById('svStates').textContent = (d.visited || 0).toLocaleString();
-  if (!d.ok) {
-    document.getElementById('svSteps').textContent = d.reason === 'limit' ? '封顶' : '无解';
-    document.getElementById('svMsg').innerHTML = d.reason === 'limit'
-      ? '枚举到内存上限（' + JOB_MEM_CAP.toLocaleString() + ' 态）仍没找到解'
-      : '<span style="color:#ff8d92">此局面无解</span>：穷尽 ' + (d.visited || 0).toLocaleString() + ' 个可达状态。';
-    solution = null; renderSteps(); updateUI(); return;
-  }
-  const handsMv = K.handsOf(L, d.states, d.moves);
-  solution = { moves: d.moves, hands: handsMv, states: d.states };
+/** 求解结果 → 播放器 */
+function applySolveResult(out, cur) {
+  const st0 = out.start ? out.start.map(p => ({ ...p })) : st.map(p => ({ ...p }));
+  const handsMv = out.states && out.states.length >= out.moves.length
+    ? K.handsOf(L, out.states, out.moves) : K.mergeMoves(out.moves);
+  stopPlay(); playAt = 0; anim = null;
+  solution = { moves: out.moves, hands: handsMv, states: out.states || null, start: out.start || null };
   document.getElementById('svSteps').textContent = handsMv.length + ' 手';
-  const tail = d.viaQuick
-    ? (d.optimal ? '（先跑快速解再剪枝：已证明没有更短的）' : '（状态数太多，这是快速解，未证明最短）')
-    : '';
+  document.getElementById('svStates').textContent = out.statesLabel
+    || (out.visited != null ? out.visited.toLocaleString()
+      : (out.states ? out.states.length.toLocaleString() : '—'));
+  const tag = out.optimal ? '最短解' : '解';
   document.getElementById('svMsg').textContent =
-    (d.optimal ? '最短解 ' : '解 ') + handsMv.length + ' 手（' + d.moves.length + ' 单位步，探索 ' +
-    (d.visited || 0).toLocaleString() + ' 状态，' + ms + 'ms）' + tail + '　·　结果已存（下次打开不用重算）';
+    (out.solverLabel || cur.solver.label) + '：' + tag + ' ' + handsMv.length + ' 手（' + out.moves.length + ' 单位步）' +
+    (out.note ? '　·　' + out.note : '');
   document.getElementById('btnSolve').textContent = '重新求解';
   renderSteps(); updateUI();
-  cacheSet({
-    solved: {
-      moves: d.moves, states: d.states, visited: d.visited || 0, steps: d.moves.length,
-      hands: handsMv.length, optimal: !!d.optimal, viaQuick: !!d.viaQuick
-    }
-  });
-}
-
-function doSolve() {
-  if (!raw.goals.length) { toast('先设置至少一个目标'); return; }
-  if (!playable()) return;
-  // 随机型关卡不走 A*（60+ 块的密铺盘会把开放表撑爆），直接回放打乱逆序
-  if (isShuffleLevel()) { runShuffleRef(); return; }
-  startJob('solve');
-}
-
-/* ══════════ 汉诺塔专用求解 ══════════
- * 单格 BFS 在嵌套盘上组合爆炸（200 万节点 / 153 秒仍无解）。
- * tools/solve-hanoi.js 把「整盘搬动」当宏动作，2^N-1 次递归搬动，
- * 每条都展开成引擎里可回放的单格走法并存进关卡 solution；这里直接载入并校验，秒出。
- * 整盘搬动层面最优，不保证单格最短 —— 界面必须这么写。 */
-/* 优先认关卡 JSON 里显式声明的 solverJs（指向求解器 js），改名/改语义别名都不受影响；
-   旧关没写 solverJs 时回退到 solver==='hanoi'。 */
-function isHanoiLevel() {
-  if (!raw) return false;
-  if (typeof raw.solverJs === 'string' && raw.solverJs)
-    return /(^|\/)solve-hanoi\.js$/i.test(raw.solverJs);
-  return raw.solver === 'hanoi';
-}
-async function runHanoiSolve() {
-  if (!raw.goals.length) { toast('这关还没有目标'); return; }
-  if (!playable()) return;
-  const fsol = await ensureFileSolution();
-  const src = fsol && fsol.moves && fsol.moves.length ? fsol.moves : null;
-  if (!src) { toast('关卡文件里没有汉诺塔解法'); return; }
-  let s = K.initialState(window.resolveShapes(raw));
-  for (const m of src) s = K.apply(s, m);
-  if (!K.isGoal(L, s, raw.goals)) { toast('预存解对不上当前局面'); return; }
-  const handsMv = K.mergeMoves(src);
-  solution = { moves: src, hands: handsMv, states: null };   // 状态按需回放（见 stateAt）
-  document.getElementById('svSteps').textContent = handsMv.length + ' 手';
-  document.getElementById('svStates').textContent = '31 次整盘搬动';
-  document.getElementById('svMsg').textContent = '解 ' + handsMv.length + ' 手（' + src.length +
-    ' 单位步）· 整盘搬动最优，不保证单格最短';
-  document.getElementById('hanoiMsg').textContent =
-    '已载入关卡文件里的递归最优解：' + handsMv.length + ' 手（' + src.length + ' 步）。点「播放」看回放。';
-  renderSteps(); updateUI();
-}
-
-/* ══════════ 织布机专用求解 ══════════
- * 8×8 / 36 块，通用 BFS 连第一层都铺不完，所以单独一条路：
- * 用引擎的加权 A*（quickSolveGen）切片跑，权重从 5 一路试到 14 ——
- * 同一局面 w=10 可能十几万节点都出不来、w=5 十几秒就通，换权重比加预算管用。
- * 拿到的是**一条真解**（能回放），不保证最短，界面必须这么写。 */
-const LOOM_WEIGHTS = [5, 8, 11, 14];
-const LOOM_CAP = 60000;                    // 每个权重的展开上限（约 400MB 峰值）
-function isLoomLevel() { return !!(raw && raw.solver === 'loom'); }
-function isP15Level() { return !!(window.Puzzle15 && raw && raw.pieces.length === 15 && L.w === 4 && L.h === 4); }
-/* 随机型密铺盘（三连环 / 二连环这种 60+ 块、每次开局都重新打乱的关）：
- * 通用求解走的是全图 BFS/A*，几百个走法 × 几万步 = 开放表几个 G，页面直接崩。
- * 这类关只认「打乱逆序」这一条解，所以单独给一块面板，并且把通用「求解」按钮藏掉。 */
-function isShuffleLevel() {
-  return !!(raw && raw.shuffle) && !isLoomLevel() && !isHanoiLevel() && !isP15Level();
-}
-function runShuffleRef() {
-  if (!raw.goals.length) { toast('这关还没有目标'); return; }
-  if (!isShuffleLevel()) { toast('这一关不是随机型关卡'); return; }
-  const msg = document.getElementById('shuffleMsg');
-  if (window.Lockstep && window.Lockstep.solve && L.plainScramble && raw.pieces.length >= 29) {
-    const t0 = Date.now();
-    msg.textContent = '正在构造当前局面的独立解…';
-    try {
-      const solveStart = st.map(p => ({ ...p }));
-      const result = window.Lockstep.solve(L, solveStart, raw.goals);
-      if (!result || !result.ok) { msg.textContent = '专用求解器未能完成：' + (result && result.reason || '不支持此局面'); return; }
-      let cur = solveStart.map(p => ({ ...p }));
-      for (const m of result.moves) {
-        if (!K.moves(L, cur).some(x => JSON.stringify(x) === JSON.stringify(m))) throw new Error('生成了非法步');
-        cur = K.apply(cur, m);
-      }
-      if (!K.isGoal(L, cur, raw.goals)) throw new Error('解法终局未达标');
-      stopPlay(); playAt = 0; anim = null;
-      const merged = K.mergeMoves(result.moves);
-      st = cur; hands = merged.length; stepNow = result.moves.length;
-      solution = { moves: result.moves, hands: merged, states: null, start: solveStart.map(p => ({ ...p })) };
-      document.getElementById('shuffleMode').textContent = '独立构造解';
-      document.getElementById('svSteps').textContent = merged.length + ' 手';
-      document.getElementById('svStates').textContent = '闭环三循环';
-      document.getElementById('svMsg').textContent = '已求解当前局面：' + result.moves.length + ' 单步 / ' + merged.length + ' 手 · 独立构造，非最短（' + (Date.now() - t0) + 'ms）';
-      msg.textContent = '从当前盘面独立构造并验证完成；无需本局打乱记录。';
-      renderSteps(); updateUI(); return;
-    } catch (e) { msg.textContent = '求解失败：' + e.message; return; }
+  if (cur.solver.id === 'bfs' && out.moves) {
+    cacheSet({ solved: {
+      moves: out.moves, states: out.states, visited: out.visited || 0, steps: out.moves.length,
+      hands: handsMv.length, optimal: !!out.optimal, viaQuick: !!out.viaQuick
+    } });
   }
-  if (!roundLog || !roundLog.length) { msg.textContent = '没有适用的独立求解器，也没有本局打乱记录；请复位后回放参考解。'; return; }
-  const inv = [];
-  for (let k = roundLog.length - 1; k >= 0; k--) { const m = roundLog[k]; inv.push({ i: m.i, t: 'm', dx: -m.dx, dy: -m.dy }); }
-  const t0 = Date.now();
-  // 结构估算要逐步走完全程（每步一次 moves()），十几万步要二十几秒，大关直接跳过：
-  // 参考解的合法性由「走到最后一手是否达标」保证，统计量只是附注。
-  const est = inv.length > 20000 ? null : K.estimatePath(L, roundStart, raw.goals, inv);
-  if (!est && inv.length <= 20000) { msg.innerHTML = '<span style="color:#ff8d92">逆序列对不上这一局（走法非法或到不了目标）</span>'; return; }
-  stopPlay(); playAt = 0; anim = null;
-  solution = { moves: inv, hands: K.mergeMoves(inv), start: roundStart.map(p => ({ ...p })) };     // 不存 states：几万步的状态序列要几百 MB
-  document.getElementById('shuffleMode').textContent = '打乱逆序';
-  document.getElementById('svSteps').textContent = solution.hands.length + ' 手';
-  document.getElementById('svStates').textContent = '—';
-  document.getElementById('svMsg').innerHTML =
-    '参考解 = 这一局打乱序列的逆：' + inv.length + ' 单步 / ' + solution.hands.length + ' 手' +
-    (est ? '（' + (est.cognition.revisits || 0) + ' 次重访、' + (est.cognition.retreats || 0) + ' 次撤退）' : '') +
-    ' · 一定走得回去，<b>不保证最短</b>。播放按「手」跳转，不逐条列。';
-  msg.textContent = '已载入参考解：' + solution.hands.length + ' 手（' + (Date.now() - t0) + 'ms）· 点「播放」看它怎么回去。';
-  renderSteps(); updateUI();
 }
+
+/** 求解失败的统一提示：超预算写「超限」、判定无解写「无解」，其余留空 */
+function solveFailed(msg, status) {
+  document.getElementById('svSteps').textContent =
+    status === 'limit' ? '超限' : status === 'unsolvable' ? '无解' : '—';
+  document.getElementById('svMsg').innerHTML = '<span style="color:#ff8d92">' + msg + '</span>';
+  solution = null; renderSteps(); updateUI();
+}
+
+async function runSolve() {
+  if (!playable()) return;
+  const cur = currentSolver();
+  if (!cur) { toast('这一关没有声明求解器'); return; }
+  if (!raw.goals.length) { toast('先设置至少一个目标'); return; }
+  stopJob(true);
+  const fp = levelFingerprint(raw);
+  jobState = { cmd: 'solve', cancelled: false, t0: Date.now(), timer: null };
+  jobUI(true);
+  jobSet('求解中…', 3, cur.solver.label);
+  document.getElementById('svSteps').textContent = '—';
+  document.getElementById('svStates').textContent = '—';
+  document.getElementById('svMsg').textContent = '正在用「' + cur.label + '」求解…';
+  const ctx = {
+    K, SH, raw, L, st, goals: raw.goals, mode: cur.mode,
+    maxNodes: JOB_MEM_CAP,
+    say(html) { document.getElementById('svMsg').innerHTML = html; },
+    progress(p) { if (p) jobSet(p.text || '求解中…', p.pct == null ? 10 : p.pct, p.detail || ''); },
+    stopped() { return !jobState || jobState.cancelled; },
+    fileSolution() { return fileSolution; },
+    loadFileMoves: ensureFileSolution,
+    shuffle: { log: roundLog, start: roundStart },
+    lockstep: window.Lockstep,
+    p15: { Puzzle15: window.Puzzle15, Puzzle15PDB: window.Puzzle15PDB }
+  };
+  let out;
+  try { out = await cur.solver.run(ctx); }
+  catch (e) { out = { error: '求解出错：' + String((e && e.message) || e).slice(0, 160) }; }
+  const cancelled = !jobState || jobState.cancelled;
+  jobState = null; jobUI(false);
+  if (cancelled || (out && out.cancelled)) return;
+  if (levelFingerprint(raw) !== fp) { toast('关卡已切换，这次结果丢弃'); return; }
+  if (!out || out.error) { solveFailed((out && out.error) || '没有结果', out && out.status); return; }
+  if (!out.moves || !out.moves.length) { solveFailed('求解器返回了空解'); return; }
+  applySolveResult(out, cur);
+}
+let doSolve = runSolve;                 // 老名字，编辑器/测试里还按这个叫（let：测试要能替换它来数调用次数）
+
 function runShuffleNew() {
   if (!isShuffleLevel()) return;
   reset();
-  const msg = document.getElementById('shuffleMsg');
-  if (msg) msg.textContent = '已重新打乱（' + shuffleSteps() + ' 步）。参考解只对这一局有效。';
-}
-function runLoomSolve() {
-  if (!raw.goals.length) { toast('这关还没有目标'); return; }
-  if (!playable()) return;
-  stopJob(true);
-  const msg = document.getElementById('loomMsg');
-  const t0 = Date.now();
-  jobState = { cmd: 'loom', cancelled: false, t0, timer: null };
-  jobUI(true);
-  document.getElementById('svSteps').textContent = '—';
-  let wi = 0;
-  const tryNext = () => {
-    if (!jobState || jobState.cancelled) return;
-    if (wi >= LOOM_WEIGHTS.length) {
-      jobState = null; jobUI(false);
-      document.getElementById('svSteps').textContent = '封顶';
-      msg.innerHTML = '<span style="color:#ff8d92">四个权重都没在预算内解出来</span>：' +
-        '可以点「复位」换一道打乱再试，或者先把几条线拨顺再解。';
-      return;
-    }
-    const w = LOOM_WEIGHTS[wi++];
-    const label = '织布机求解中…（权重 ' + w + '，第 ' + wi + '/' + LOOM_WEIGHTS.length + ' 次）';
-    jobSet(label, 4, '展开 0 个局面');
-    const gen = K.quickSolveGen(L, st, raw.goals, { maxNodes: LOOM_CAP, weight: w });
-    runSliced(gen, p => {
-      jobSet(label, 4 + 92 * Math.min(1, (p.visited || 0) / LOOM_CAP),
-        '展开 ' + (p.visited || 0).toLocaleString() + ' 个局面 · ' + ((p.elapsed || 0) / 1000).toFixed(1) + 's');
-    }).then(out => {
-      if (!jobState || jobState.cancelled) return;
-      if (out && out.ok) { finishLoom(out, w, Date.now() - t0); return; }
-      tryNext();
-    }).catch(e => {
-      stopJob(true);
-      toast('求解出错：' + String((e && e.message) || e).slice(0, 100));
-    });
-  };
-  tryNext();
-}
-function finishLoom(out, w, ms) {
-  jobState = null; jobUI(false);
-  const handsMv = K.handsOf(L, out.states, out.moves);
-  solution = { moves: out.moves, hands: handsMv, states: out.states };
-  document.getElementById('svSteps').textContent = handsMv.length + ' 手';
-  document.getElementById('svStates').textContent = (out.visited || 0).toLocaleString();
-  document.getElementById('svMsg').textContent = '解 ' + handsMv.length + ' 手（' + out.moves.length +
-    ' 单位步，展开 ' + (out.visited || 0).toLocaleString() + ' 个局面，' + (ms / 1000).toFixed(1) +
-    's，权重 ' + w + '）· 快速解，未证明最短';
-  document.getElementById('loomMsg').textContent =
-    '拿到一条能走通的解：' + handsMv.length + ' 手（' + out.moves.length + ' 步）。点「播放」看回放。';
-  renderSteps(); updateUI();
+  document.getElementById('svMsg').textContent = '已重新打乱（' + shuffleSteps() + ' 步）：参考解只对这一局有效。';
 }
 function moveLabel(mv) {
   const nm = i => (L.pieces[i] && (L.pieces[i].name || L.pieces[i].id)) || ('#' + i);
@@ -3129,11 +2976,7 @@ function stopJob(silent) {
   if (!silent) {
     toast('已终止（未完成，不写入结果）');
     if (which === 'analyze') document.getElementById('dfMsg').textContent = '已终止分析。';
-    else if (which === 'solve') document.getElementById('svMsg').textContent = '已终止求解。';
-    else if (which === 'loom') {
-      document.getElementById('svMsg').textContent = '已终止求解。';
-      document.getElementById('loomMsg').textContent = '已终止织布机求解：没跑完的解不作数。';
-    }
+    else if (which === 'solve') document.getElementById('svMsg').textContent = '已终止求解：没跑完的解不作数。';
   }
 }
 
@@ -3158,37 +3001,35 @@ function runSliced(gen, onProgress) {
   });
 }
 
+/* 难度分析（求解不走这里：求解器在 solvers/ 下，见 runSolve） */
 function startJob(cmd) {
-  if (!raw.goals.length) { toast(cmd === 'analyze' ? '先设置目标才能评分' : '先设置至少一个目标'); return false; }
+  if (!raw.goals.length) { toast('先设置目标才能评分'); return false; }
   if (!playable()) return false;
   // 兜底：随机型密铺盘的全图搜索会吃光内存，任何路径都不许把它放进来
   if (isShuffleLevel()) {
-    toast('随机型关卡不做全图搜索（会爆内存）：用「回放参考解」，难度分见关卡文件里的抽样结果');
+    toast('随机型关卡不做全图搜索（会爆内存）：难度分见关卡文件里的抽样结果');
     return false;
   }
   stopJob(true);
   const fp = levelFingerprint(raw);
   jobState = { cmd, cancelled: false, t0: Date.now(), timer: null };
   jobUI(true);
-  jobSet(cmd === 'analyze' ? '分析中…' : '求解中…', 3, '准备…');
+  jobSet('分析中…', 3, '准备…');
   // 分析、缓存与参考解统一绑定初始局面，避免混入用户中途走动后的结果。
   const initial = K.initialState(raw), cached = cacheGet();
   const initialSolution = solution && solution.moves &&
     JSON.stringify(stateAt(0)) === JSON.stringify(initial) ? solution : null;
   const fileCand = fileSolution && fileSolution.moves && fileSolution.moves.length ? fileSolution : null;
   const candidate = initialSolution || (cached && cached.solved) || fileCand;
-  const gen = cmd === 'analyze'
-    ? K.analyzeGen(L, initial, raw.goals, { maxNodes: JOB_MEM_CAP, candidateMoves: candidate && candidate.moves })
-    : K.solveGen(L, st, raw.goals, { maxNodes: JOB_MEM_CAP });
-  const label = cmd === 'analyze' ? '分析中…' : '求解中…';
+  const gen = K.analyzeGen(L, initial, raw.goals, { maxNodes: JOB_MEM_CAP, candidateMoves: candidate && candidate.moves });
+  const label = '分析中…';
   runSliced(gen, p => jobSet(label, jobProgressPct(p), jobProgressDetail(p))).then(out => {
     const st0 = jobState;
     jobState = null;
     jobUI(false);
     if (!st0 || st0.cancelled || (out && out.stopped)) return;
     if (levelFingerprint(raw) !== fp) { toast('关卡已切换，这次结果丢弃'); return; }
-    if (cmd === 'analyze') showDiffResult(out, K.difficulty(out), Date.now() - st0.t0);
-    else showSolveResult(out, Date.now() - st0.t0);
+    showDiffResult(out, K.difficulty(out), Date.now() - st0.t0);
   }).catch(e => {
     stopJob(true);
     toast('计算出错：' + String((e && e.message) || e).slice(0, 120));
@@ -3264,7 +3105,7 @@ function showDiffResult(res, d, ms) {
 
 /** 把算出来的评分写回「关卡数据」：
  *  - 自定义关：直接写进 e.level.meta（等于关卡数据自带分数）
- *  - 内置关：不能改 levels.js 文件，写在关卡库条目上（e.meta），列表照样显示
+ *  - 内置关：不能改关卡文件，改名写在关卡库条目上（e.meta），列表照样显示
  *  - 同时更新 raw.meta，顶栏「本关」立刻变
  *  指纹只取棋盘结构（levelFingerprint 不含 meta），所以写回不会让缓存失效。 */
 function commitMetaToLib(d, res) {
@@ -3335,7 +3176,8 @@ function paintLevelMeta(d, res) {
       ' 手（未证明最短），评分仅按该路径估算 · 状态 ' + (res.states || 0).toLocaleString();
   } else if (res && res.depth != null && res.depth >= 0) {
     const it = res.interference || {};
-    det.textContent = '最短 ' + res.depth + ' 步，该解约 ' + res.hands + ' 手 · 状态 ' + res.states.toLocaleString() +
+    det.textContent = '最短 ' + res.depth + ' 步，该解约 ' + res.hands + ' 手 · 状态 ' +
+      (res.states == null ? '—' : res.states.toLocaleString()) +
       (res.truncated ? '（封顶）' : '') + ' · 岔路代价/步 ' + (it.measured ? it.waste.toFixed(2) : '—') +
       ' · 最短路径 ' + (it.measured ? fmtPaths(res.paths) + ' 条' : '—');
   } else if (d.sample && d.sample.scores) {
@@ -3494,20 +3336,7 @@ function checkWin() {
 function updateUI() {
   document.getElementById('stSteps').textContent = stepNow;
   document.getElementById('stMoves').textContent = hands;
-  const p15card = document.getElementById('p15Card');
-  const is15 = isP15Level();
-  if (p15card) p15card.style.display = is15 ? 'block' : 'none';
-  const loomcard = document.getElementById('loomCard');
-  const loom = isLoomLevel();
-  if (loomcard) loomcard.style.display = loom ? 'block' : 'none';
-  const hanoicard = document.getElementById('hanoiCard');
-  const hanoi = isHanoiLevel();
-  if (hanoicard) hanoicard.style.display = hanoi ? 'block' : 'none';
-  const shufcard = document.getElementById('shuffleCard');
-  const shuf = isShuffleLevel();
-  if (shufcard) shufcard.style.display = shuf ? 'block' : 'none';
-  const genBtn = document.getElementById('btnSolve');
-  if (genBtn) genBtn.style.display = (is15 || loom || hanoi || shuf) ? 'none' : '';
+  updateSolveUI();                      // 求解器名称 / 下拉 / 说明，都跟着关卡声明走
 
   document.getElementById('stGoals').textContent = raw.goals.length;
   const done = raw.goals.length && checkWin();
@@ -4086,6 +3915,16 @@ function saveListPrefs() {
     localStorage.setItem('sofa-klotski.opendirs', JSON.stringify(openDirs));
   } catch (e) { }
 }
+/** 一次展开/收起所有子文件夹（脚本与测试用：列表里的关卡行只有展开后才存在） */
+function expandDirs(open) {
+  openDirs = {};
+  for (const e of lib) {
+    const d = e.dir && e.dir !== '.' ? e.dir : '';
+    if (d && d.indexOf('/') >= 0) openDirs[d] = open === undefined ? true : !!open;
+  }
+  buildLevelList();
+  return document.querySelectorAll('#lvList button:not(.dir)').length;
+}
 function metaOfEntry(e) {
   let probe = null;
   try { probe = levelOfEntry(e); } catch (err) { probe = null; }
@@ -4196,6 +4035,7 @@ function loadLibEntry(i) {
   if (e.note) lv.note = e.note;
   if (!lv.meta && e.meta) lv.meta = e.meta;
   curLib = e.key;
+  svChoice = null;                      // 换关就回到该关声明的第一个求解器
   loadLevel(lv);
   fileSolution = (e.solution && ((e.solution.moves && e.solution.moves.length) || e.solution.steps)) ? e.solution : null;
   if (fileSolution) fileSolution.key = e.key;
@@ -4376,6 +4216,12 @@ document.getElementById('tabs').addEventListener('click', e => {
     if (mode === 'edit') { st = baseState(); roundStart = st.map(x => ({ ...x })); }
     else if (wasEdit) st = newRound();
   }
+  // 换模式时把「追加选择」关掉：它只在编辑态有意义，留着容易让人以为点块会多选
+  if (mode !== 'edit' && appendSel) {
+    appendSel = false;
+    const ab = document.getElementById('btnAppend');
+    ab.classList.remove('on'); ab.textContent = '追加选择';
+  }
   sel = null; render(); updateUI();
   const ovNow = overlapInfo();
   if (ovNow.total) toast(mode === 'edit'
@@ -4498,13 +4344,8 @@ document.getElementById('btnPlay').onclick = async () => {
 };
 document.getElementById('btnDiff').onclick = runDiff;
 document.getElementById('jobStop').onclick = () => stopJob(false);
-document.getElementById('btnFast').onclick = () => runP15('fast');
-document.getElementById('btnLoomFast').onclick = () => runLoomSolve();
-document.getElementById('btnShuffleRef').onclick = () => runShuffleRef();
 document.getElementById('btnShuffleNew').onclick = () => runShuffleNew();
-document.getElementById('btnHanoiFast').onclick = () => runHanoiSolve();
-document.getElementById('btnOpt').onclick = () => runP15('opt');
-document.getElementById('btnLayer').onclick = () => runP15('layer');
+document.getElementById('svPick').onchange = ev => { svChoice = ev.target.value; updateSolveUI(); };
 document.getElementById('btnLibBlank').onclick = () => {
   // 「清空棋盘」：块与目标全清，名字回到新关卡（免得「存为当前关」把原关覆盖成空盘）。
   // 走撤销栈，Ctrl+Z 能救回来。
@@ -4702,7 +4543,7 @@ document.getElementById('btnDump').onclick = () => {
   syncRaw();
   const out = { name: raw.name, w: raw.w, h: raw.h, goals: raw.goals, pieces: [] };
   if (raw.note) out.note = raw.note;
-  if (raw.meta) out.meta = raw.meta;      // 算过的分数一起导出，粘回 levels.js 就有分
+  if (raw.meta) out.meta = raw.meta;      // 算过的分数一起导出，粘回关卡文件就有分
   for (let i = 0; i < raw.pieces.length; i++) {
     const p = raw.pieces[i];
     const o = { id: p.id, x: st[i].x, y: st[i].y, ori: st[i].ori,
@@ -4728,7 +4569,15 @@ document.getElementById('btnBoxCopy').onclick = boxCopy;
 document.getElementById('btnBoxDel').onclick = () => deleteSelection();
 document.getElementById('btnBoxAll').onclick = () => boxSelectAll();
 document.getElementById('btnBoxClear').onclick = () => { selSet.clear(); boxSel = null; render(); updateUI(); };
-document.getElementById('lvSort').onchange = e => {
+
+document.getElementById('btnAppend').onclick = () => {
+  appendSel = !appendSel;
+  const b = document.getElementById('btnAppend');
+  b.classList.toggle('on', appendSel);
+  b.textContent = appendSel ? '追加中…' : '追加选择';
+  toast(appendSel ? '追加选择：点块 / 框选都会加进已选，不会清空（再点一下关闭）' : '追加选择已关闭');
+  updateUI();
+};document.getElementById('lvSort').onchange = e => {
   lvSort = e.target.value || 'default';
   saveListPrefs();
   buildLevelList();
